@@ -24,5 +24,5 @@ Nine supplied YouTube IDs are used consistently for thumbnails and embedded play
 Contact:
 Instagram: https://www.instagram.com/mixwithayush2.0/
 WhatsApp: https://wa.me/917800377168?text=Hi%20Ayush%2C%20I%20want%20to%20send%20you%20my%20track.
-Phone displayed as supplied: +91 780037768
+Phone displayed as supplied: +91 7800377168
 Email: mixwithayush20@gmail.com
