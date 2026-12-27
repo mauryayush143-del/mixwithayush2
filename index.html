@@ -489,31 +489,16 @@ body>header,body>main,body>footer{position:relative;z-index:2}
 .piano-hint{margin:9px 0 0;text-align:center;color:#929b96;font:8px "DM Mono",monospace;letter-spacing:.5px}
 @media(max-width:600px){.sequencer{gap:3px}.seq-step{height:23px}.piano-keyboard{height:138px}.piano-actions{grid-template-columns:1fr 1fr}.piano-actions .arcade-action:last-child{grid-column:1/-1}}
 
-/* DJ SHOWDOWN */
-.dj-showdown{grid-column:1/-1}
-.dj-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0;color:var(--gold2);font:9px "DM Mono",monospace;letter-spacing:1px}
-.dj-toolbar label{display:flex;align-items:center;gap:10px}
-.dj-toolbar select{background:#151a19;color:#ead2a3;border:1px solid #65543b;padding:10px;font:inherit;max-width:180px}
-.dj-decks{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.dj-deck{display:flex;flex-direction:column;align-items:center;gap:9px;padding:18px 12px;border:1px solid #39403c;background:linear-gradient(145deg,#1c2220,#0c1010);min-width:0}
-.dj-deck>b{font:11px "DM Mono",monospace;letter-spacing:2px;color:var(--gold2)}
-.dj-deck>small{font:8px "DM Mono",monospace;color:#aab0aa;text-align:center}
-.dj-vinyl{width:clamp(112px,22vw,176px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:repeating-radial-gradient(circle,#171a19 0 3px,#333632 4px 5px,#111514 6px 8px);border:5px solid #090b0b;box-shadow:0 8px 24px #000,0 0 0 1px #6e5a3b;position:relative}
-.dj-vinyl:before{content:"";position:absolute;inset:28%;border-radius:50%;background:radial-gradient(circle,#d8bd88 0 5%,#8e7045 6% 12%,#1b201d 13% 100%);border:1px solid #d2b77f}
-.dj-vinyl span{z-index:1;font:10px "DM Mono",monospace;color:#f4e5c6}
-.dj-vinyl.spinning{animation:djSpin 1.8s linear infinite}
-@keyframes djSpin{to{transform:rotate(360deg)}}
-.dj-deck .arcade-action{width:100%;max-width:220px}
-.dj-mixer{margin-top:16px;padding:18px;border:1px solid rgba(201,166,107,.3);background:#0c1110}
-.dj-control{display:grid;gap:8px;margin:10px 0}
-.dj-control label{display:flex;justify-content:space-between;gap:10px;color:#d9d1bf;font:9px "DM Mono",monospace;letter-spacing:1px}
-.dj-control output{color:var(--gold2)}
-.dj-control input{width:100%;accent-color:#c9a66b}
-.dj-eq{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.dj-scratch{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;border-top:1px solid #343a36;margin-top:15px;padding-top:15px;color:var(--gold2);font:9px "DM Mono",monospace;letter-spacing:1px}
-.dj-scratch button{width:56px;height:56px;border-radius:50%;border:1px solid #b7975e;background:radial-gradient(circle,#c9a66b,#705331);color:#101311;font-size:26px;touch-action:none}
-.dj-scratch small{color:#8f9992;font-size:8px}
-@media(max-width:520px){.dj-decks{gap:8px}.dj-deck{padding:14px 8px}.dj-deck .arcade-action{font-size:8px;padding:11px 5px}.dj-mixer{padding:13px}.dj-toolbar{align-items:flex-start}}
+
+/* RHYME RUSH RAP BATTLE */
+.rhyme-rush{grid-column:1/-1;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,rgba(201,166,107,.12),transparent 58%),linear-gradient(145deg,#1a1e1d,#0b0e0f)}
+.rr-top,.rr-footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--gold2);font:9px "DM Mono",monospace;letter-spacing:1px;margin:18px 0 10px}
+.rr-meter{height:5px;background:#303634;overflow:hidden;border-radius:9px}.rr-meter i{display:block;width:100%;height:100%;background:linear-gradient(90deg,#c9a66b,#f3dfa9);transition:width .12s linear}
+.rr-stage{min-height:170px;margin:18px 0;padding:26px 16px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:1px solid rgba(201,166,107,.28);background:radial-gradient(circle,rgba(201,166,107,.12),transparent 68%),#0b0e0e;position:relative}
+.rr-stage:after{content:"";position:absolute;inset:10px;border:1px solid rgba(255,255,255,.035);pointer-events:none}
+.rr-stage small{font:9px "DM Mono",monospace;letter-spacing:2px;color:#a8aaa2}.rr-stage strong{font-size:clamp(38px,8vw,64px);letter-spacing:2px;color:var(--gold2);line-height:1.15;margin:8px 0;text-shadow:0 0 30px rgba(201,166,107,.2)}.rr-stage span{font-size:11px;color:#aeb5b0}
+.rr-entry{display:grid;grid-template-columns:1fr auto;gap:10px}.rr-entry input{min-width:0;background:#090c0c;border:1px solid #51564f;color:#f5f5f2;padding:14px 15px;outline:none}.rr-entry input:focus{border-color:var(--gold)}.rr-entry button{min-width:120px}.rr-feedback{min-height:28px;margin:12px 0;color:#c8c6bd;font-size:11px;text-align:center}.rr-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.rr-footer{border-top:1px solid #343a36;padding-top:14px;margin-top:18px;color:#aeb5b0}
+@media(max-width:520px){.rr-top{font-size:8px}.rr-entry{grid-template-columns:1fr}.rr-entry button{width:100%}.rr-stage{min-height:150px}.rr-actions>*{flex:1}}
 </style>
 </head>
 <body>
@@ -638,23 +623,18 @@ body>header,body>main,body>footer{position:relative;z-index:2}
  <div class="piano-actions"><button class="arcade-action" id="pianoRecord" type="button">● RECORD</button><button class="arcade-action" id="pianoPlayback" type="button" disabled>▶ PLAY RECORDING</button><button class="arcade-action secondary-action" id="pianoClear" type="button">CLEAR</button></div>
  <p class="piano-hint">Tap the keys · Or use A W S E D F T G Y H U J K O L P</p>
 </article>
-<article class="arcade-card dj-showdown" id="djShowdown">
- <div class="arcade-card-head"><small>04 / DJ ARENA</small><small>🎧 DJ SHOWDOWN</small></div>
- <h3>TAKE CONTROL OF THE DECKS.</h3>
- <p class="arcade-desc">Mix two live rhythm decks, switch styles, ride the crossfader and scratch the vinyl. Build your own mini DJ set right here.</p>
- <div class="dj-toolbar"><label>SET VIBE <select id="djGenre"><option value="hiphop">HIP-HOP / TRAP</option><option value="house">DEEP HOUSE</option><option value="edm">EDM / CLUB</option></select></label><span id="djStatus" aria-live="polite">AUDIO ENGINE READY</span></div>
- <div class="dj-decks">
-  <div class="dj-deck" data-deck="A"><div class="dj-vinyl" id="djVinylA"><span> A </span></div><b>DECK A</b><small id="djTrackA">GROOVE ONE · 90 BPM</small><button class="arcade-action dj-play" id="djPlayA" type="button">▶ PLAY DECK A</button><button class="arcade-action secondary-action dj-cue" id="djCueA" type="button">CUE / STOP</button></div>
-  <div class="dj-deck" data-deck="B"><div class="dj-vinyl alt" id="djVinylB"><span> B </span></div><b>DECK B</b><small id="djTrackB">GROOVE TWO · 90 BPM</small><button class="arcade-action dj-play" id="djPlayB" type="button">▶ PLAY DECK B</button><button class="arcade-action secondary-action dj-cue" id="djCueB" type="button">CUE / STOP</button></div>
- </div>
- <div class="dj-mixer">
-  <div class="dj-control"><label for="djCross">CROSSFADER <output id="djCrossValue">50 / 50</output></label><input id="djCross" type="range" min="0" max="100" value="50"></div>
-  <div class="dj-eq"><div class="dj-control"><label for="djBass">BASS <output id="djBassValue">0</output></label><input id="djBass" type="range" min="-12" max="12" value="0"></div><div class="dj-control"><label for="djTreble">TREBLE <output id="djTrebleValue">0</output></label><input id="djTreble" type="range" min="-12" max="12" value="0"></div></div>
-  <div class="dj-control"><label for="djMaster">MASTER VOLUME <output id="djMasterValue">70%</output></label><input id="djMaster" type="range" min="0" max="100" value="70"></div>
-  <div class="dj-scratch"><span>VINYL SCRATCH</span><button id="djScratch" type="button" aria-label="Scratch the vinyl">↻</button><small>PRESS & DRAG / HOLD TO SCRATCH</small></div>
- </div>
- <p class="arcade-status" id="djFeedback" aria-live="polite">START EITHER DECK. MIX BOTH FOR THE FULL DJ EXPERIENCE.</p>
- <button class="arcade-action secondary-action" id="djStopAll" type="button">■ STOP BOTH DECKS</button>
+<article class="arcade-card rhyme-rush" id="rhymeRush">
+ <div class="arcade-card-head"><small>04 / RAP ARENA</small><small>🎤 RHYME RUSH</small></div>
+ <h3>OWN THE BEAT. WIN THE CROWD.</h3>
+ <p class="arcade-desc">A fast freestyle word battle. Catch the beat, find rhymes before the clock runs out, build combos and climb through three rounds.</p>
+ <div class="rr-top"><span id="rrRound">ROUND 01 / 03</span><span id="rrClock">30.0s</span><span id="rrScore">SCORE 0000</span></div>
+ <div class="rr-meter"><i id="rrTimeBar"></i></div>
+ <div class="rr-stage"><small>YOUR WORD TO FLIP</small><strong id="rrPrompt">READY?</strong><span id="rrHint">Press START to enter the cypher</span></div>
+ <div class="rr-entry"><input id="rrAnswer" type="text" maxlength="24" autocomplete="off" placeholder="Type a rhyme..." aria-label="Type a rhyming word"><button class="arcade-action" id="rrSubmit" type="button" disabled>DROP IT ↗</button></div>
+ <div class="rr-feedback" id="rrFeedback" aria-live="polite">Find a word with the same ending sound. Stack clean rhymes for a combo!</div>
+ <div class="rr-actions"><button class="arcade-action" id="rrStart" type="button">▶ START THE BATTLE</button><button class="arcade-action secondary-action" id="rrBeat" type="button">♫ BEAT: OFF</button></div>
+ <div class="rr-footer"><span id="rrCombo">COMBO ×0</span><span id="rrBest">PERSONAL BEST 0000</span></div>
+ <p class="piano-hint">Tip: rhyme by sound, not spelling. Works with phone keyboard too.</p>
 </article>
 </div>
 </div></section>
@@ -846,38 +826,30 @@ if(matchMedia('(pointer:fine)').matches){
 
 <script>
 (()=> {
- const $=id=>document.getElementById(id);
- const status=$('djStatus'), feedback=$('djFeedback');
- if(!$('djShowdown')||$('djShowdown').dataset.ready)return;
- $('djShowdown').dataset.ready='1';
- let ctx=null, master=null, decks={}, scratchOsc=null, scratchGain=null;
- const genre=$('djGenre');
- const presets={hiphop:{bpm:90,tracks:['BOOM BAP GROOVE','TRAP NIGHT DRIVE']},house:{bpm:122,tracks:['DEEP HOUSE FLOW','AFTERHOURS CLUB']},edm:{bpm:128,tracks:['FESTIVAL BUILD','MAINSTAGE DROP']}};
- function audio(){
-  if(!ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC){status.textContent='WEB AUDIO NOT SUPPORTED';return false}ctx=new AC();master=ctx.createGain();master.gain.value=.7;master.connect(ctx.destination);['A','B'].forEach((id,i)=>{const gain=ctx.createGain(),bass=ctx.createBiquadFilter(),treble=ctx.createBiquadFilter();bass.type='lowshelf';bass.frequency.value=180;treble.type='highshelf';treble.frequency.value=3200;gain.connect(bass);bass.connect(treble);treble.connect(master);decks[id]={gain,bass,treble,timer:null,step:0,playing:false,osc:[]};});crossfade();}
-  if(ctx.state==='suspended')ctx.resume();return true;
- }
- function crossfade(){if(!decks.A||!decks.B)return;const x=+$('djCross').value/100;decks.A.gain.gain.setTargetAtTime(Math.cos(x*Math.PI/2),ctx.currentTime,.025);decks.B.gain.gain.setTargetAtTime(Math.sin(x*Math.PI/2),ctx.currentTime,.025)}
- function tone(deck,freq,dur,type,vol,when){const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(freq,when);g.gain.setValueAtTime(.0001,when);g.gain.exponentialRampToValueAtTime(vol,when+.008);g.gain.exponentialRampToValueAtTime(.0001,when+dur);o.connect(g);g.connect(deck.gain);o.start(when);o.stop(when+dur+.02)}
- function hit(id,step){const d=decks[id],t=ctx.currentTime+.01,style=genre.value;if(step%4===0){tone(d,style==='house'?55:style==='edm'?48:52,.16,'sine',.8,t);tone(d,style==='hiphop'?105:85,.07,'triangle',.22,t)}
- if(step%4===2){tone(d,style==='house'?190:style==='edm'?220:175,.11,'triangle',.25,t)}
- if(step%2===1){tone(d,style==='edm'?8500:style==='house'?7200:6200,.035,'square',.045,t)}
- if(style==='trap'&&step%8===6)tone(d,style==='house'?440:style==='edm'?660:330,.08,'sine',.08,t)}
- function play(id){if(!audio())return;const d=decks[id];if(d.playing)return;d.playing=true;d.step=0;const bpm=presets[genre.value].bpm;const interval=60000/bpm/4;hit(id,d.step++);d.timer=setInterval(()=>{if(!d.playing)return;hit(id,d.step++%16)},interval);$('djVinyl'+id).classList.add('spinning');$('djPlay'+id).textContent='Ⅱ PAUSE DECK '+id;status.textContent='DECK '+id+' LIVE · '+bpm+' BPM';feedback.textContent='NICE. BRING IN THE OTHER DECK AND RIDE THE CROSSFADER.'}
- function stop(id){const d=decks[id];if(!d)return;d.playing=false;clearInterval(d.timer);$('djVinyl'+id).classList.remove('spinning');$('djPlay'+id).textContent='▶ PLAY DECK '+id}
- ['A','B'].forEach(id=>{$('djPlay'+id).addEventListener('click',()=>{if(!audio())return;decks[id].playing?stop(id):play(id)});$('djCue'+id).addEventListener('click',()=>{if(decks[id]?.playing){stop(id);status.textContent='DECK '+id+' CUED'}else{if(audio()){hit(id,0);status.textContent='DECK '+id+' CUE HIT'}}})});
- genre.addEventListener('change',()=>{const p=presets[genre.value];['A','B'].forEach((id,i)=>{$('djTrack'+id).textContent=p.tracks[i]+' · '+p.bpm+' BPM';if(decks[id]?.playing){stop(id);play(id)}});status.textContent='STYLE LOADED · '+p.bpm+' BPM'});
- $('djCross').addEventListener('input',e=>{if(audio())crossfade();$('djCrossValue').textContent=(100-e.target.value)+' / '+e.target.value});
- $('djBass').addEventListener('input',e=>{if(audio())Object.values(decks).forEach(d=>d.bass.gain.setTargetAtTime(+e.target.value,ctx.currentTime,.03));$('djBassValue').textContent=e.target.value});
- $('djTreble').addEventListener('input',e=>{if(audio())Object.values(decks).forEach(d=>d.treble.gain.setTargetAtTime(+e.target.value,ctx.currentTime,.03));$('djTrebleValue').textContent=e.target.value});
- $('djMaster').addEventListener('input',e=>{if(audio())master.gain.setTargetAtTime(+e.target.value/100,ctx.currentTime,.03);$('djMasterValue').textContent=e.target.value+'%'});
- const scratch=$('djScratch');let scratching=false;
- function scratchStart(e){e.preventDefault();if(!audio())return;scratching=true;scratch.setPointerCapture?.(e.pointerId);scratchOsc=ctx.createOscillator();scratchGain=ctx.createGain();scratchOsc.type='sawtooth';scratchOsc.frequency.value=95;scratchGain.gain.value=.0001;scratchOsc.connect(scratchGain);scratchGain.connect(master);scratchOsc.start();scratchGain.gain.setTargetAtTime(.07,ctx.currentTime,.02);feedback.textContent='SCRATCH IT UP!'}
- function scratchMove(e){if(!scratching||!scratchOsc)return;const rect=scratch.getBoundingClientRect(),pos=Math.max(0,Math.min(1,(e.clientX-rect.left)/rect.width));scratchOsc.frequency.setTargetAtTime(55+pos*900,ctx.currentTime,.012)}
- function scratchEnd(){if(!scratching)return;scratching=false;if(scratchGain)scratchGain.gain.setTargetAtTime(.0001,ctx.currentTime,.025);if(scratchOsc){scratchOsc.stop(ctx.currentTime+.12);scratchOsc=null}feedback.textContent='SCRATCH COMPLETE · KEEP THE MIX MOVING'}
- scratch.addEventListener('pointerdown',scratchStart);scratch.addEventListener('pointermove',scratchMove);scratch.addEventListener('pointerup',scratchEnd);scratch.addEventListener('pointercancel',scratchEnd);scratch.addEventListener('lostpointercapture',scratchEnd);
- $('djStopAll').addEventListener('click',()=>{['A','B'].forEach(stop);status.textContent='ALL DECKS STOPPED';feedback.textContent='SET PAUSED. READY FOR YOUR NEXT MIX.'});
- window.addEventListener('pagehide',()=>['A','B'].forEach(stop));
+ const $=id=>document.getElementById(id), root=$('rhymeRush'); if(!root)return;
+ const prompts=[
+  {word:'NIGHT',r:['light','fight','sight','bright','flight','right','tight','might','white','write','height','bite']},
+  {word:'FLOW',r:['go','show','glow','slow','know','throw','grow','snow','low','below','whoa']},
+  {word:'FIRE',r:['higher','wire','desire','inspire','tire','buyer','prior']},
+  {word:'GAME',r:['name','flame','frame','fame','same','claim','aim','blame']},
+  {word:'COLD',r:['gold','bold','told','hold','fold','sold','old','rolled']},
+  {word:'BEAT',r:['street','heat','feet','sweet','repeat','elite','complete','meet']},
+  {word:'DREAM',r:['team','cream','stream','beam','scheme','supreme','extreme']},
+  {word:'TRACK',r:['back','black','stack','crack','attack','pack','sack','jack']}
+ ];
+ let round=0,score=0,combo=0,time=30,active=false,tick=null,beatOn=false,audio=null,best=0,used=new Set();
+ try{best=+(localStorage.getItem('mwaRhymeRushBest')||0)}catch(e){}
+ $('rrBest').textContent='PERSONAL BEST '+String(best).padStart(4,'0');
+ function sound(freq=180,kind='sine',dur=.12){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;audio=audio||new AC();if(audio.state==='suspended')audio.resume();const o=audio.createOscillator(),g=audio.createGain();o.type=kind;o.frequency.value=freq;g.gain.setValueAtTime(.12,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+dur);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+dur)}
+ function prompt(){let p=prompts[Math.floor(Math.random()*prompts.length)];$('rrPrompt').textContent=p.word;$('rrHint').textContent='Find a rhyme. You have '+Math.ceil(time)+' seconds.';root.dataset.rhyme=p.r.join('|');}
+ function paint(){ $('rrClock').textContent=time.toFixed(1)+'s';$('rrTimeBar').style.width=(time/30*100)+'%';$('rrScore').textContent='SCORE '+String(score).padStart(4,'0');$('rrCombo').textContent='COMBO ×'+combo; }
+ function endRound(){active=false;clearInterval(tick);$('rrSubmit').disabled=true;$('rrAnswer').disabled=true;if(round<3){$('rrFeedback').textContent='ROUND CLEAR! Score '+score+'. Get ready for the next cypher.';$('rrStart').disabled=false;$('rrStart').textContent='NEXT ROUND →';}else{$('rrPrompt').textContent='BATTLE OVER';$('rrHint').textContent='FINAL SCORE · '+score;$('rrFeedback').textContent=score>best?'🏆 NEW PERSONAL BEST! You owned the cypher.':'Crowd has spoken. Run it back and beat your score!';if(score>best){best=score;try{localStorage.setItem('mwaRhymeRushBest',best)}catch(e){}$('rrBest').textContent='PERSONAL BEST '+String(best).padStart(4,'0')}$('rrStart').disabled=false;$('rrStart').textContent='PLAY AGAIN ↻';}}
+ function begin(){round=Math.min(3,round+1);if(round===1)score=0;combo=0;time=30;used.clear();active=true;$('rrRound').textContent='ROUND '+String(round).padStart(2,'0')+' / 03';$('rrAnswer').disabled=false;$('rrAnswer').value='';$('rrSubmit').disabled=false;$('rrStart').disabled=true;$('rrStart').textContent='BATTLE LIVE';prompt();paint();$('rrAnswer').focus();clearInterval(tick);tick=setInterval(()=>{time=Math.max(0,time-.1);paint();if(time<=0)endRound()},100);}
+ function submit(){if(!active)return;const val=$('rrAnswer').value.trim().toLowerCase().replace(/[^a-z']/g,'');if(val.length<2)return;const p=prompts.find(x=>x.word===$('rrPrompt').textContent);const valid=p&&p.r.includes(val);if(valid&&!used.has(val)){combo++;const pts=100+Math.min(combo-1,10)*25;score+=pts;time=Math.min(30,time+1.5);$('rrFeedback').textContent='🔥 CLEAN RHYME! +'+pts+' · '+combo+' combo · keep flowing!';sound(300+combo*35,'triangle');used.add(val);prompt();}else if(used.has(val)){$('rrFeedback').textContent='You already dropped that rhyme. Find another!';combo=0;}else{combo=0;$('rrFeedback').textContent='Doesn’t rhyme with '+$('rrPrompt').textContent+'. Try another word!';sound(95,'sawtooth');} $('rrAnswer').value='';paint();$('rrAnswer').focus();}
+ $('rrSubmit').addEventListener('click',submit);$('rrAnswer').addEventListener('keydown',e=>{if(e.key==='Enter')submit()});
+ $('rrStart').addEventListener('click',()=>{if(round>=3||!active)begin()});
+ $('rrBeat').addEventListener('click',()=>{beatOn=!beatOn;$('rrBeat').textContent='♫ BEAT: '+(beatOn?'ON':'OFF');if(beatOn){sound(110,'sine',.2);$('rrFeedback').textContent='Beat mode on — drop your rhymes on the rhythm!';}else $('rrFeedback').textContent='Beat mode off.';});
+ $('rrSubmit').disabled=true;$('rrAnswer').disabled=true;paint();
 })();
 </script>
 </body></html>
