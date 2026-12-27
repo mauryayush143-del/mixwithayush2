@@ -36,10 +36,14 @@ grant usage, select on sequence public.arcade_scores_id_seq to anon, authenticat
 create or replace view public.arcade_top3
 with (security_invoker = true)
 as
-select player_id, player_name, max(score)::integer as high_score
-from public.arcade_scores
-group by player_id, player_name
-order by high_score desc
+select player_id, player_name, score as high_score
+from (
+  select distinct on (player_id)
+    player_id, player_name, score, created_at
+  from public.arcade_scores
+  order by player_id, score desc, created_at asc
+) best_per_player
+order by high_score desc, player_name asc
 limit 3;
 
 grant select on public.arcade_top3 to anon, authenticated;
