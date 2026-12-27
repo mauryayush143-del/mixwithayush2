@@ -871,6 +871,7 @@ window.MWA_LEADERBOARD_CONFIG={url:"YOUR_SUPABASE_PROJECT_URL",key:"YOUR_SUPABAS
   setStatus("Score saved — leaderboard updated!");await refresh();
  };
  refresh();
+ setInterval(refresh,30000);
 })();
 </script>
 
