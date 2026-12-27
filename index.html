@@ -109,6 +109,61 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:40;opa
 @media(max-width:760px){.hero-content:after{display:none}.hero-bg{animation-duration:32s!important}}
 @media(prefers-reduced-motion:reduce){.hero-bg,.hero-content,.hero-kicker,.hero h1,.hero-copy,.hero-actions{animation:none!important;filter:none!important;transform:none!important}}
 
+
+/* SIGNATURE EXPERIENCE — bold, playful, premium */
+:root{--glow-x:50%;--glow-y:50%}
+html{scroll-behavior:smooth}
+body{background-image:radial-gradient(700px circle at var(--glow-x) var(--glow-y),rgba(201,166,107,.055),transparent 48%)}
+.scroll-progress{position:fixed;z-index:80;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,#9d7947,#f4dcae,#fff1d1);box-shadow:0 0 14px rgba(234,210,163,.65);pointer-events:none}
+.hero{min-height:760px}
+.hero-bg{will-change:transform;background-position:center 46%}
+.hero:before{content:"";position:absolute;z-index:0;inset:0;pointer-events:none;background:radial-gradient(ellipse at 78% 48%,rgba(201,166,107,.19),transparent 38%),linear-gradient(115deg,transparent 40%,rgba(201,166,107,.055) 52%,transparent 64%);animation:heroGlow 8s ease-in-out infinite alternate}
+@keyframes heroGlow{from{opacity:.35;transform:translateX(-2%)}to{opacity:1;transform:translateX(2%)}}
+.hero-content{max-width:790px}
+.hero h1{font-size:clamp(58px,9.5vw,120px);letter-spacing:-7px;line-height:.88}
+.hero h1 .gold{background:linear-gradient(110deg,#b88e51 5%,#f0d6a2 48%,#bd965b 85%);background-size:200% auto;background-clip:text;-webkit-background-clip:text;color:transparent;animation:goldFlow 6s linear infinite}
+@keyframes goldFlow{to{background-position:200% center}}
+.hero-kicker{display:inline-flex;align-items:center;border:1px solid rgba(234,210,163,.28);background:rgba(8,10,10,.42);padding:10px 13px;backdrop-filter:blur(8px)}
+.hero-kicker:before{content:"";width:7px;height:7px;border-radius:50%;background:#b8d6a0;box-shadow:0 0 12px #b8d6a0;margin-right:10px;animation:statusBlink 1.7s infinite}
+@keyframes statusBlink{50%{opacity:.3;box-shadow:0 0 2px #b8d6a0}}
+.hero-actions .btn{position:relative;overflow:hidden}
+.hero-actions .btn:after{content:"";position:absolute;top:-60%;left:-80%;width:45%;height:220%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.34),transparent);transition:left .65s}
+.hero-actions .btn:hover:after{left:140%}
+.hero-stat{transition:transform .3s,border-color .3s}
+.hero-stat:hover{transform:translateY(-5px);border-color:var(--gold2)}
+.marquee{overflow:hidden;white-space:nowrap;padding:19px 0;background:linear-gradient(90deg,#0b0d0e,#151514,#0b0d0e);text-align:left}
+.marquee-track{display:flex;width:max-content;animation:marqueeRun 28s linear infinite}
+.marquee-track span{padding:0 30px;font:10px "DM Mono",monospace;letter-spacing:3px;color:#d0c3aa}
+.marquee-track b{color:var(--gold);font-weight:400}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes marqueeRun{to{transform:translateX(-50%)}}
+.sound-float{position:absolute;z-index:3;right:max(4vw,28px);bottom:42px;width:235px;padding:17px 18px;background:rgba(10,12,12,.72);border:1px solid rgba(234,210,163,.35);backdrop-filter:blur(16px);box-shadow:0 18px 60px rgba(0,0,0,.35);animation:floatCard 5s ease-in-out infinite}
+@keyframes floatCard{50%{transform:translateY(-9px)}}
+.sound-float-top{display:flex;justify-content:space-between;align-items:center;font:9px "DM Mono",monospace;letter-spacing:1.5px;color:#d7c39e}
+.sound-float-top span:last-child{color:#a9c88c}
+.sound-bars{height:43px;display:flex;align-items:center;gap:4px;margin:13px 0 10px}
+.sound-bars i{display:block;flex:1;height:var(--bar);background:linear-gradient(0deg,#927143,#ead2a3);border-radius:2px;transform-origin:center;animation:equalize var(--speed) ease-in-out infinite alternate;animation-delay:var(--delay);box-shadow:0 0 9px rgba(201,166,107,.17)}
+@keyframes equalize{from{transform:scaleY(.22);opacity:.55}to{transform:scaleY(1);opacity:1}}
+.sound-float-foot{display:flex;justify-content:space-between;font:8px "DM Mono",monospace;color:#a8aeaa;letter-spacing:1px}
+.sound-float-foot strong{color:var(--white);font-weight:500}
+.project-card,.service,.price-card{position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s}
+.project-card:after,.service:after,.price-card:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(320px circle at var(--card-x,50%) var(--card-y,50%),rgba(201,166,107,.14),transparent 65%);transition:opacity .35s}
+.project-card:hover:after,.service:hover:after,.price-card:hover:after{opacity:1}
+.project-card:hover,.service:hover,.price-card:hover{transform:translateY(-8px);box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.project-open,.project-caption{position:relative;z-index:1}
+.service,.price-card{isolation:isolate}
+.service>* ,.price-card>*{position:relative;z-index:1}
+.nav-links a{position:relative}
+.nav-links a:after{content:"";position:absolute;left:0;bottom:-8px;width:100%;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.nav-links a:hover:after,.nav-links a.nav-active:after{transform:scaleX(1)}
+.nav-links a.nav-active{color:var(--gold2)}
+.float-book{position:fixed;z-index:35;right:25px;bottom:24px;display:flex;align-items:center;gap:10px;padding:13px 17px;background:var(--gold);color:#101112;border:1px solid #f0d6a2;font:9px "DM Mono",monospace;letter-spacing:1.4px;box-shadow:0 8px 28px rgba(0,0,0,.35);transition:transform .25s,box-shadow .25s}
+.float-book:hover{transform:translateY(-4px);box-shadow:0 12px 34px rgba(201,166,107,.25)}
+.float-book span{font-size:15px}
+@media(max-width:760px){.hero{min-height:700px}.hero h1{letter-spacing:-4px}.sound-float{right:18px;bottom:18px;width:195px;padding:12px 14px}.hero-scroll{display:none}.float-book{right:13px;bottom:13px;padding:11px 13px;font-size:8px}.marquee-track{animation-duration:22s}}
+@media(max-width:520px){.hero{min-height:740px}.hero-content{padding:72px 0 165px}.hero h1{font-size:clamp(53px,15vw,76px)}.sound-float{bottom:17px;left:15px;right:auto;width:190px}.hero-bottom{margin-top:40px;gap:15px}.hero-stat{padding-left:9px}.hero-stat strong{font-size:12px}.hero-stat span{font-size:7px}}
+@media(prefers-reduced-motion:reduce){.marquee-track,.sound-float,.sound-bars i,.hero:before,.hero h1 .gold{animation:none!important}.hero-bg{transform:none!important}}
+
 </style>
 </head>
 <body>
@@ -130,7 +185,8 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:40;opa
 <div class="hero-actions"><a class="btn" href="#contact">LET'S CREATE <span class="btn-arrow">↗</span></a><a class="btn btn-outline" href="#portfolio">EXPLORE THE WORK</a></div>
 <div class="hero-bottom"><div class="hero-stat"><strong>Mixing</strong><span>Clarity & balance</span></div><div class="hero-stat"><strong>Mastering</strong><span>Release finish</span></div><div class="hero-stat"><strong>Production</strong><span>Your creative vision</span></div></div>
 </div></div><div class="hero-scroll">SCROLL TO EXPLORE</div></section>
-<div class="marquee">MIXING ✦ MASTERING ✦ BEAT PRODUCTION ✦ VOCAL DETAIL ✦ SOUND DESIGN</div>
+<div class="sound-float" aria-label="Animated audio visualizer"><div class="sound-float-top"><span>STUDIO SIGNAL</span><span>● ONLINE</span></div><div class="sound-bars" aria-hidden="true"><i style="--bar:12px;--speed:0.35s;--delay:0s"></i><i style="--bar:29px;--speed:0.48s;--delay:-0.17s"></i><i style="--bar:15px;--speed:0.61s;--delay:-0.34s"></i><i style="--bar:32px;--speed:0.74s;--delay:-0.51s"></i><i style="--bar:18px;--speed:0.87s;--delay:-0.68s"></i><i style="--bar:35px;--speed:0.35s;--delay:-0.8500000000000001s"></i><i style="--bar:21px;--speed:0.48s;--delay:-1.02s"></i><i style="--bar:38px;--speed:0.61s;--delay:0s"></i><i style="--bar:24px;--speed:0.74s;--delay:-0.17s"></i><i style="--bar:41px;--speed:0.87s;--delay:-0.34s"></i><i style="--bar:27px;--speed:0.35s;--delay:-0.51s"></i><i style="--bar:13px;--speed:0.48s;--delay:-0.68s"></i><i style="--bar:30px;--speed:0.61s;--delay:-0.8500000000000001s"></i><i style="--bar:16px;--speed:0.74s;--delay:-1.02s"></i><i style="--bar:33px;--speed:0.87s;--delay:0s"></i><i style="--bar:19px;--speed:0.35s;--delay:-0.17s"></i><i style="--bar:36px;--speed:0.48s;--delay:-0.34s"></i><i style="--bar:22px;--speed:0.61s;--delay:-0.51s"></i><i style="--bar:39px;--speed:0.74s;--delay:-0.68s"></i><i style="--bar:25px;--speed:0.87s;--delay:-0.8500000000000001s"></i><i style="--bar:42px;--speed:0.35s;--delay:-1.02s"></i><i style="--bar:28px;--speed:0.48s;--delay:0s"></i><i style="--bar:14px;--speed:0.61s;--delay:-0.17s"></i></div><div class="sound-float-foot"><span> MIX / MASTER / REPEAT</span><strong>MWA®</strong></div></div>
+<div class="marquee" aria-label="Mixing, mastering, beat production, vocal detail and sound design"><div class="marquee-track" aria-hidden="true"><span>MIXING <b>✦</b> MASTERING <b>✦</b> BEAT PRODUCTION <b>✦</b> VOCAL DETAIL <b>✦</b> SOUND DESIGN <b>✦</b></span><span>MIXING <b>✦</b> MASTERING <b>✦</b> BEAT PRODUCTION <b>✦</b> VOCAL DETAIL <b>✦</b> SOUND DESIGN <b>✦</b></span></div></div>
 <section class="section" id="dashboard"><div class="container dashboard-grid">
 <div><div class="eyebrow">THE SOUND CHECK / DASHBOARD</div><h2>THE DIFFERENCE<br>IS IN THE <em>DETAIL.</em></h2><p class="lead">A mix should feel clear, balanced and alive. Listen to the same demo before and after processing. Tap play on either version to compare the transformation.</p><p class="lead" style="font-size:12px">For the fairest comparison, listen on the same device at a comfortable volume.</p></div>
 <div class="demo-panel"><div class="demo-top"><div><div class="eyebrow">A / B LISTENING ROOM</div><div class="demo-title">Before the polish. After the polish.</div></div><span class="live-tag">AUDIO DEMO</span></div>
@@ -214,6 +270,7 @@ body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:40;opa
 <div class="contact-form"><h3>Send a project enquiry</h3><form id="contactForm"><div class="form-grid"><input id="clientName" name="name" placeholder="Your name" required autocomplete="name"><input id="clientEmail" name="email" type="email" placeholder="Email address" autocomplete="email"><select id="clientService" name="service" required><option value="">Choose a service</option><option>Mixing</option><option>Mastering</option><option>Mixing + Mastering</option><option>Beat Production</option><option>Vocal Tuning</option><option>Other</option></select></div><textarea id="clientMessage" name="message" placeholder="Tell me about your track, references and timeline..." required></textarea><button class="btn" type="submit">SEND VIA WHATSAPP <span class="btn-arrow">↗</span></button><p class="form-note">Your message opens in WhatsApp so you can review and send it.</p></form></div></div></div></section>
 </main>
 <footer><div class="container footer-inner"><a class="footer-brand" href="#home">MIX WITH <b>AYUSH</b></a><span>© <span id="year"></span> MIX WITH AYUSH. ALL RIGHTS RESERVED.</span><a href="#home">BACK TO TOP ↑</a></div></footer>
+<a class="float-book" href="#contact">BOOK A SESSION <span>↗</span></a>
 <div class="modal" id="videoModal" role="dialog" aria-modal="true" aria-label="Portfolio video"><div class="modal-box"><button class="modal-close" id="modalClose" type="button">CLOSE ✕</button><iframe id="videoFrame" title="YouTube portfolio video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></div>
 <script>
 (function(){
@@ -270,5 +327,19 @@ if('IntersectionObserver' in window){
  revealTargets.forEach(el=>observer.observe(el));
 }else{revealTargets.forEach(el=>el.classList.add('is-visible'));}
 
+
+/* Signature interactions */
+const navSections=[...document.querySelectorAll('main section[id]')];
+const navAnchors=[...document.querySelectorAll('.nav-links a')];
+if('IntersectionObserver' in window){
+ const navObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){navAnchors.forEach(a=>a.classList.toggle('nav-active',a.getAttribute('href')==='#'+entry.target.id));}}),{rootMargin:'-35% 0px -55% 0px'});
+ navSections.forEach(section=>navObserver.observe(section));
+}
+document.querySelectorAll('.project-card,.service,.price-card').forEach(card=>{
+ card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect();card.style.setProperty('--card-x',(e.clientX-r.left)+'px');card.style.setProperty('--card-y',(e.clientY-r.top)+'px');});
+});
+if(matchMedia('(pointer:fine)').matches){
+ document.addEventListener('pointermove',e=>{document.body.style.setProperty('--glow-x',e.clientX+'px');document.body.style.setProperty('--glow-y',e.clientY+'px');},{passive:true});
+}
 </script>
 </body></html>
