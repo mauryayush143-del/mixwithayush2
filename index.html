@@ -459,6 +459,13 @@ body>header,body>main,body>footer{position:relative;z-index:2}
 .melody-key{min-height:72px;font-size:17px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
 .melody-key small{font-size:7px;color:#9ba49e}
 .melody-key.lit{background:rgba(201,166,107,.22);border-color:var(--gold);box-shadow:0 0 20px rgba(201,166,107,.18)}
+ .drop-lane{height:64px;position:relative;margin:16px 0 8px;border:1px solid #39413d;background:repeating-linear-gradient(90deg,#111615 0,#111615 9%,#171d19 9%,#171d19 10%);overflow:hidden}
+ .drop-zone{position:absolute;left:72%;top:0;bottom:0;width:13%;background:rgba(201,166,107,.18);border-left:1px solid var(--gold);border-right:1px solid var(--gold);box-shadow:0 0 22px rgba(201,166,107,.13)}
+ .drop-runner{position:absolute;left:0;top:8px;width:7px;height:46px;border-radius:5px;background:#f3d69e;box-shadow:0 0 17px #d9b875}
+ .drop-combo{text-align:center;color:var(--gold2);font:9px "DM Mono",monospace;letter-spacing:1.3px;min-height:22px;margin:9px 0}
+ .drop-hit{width:100%;height:66px;border:1px solid #d9b875;background:radial-gradient(circle,rgba(201,166,107,.32),#171b18 72%);color:#f5e4c2;font:800 15px Manrope,sans-serif;letter-spacing:1.5px;cursor:pointer;touch-action:manipulation}
+ .drop-hit:active{transform:scale(.985);background:radial-gradient(circle,rgba(201,166,107,.55),#171b18 72%)}
+ .drop-hit:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:900px){.arcade-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.arcade-heading{display:block;margin:38px 0 14px}.arcade-heading p{margin-top:7px}.arcade-grid{grid-template-columns:1fr;gap:11px;margin-top:22px}.arcade-card,.arcade-card:last-child{grid-column:auto;padding:18px}.arcade-card .arcade-desc{min-height:0}.melody-key{min-height:65px}}
 
@@ -605,14 +612,16 @@ body>header,body>main,body>footer{position:relative;z-index:2}
  <div class="piano-actions"><button class="arcade-action" id="pianoRecord" type="button">● RECORD</button><button class="arcade-action" id="pianoPlayback" type="button" disabled>▶ PLAY RECORDING</button><button class="arcade-action secondary-action" id="pianoClear" type="button">CLEAR</button></div>
  <p class="piano-hint">Tap the keys · Or use A W S E D F T G Y H U J K O L P</p>
 </article>
-<article class="arcade-card" id="melodyHeist">
- <div class="arcade-card-head"><small>04 / MELODY MEMORY</small><small>🎹 MELODY HEIST</small></div>
- <h3>STEAL THE MELODY.</h3><p class="arcade-desc">Listen to a glowing note sequence, then replay it in the exact order. Every level adds another note. One wrong key ends the run.</p>
- <div class="arcade-metrics"><span>LEVEL<b id="mhLevel">01</b></span><span>SCORE<b id="mhScore">0000</b></span><span>BEST<b id="mhBest">0000</b></span></div>
- <p class="arcade-status" id="mhStatus" aria-live="polite">PRESS START AND LISTEN CLOSELY.</p>
- <div class="melody-keys" id="mhKeys"><button class="melody-key" type="button" data-note="0">C<small>DO</small></button><button class="melody-key" type="button" data-note="1">D<small>RE</small></button><button class="melody-key" type="button" data-note="2">E<small>MI</small></button><button class="melody-key" type="button" data-note="3">G<small>SOL</small></button><button class="melody-key" type="button" data-note="4">A<small>LA</small></button></div>
- <button class="arcade-action" id="mhStart" type="button">START MELODY HEIST ↗</button>
-</article>
+<article class="arcade-card drop-arena" id="dropArena">
+  <div class="arcade-card-head"><small>04 / RHYTHM BATTLE</small><small>⚡ DROP ARENA</small></div>
+  <h3>HIT THE DROP. OWN THE CROWD.</h3><p class="arcade-desc">A moving beat sweeps across the lane. Tap DROP exactly when it enters the gold zone. Build combos, survive faster rounds and chase your high score.</p>
+  <div class="arcade-metrics"><span>ROUND<b id="daRound">01</b></span><span>SCORE<b id="daScore">0000</b></span><span>BEST<b id="daBest">0000</b></span></div>
+  <div class="drop-lane" id="dropLane"><span class="drop-zone"></span><span class="drop-runner" id="dropRunner"></span></div>
+  <div class="drop-combo" id="dropCombo">READY TO DROP?</div>
+  <button class="drop-hit" id="dropHit" type="button">⚡ DROP THE BEAT</button>
+  <p class="arcade-status" id="dropStatus" aria-live="polite">PRESS START, THEN HIT THE GOLD ZONE.</p>
+  <button class="arcade-action" id="dropStart" type="button">START DROP ARENA ↗</button>
+ </article>
 </div>
 </div></section>
 <section class="section" id="services"><div class="container"><div class="section-head"><div class="eyebrow">WHAT I DO / SERVICES</div><h2>CRAFTED FOR<br><em>YOUR SOUND.</em></h2><p class="lead">Dedicated sessions for the parts of your music that matter most. Pick the service that fits your next move.</p></div>
@@ -786,18 +795,17 @@ if(matchMedia('(pointer:fine)').matches){
   const map={KeyA:0,KeyW:1,KeyS:2,KeyE:3,KeyD:4,KeyF:5,KeyT:6,KeyG:7,KeyY:8,KeyH:9,KeyU:10,KeyJ:11,KeyK:12,KeyO:13,KeyL:14,KeyP:15};
   document.addEventListener("keydown",e=>{if(e.repeat||e.target.matches("input,textarea,select")||!$("pianoStudio").getBoundingClientRect().width)return;if(map[e.code]!==undefined){e.preventDefault();play(map[e.code]);}});
  }
- /* MELODY HEIST */
- if($("mhStart")){
-  const freqs=[261.63,293.66,329.63,392,440],keys=[...$("mhKeys").querySelectorAll("button")];let seq=[],at=0,level=1,score=0,best=readBest("mwaMelodyHeistBest"),active=false,showing=false;
-  $("mhBest").textContent=String(best).padStart(4,"0");
-  const wait=ms=>new Promise(r=>setTimeout(r,ms));
-  async function flash(n){const k=keys[n];k.classList.add("lit");tone(freqs[n],.25,"sine",.22);await wait(260);k.classList.remove("lit");}
-  async function show(){showing=true;active=false;keys.forEach(k=>k.disabled=true);$("mhStatus").textContent="LISTEN TO THE MELODY · "+seq.length+" NOTES";await wait(500);for(const n of seq){if(!showing)return;await flash(n);await wait(130);}showing=false;active=true;at=0;keys.forEach(k=>k.disabled=false);$("mhStatus").textContent="YOUR TURN · REPEAT THE MELODY";}
-  function finish(){active=false;showing=false;keys.forEach(k=>k.disabled=true);$("mhStatus").textContent="WRONG NOTE · SCORE "+score+" · TRY TO BEAT YOUR BEST";$("mhStart").textContent="PLAY AGAIN ↻";}
-  function advance(){level++;seq.push(Math.floor(Math.random()*5));score+=50;$("mhLevel").textContent=String(level).padStart(2,"0");$("mhScore").textContent=String(score).padStart(4,"0");if(score>best){best=score;saveBest("mwaMelodyHeistBest",best);$("mhBest").textContent=String(best).padStart(4,"0");}$("mhStatus").textContent="LEVEL CLEARED! NEXT MELODY GETS LONGER";setTimeout(show,650);}
-  keys.forEach(k=>k.addEventListener("click",async()=>{if(!active)return;const n=Number(k.dataset.note);await flash(n);if(seq[at]!==n){finish();return;}at++;if(at===seq.length){active=false;keys.forEach(x=>x.disabled=true);advance();}}));
-  $("mhStart").addEventListener("click",()=>{audio();seq=[];at=0;level=1;score=0;active=false;showing=false;$("mhLevel").textContent="01";$("mhScore").textContent="0000";$("mhStart").disabled=true;$("mhStart").textContent="MELODY LIVE";seq.push(Math.floor(Math.random()*5));show().finally(()=>$("mhStart").disabled=false);});
-  keys.forEach(k=>k.disabled=true);
+ /* DROP ARENA: precision rhythm timing battle */
+ if($("dropStart")){
+  const runner=$("dropRunner"),hit=$("dropHit"),start=$("dropStart");
+  let active=false,raf=0,started=0,score=0,best=readBest("mwaDropArenaBest"),round=1,combo=0,last=0,position=0,direction=1,speed=.34;
+  $("daBest").textContent=String(best).padStart(4,"0");
+  function paint(){runner.style.left=(position*100)+"%";}
+  function stop(){active=false;cancelAnimationFrame(raf);hit.disabled=true;start.disabled=false;start.textContent="PLAY AGAIN ↻";$("dropStatus").textContent="TIME UP · FINAL SCORE "+score;$("dropCombo").textContent="BEST COMBO: "+combo+" ✦";}
+  function frame(now){if(!active)return;const dt=Math.min(40,now-last||16);last=now;position+=direction*speed*dt/1000;if(position>=.94){position=.94;direction=-1;}if(position<=0){position=0;direction=1;}paint();if(now-started>=35000){stop();return;}raf=requestAnimationFrame(frame);}
+  function begin(){cancelAnimationFrame(raf);active=true;score=0;combo=0;round=1;position=0;direction=1;speed=.34;started=performance.now();last=started;hit.disabled=false;start.disabled=true;start.textContent="SESSION LIVE";$("daScore").textContent="0000";$("daRound").textContent="01";$("dropCombo").textContent="LOCK IN · 35 SECOND RUN";$("dropStatus").textContent="TAP WHEN THE MARKER IS INSIDE THE GOLD ZONE.";paint();raf=requestAnimationFrame(frame);}
+  hit.addEventListener("click",()=>{if(!active)return;const inside=position>=.70&&position<=.87;if(inside){combo++;const points=100+Math.min(combo,20)*15;score+=points;if(combo%5===0){round++;speed=Math.min(.82,speed+.055);$("daRound").textContent=String(round).padStart(2,"0");}tone(440+Math.min(combo,12)*35,.13,"sine",.18);$("dropCombo").textContent=combo>=5?"🔥 "+combo+" HIT COMBO!":"CLEAN HIT! +"+points;$("dropStatus").textContent="PERFECT TIMING · KEEP THE STREAK ALIVE";if(score>best){best=score;saveBest("mwaDropArenaBest",best);$("daBest").textContent=String(best).padStart(4,"0");}}else{combo=0;drum("snare");$("dropCombo").textContent="MISS! COMBO RESET";$("dropStatus").textContent="WAIT FOR THE GOLD ZONE · DON'T SPAM";}$("daScore").textContent=String(score).padStart(4,"0");});
+  start.addEventListener("click",()=>{audio();begin();});hit.disabled=true;
  }
 })();
 </script>
