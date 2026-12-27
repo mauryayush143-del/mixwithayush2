@@ -837,6 +837,43 @@ if(matchMedia('(pointer:fine)').matches){
 })();
 </script>
 
+<!-- Supabase shared leaderboard. Configure the URL and anon key after creating your Supabase project. -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+window.MWA_LEADERBOARD_CONFIG={url:"YOUR_SUPABASE_PROJECT_URL",key:"YOUR_SUPABASE_ANON_KEY"};
+(()=> {
+ const cfg=window.MWA_LEADERBOARD_CONFIG, $=id=>document.getElementById(id);
+ const list=$("leaderboardList"),status=$("leaderboardStatus"),nameInput=$("leaderboardName");
+ if(!list||!status)return;
+ let client=null;
+ try{if(window.supabase&&cfg.url.startsWith("https://")&&cfg.key!=="YOUR_SUPABASE_ANON_KEY")client=window.supabase.createClient(cfg.url,cfg.key);}catch(e){}
+ let playerId="";
+ try{playerId=localStorage.getItem("mwaArcadePlayerId")||"";if(!playerId){playerId=crypto.randomUUID();localStorage.setItem("mwaArcadePlayerId",playerId);}}catch(e){playerId="guest-"+Math.random().toString(36).slice(2);}
+ try{nameInput.value=localStorage.getItem("mwaArcadePlayerName")||"";}catch(e){}
+ function playerName(){return (nameInput.value||"").trim().replace(/[<>]/g,"").slice(0,18);}
+ function setStatus(msg){status.textContent=msg;}
+ function escapeText(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+ async function refresh(){
+  if(!client){setStatus("Backend setup pending — follow the Supabase setup file.");return;}
+  const {data,error}=await client.from("arcade_top3").select("player_id,player_name,high_score").order("high_score",{ascending:false}).limit(3);
+  if(error){setStatus("Leaderboard connection error. Check setup.");return;}
+  if(!data||!data.length){list.innerHTML='<div class="leaderboard-empty">🏆 NO SCORES YET<br><small>Be the first to enter the Hall of Fame.</small></div>';return;}
+  list.innerHTML=data.map((p,i)=>'<div class="leaderboard-row"><div class="leaderboard-rank">'+["01","02","03"][i]+'</div><div><div class="leaderboard-player">'+escapeText(p.player_name)+'</div><div class="leaderboard-sub">ALL-TIME HIGH SCORE</div></div><div class="leaderboard-score">'+Number(p.high_score).toLocaleString("en-IN")+'</div></div>').join("");
+  setStatus("LIVE · UPDATED JUST NOW");
+ }
+ $("savePlayerName").addEventListener("click",()=>{const n=playerName();if(n.length<2){setStatus("Please enter at least 2 characters.");return;}try{localStorage.setItem("mwaArcadePlayerName",n);}catch(e){}setStatus("Name saved. Your next game score will be submitted.");});
+ window.mwaSubmitArcadeScore=async function(game,score){
+  const n=playerName()||(function(){try{return localStorage.getItem("mwaArcadePlayerName")||""}catch(e){return ""}})();
+  if(!n||n.length<2){setStatus("Enter and save your player name before playing for the leaderboard.");nameInput.focus();return;}
+  if(!client){setStatus("Game score earned! Connect Supabase to save it globally.");return;}
+  const {error}=await client.from("arcade_scores").insert({player_id:playerId,player_name:n,game_name:String(game).slice(0,32),score:Math.max(0,Math.floor(Number(score)||0))});
+  if(error){setStatus("Score could not be saved. Please try again.");return;}
+  setStatus("Score saved — leaderboard updated!");await refresh();
+ };
+ refresh();
+})();
+</script>
+
 <script>
 (()=> {
  const $=id=>document.getElementById(id), root=$('rhymeRush'); if(!root)return;
