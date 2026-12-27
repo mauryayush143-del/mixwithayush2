@@ -312,9 +312,60 @@ body>header,body>main,body>footer{position:relative;z-index:1}
  .hero-actions{margin-top:23px}
 }
 
+
+/* IMMERSIVE SOUNDscape + PLAY ZONE */
+#soundscape{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.78;mix-blend-mode:screen}
+body>header,body>main,body>footer{position:relative;z-index:2}
+.ambient-field{z-index:1!important;pointer-events:none}
+.hero{isolation:isolate}
+.hero-bg{animation:heroSettle 2s var(--ease-premium) both,heroDrift 24s ease-in-out infinite alternate}
+@keyframes heroDrift{from{background-position:center center}to{background-position:53% 47%}}
+.section{position:relative}
+.section:nth-of-type(odd):not(.hero){background:linear-gradient(110deg,rgba(201,166,107,.018),transparent 42%,rgba(110,85,160,.025))}
+#playzone{overflow:hidden;background:radial-gradient(ellipse at 50% 0%,rgba(201,166,107,.13),transparent 52%),linear-gradient(145deg,#101315,#090b0d 70%)}
+#playzone:before{content:"";position:absolute;width:520px;height:520px;border:1px solid rgba(201,166,107,.13);border-radius:50%;right:-220px;top:15%;box-shadow:0 0 0 45px rgba(201,166,107,.025),0 0 0 95px rgba(201,166,107,.018);animation:ringDrift 28s linear infinite;pointer-events:none}
+.playzone-shell{display:grid;grid-template-columns:.8fr 1.2fr;gap:28px;align-items:stretch}
+.playzone-intro{padding:30px 0}
+.playzone-kicker{font:10px "DM Mono",monospace;letter-spacing:2px;color:var(--gold)}
+.playzone-intro h2{font-size:clamp(38px,5.5vw,66px)}
+.playzone-intro p{color:#aeb5b5;max-width:390px;font-size:14px;line-height:1.9}
+.playzone-pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
+.playzone-pills span{border:1px solid #3c4140;padding:8px 11px;color:#c5c8c3;font:9px "DM Mono",monospace;letter-spacing:1px}
+.rhythm-game{position:relative;padding:30px;border:1px solid rgba(201,166,107,.32);background:linear-gradient(145deg,rgba(29,33,32,.96),rgba(12,15,16,.97));box-shadow:0 25px 80px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.04);overflow:hidden}
+.rhythm-game:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 25%,rgba(201,166,107,.07),transparent 65%);transform:translateX(-100%);animation:panelShimmer 9s ease-in-out infinite;pointer-events:none}
+.game-top,.game-stats,.game-controls{position:relative;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.game-top{padding-bottom:18px;border-bottom:1px solid #303635}
+.game-title{font-size:17px;font-weight:800;letter-spacing:.4px}
+.game-live{font:9px "DM Mono",monospace;color:#c6e5b7;letter-spacing:1.3px}
+.game-live:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#9be18b;margin-right:7px;box-shadow:0 0 12px #9be18b}
+.game-stats{padding:20px 0}
+.game-stat small{display:block;font:9px "DM Mono",monospace;color:#929b99;letter-spacing:1px}
+.game-stat strong{font-size:25px;letter-spacing:-1px;color:#f4f0e7}
+.game-stat strong em{font-style:normal;color:var(--gold)}
+.beat-stage{height:190px;position:relative;display:grid;place-items:center;border:1px solid #333b39;background:radial-gradient(circle,rgba(201,166,107,.10),rgba(10,13,13,.2) 58%),repeating-linear-gradient(90deg,transparent 0 39px,rgba(255,255,255,.025) 40px);overflow:hidden}
+.beat-ring{width:132px;height:132px;border:1px solid rgba(201,166,107,.5);border-radius:50%;display:grid;place-items:center;position:relative;transition:transform .12s ease,box-shadow .12s ease}
+.beat-ring:before,.beat-ring:after{content:"";position:absolute;inset:13px;border:1px solid rgba(201,166,107,.25);border-radius:50%}
+.beat-ring:after{inset:-12px;border-color:rgba(201,166,107,.12)}
+.beat-ring.pulse{transform:scale(1.12);box-shadow:0 0 38px rgba(201,166,107,.35)}
+.beat-core{width:70px;height:70px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#ead2a3,#9b7744);color:#101211;font-size:22px;box-shadow:0 0 35px rgba(201,166,107,.24)}
+.beat-word{position:absolute;bottom:13px;font:9px "DM Mono",monospace;color:#b9bdb6;letter-spacing:2px}
+.game-feedback{min-height:24px;text-align:center;margin:12px 0 3px;font:10px "DM Mono",monospace;letter-spacing:1.5px;color:var(--gold2)}
+.game-controls{justify-content:center;flex-wrap:wrap;margin-top:12px}
+#tapBeat{min-width:190px;min-height:54px;font-size:11px;box-shadow:0 0 30px rgba(201,166,107,.15)}
+#tapBeat:active{transform:scale(.96)}
+#tapBeat:disabled{opacity:.45;cursor:not-allowed}
+.game-hint{text-align:center;color:#838d8b;font-size:10px;margin:14px 0 0}
+.game-result{display:none;text-align:center;padding:12px 0 0;color:#e8e5dc;font-size:13px}
+.game-result.show{display:block}
+.game-result b{color:var(--gold2)}
+@media(max-width:760px){.playzone-shell{grid-template-columns:1fr;gap:10px}.playzone-intro{padding:0 0 8px}.playzone-intro p{max-width:600px}.rhythm-game{padding:20px}.beat-stage{height:165px}}
+@media(max-width:420px){.game-stat strong{font-size:21px}.game-top{align-items:flex-start}.game-title{font-size:15px}.rhythm-game{padding:16px}}
+@media(prefers-reduced-motion:reduce){#soundscape{display:none}.hero-bg{animation:none!important}#playzone:before{animation:none!important}}
+
 </style>
 </head>
 <body>
+<canvas id="soundscape" aria-hidden="true"></canvas>
 <div class="ambient-field" aria-hidden="true"><div class="ambient-orb orb-a"></div><div class="ambient-orb orb-b"></div><div class="ambient-orb orb-c"></div><div class="ambient-grid"></div><div class="ambient-spectrum"><i style="--h:10px;--t:1.1s;--d:0s"></i><i style="--h:29px;--t:1.29s;--d:-0.23s"></i><i style="--h:48px;--t:1.48s;--d:-0.46s"></i><i style="--h:67px;--t:1.6700000000000002s;--d:-0.6900000000000001s"></i><i style="--h:21px;--t:1.86s;--d:-0.92s"></i><i style="--h:40px;--t:2.05s;--d:-1.1500000000000001s"></i><i style="--h:59px;--t:2.24s;--d:-1.3800000000000001s"></i><i style="--h:13px;--t:2.43s;--d:-1.61s"></i><i style="--h:32px;--t:1.1s;--d:-1.84s"></i><i style="--h:51px;--t:1.29s;--d:-2.0700000000000003s"></i><i style="--h:70px;--t:1.48s;--d:-2.3000000000000003s"></i><i style="--h:24px;--t:1.6700000000000002s;--d:0s"></i><i style="--h:43px;--t:1.86s;--d:-0.23s"></i><i style="--h:62px;--t:2.05s;--d:-0.46s"></i><i style="--h:16px;--t:2.24s;--d:-0.6900000000000001s"></i><i style="--h:35px;--t:2.43s;--d:-0.92s"></i><i style="--h:54px;--t:1.1s;--d:-1.1500000000000001s"></i><i style="--h:73px;--t:1.29s;--d:-1.3800000000000001s"></i><i style="--h:27px;--t:1.48s;--d:-1.61s"></i><i style="--h:46px;--t:1.6700000000000002s;--d:-1.84s"></i><i style="--h:65px;--t:1.86s;--d:-2.0700000000000003s"></i><i style="--h:19px;--t:2.05s;--d:-2.3000000000000003s"></i><i style="--h:38px;--t:2.24s;--d:0s"></i><i style="--h:57px;--t:2.43s;--d:-0.23s"></i><i style="--h:11px;--t:1.1s;--d:-0.46s"></i><i style="--h:30px;--t:1.29s;--d:-0.6900000000000001s"></i><i style="--h:49px;--t:1.48s;--d:-0.92s"></i><i style="--h:68px;--t:1.6700000000000002s;--d:-1.1500000000000001s"></i><i style="--h:22px;--t:1.86s;--d:-1.3800000000000001s"></i><i style="--h:41px;--t:2.05s;--d:-1.61s"></i><i style="--h:60px;--t:2.24s;--d:-1.84s"></i><i style="--h:14px;--t:2.43s;--d:-2.0700000000000003s"></i><i style="--h:33px;--t:1.1s;--d:-2.3000000000000003s"></i><i style="--h:52px;--t:1.29s;--d:0s"></i><i style="--h:71px;--t:1.48s;--d:-0.23s"></i><i style="--h:25px;--t:1.6700000000000002s;--d:-0.46s"></i><i style="--h:44px;--t:1.86s;--d:-0.6900000000000001s"></i><i style="--h:63px;--t:2.05s;--d:-0.92s"></i><i style="--h:17px;--t:2.24s;--d:-1.1500000000000001s"></i><i style="--h:36px;--t:2.43s;--d:-1.3800000000000001s"></i><i style="--h:55px;--t:1.1s;--d:-1.61s"></i><i style="--h:74px;--t:1.29s;--d:-1.84s"></i><i style="--h:28px;--t:1.48s;--d:-2.0700000000000003s"></i><i style="--h:47px;--t:1.6700000000000002s;--d:-2.3000000000000003s"></i><i style="--h:66px;--t:1.86s;--d:0s"></i><i style="--h:20px;--t:2.05s;--d:-0.23s"></i><i style="--h:39px;--t:2.24s;--d:-0.46s"></i><i style="--h:58px;--t:2.43s;--d:-0.6900000000000001s"></i><i style="--h:12px;--t:1.1s;--d:-0.92s"></i><i style="--h:31px;--t:1.29s;--d:-1.1500000000000001s"></i><i style="--h:50px;--t:1.48s;--d:-1.3800000000000001s"></i><i style="--h:69px;--t:1.6700000000000002s;--d:-1.61s"></i><i style="--h:23px;--t:1.86s;--d:-1.84s"></i><i style="--h:42px;--t:2.05s;--d:-2.0700000000000003s"></i><i style="--h:61px;--t:2.24s;--d:-2.3000000000000003s"></i><i style="--h:15px;--t:2.43s;--d:0s"></i><i style="--h:34px;--t:1.1s;--d:-0.23s"></i><i style="--h:53px;--t:1.29s;--d:-0.46s"></i><i style="--h:72px;--t:1.48s;--d:-0.6900000000000001s"></i><i style="--h:26px;--t:1.6700000000000002s;--d:-0.92s"></i><i style="--h:45px;--t:1.86s;--d:-1.1500000000000001s"></i><i style="--h:64px;--t:2.05s;--d:-1.3800000000000001s"></i><i style="--h:18px;--t:2.24s;--d:-1.61s"></i><i style="--h:37px;--t:2.43s;--d:-1.84s"></i></div></div>
 <header><div class="container nav">
 
@@ -323,7 +374,7 @@ body>header,body>main,body>footer{position:relative;z-index:1}
   <span class="brand-name">MIX WITH <span>AYUSH</span></span>
 </a>
 
-<nav class="nav-links" id="navLinks" aria-label="Main navigation"><a href="#home">Home</a><a href="#dashboard">Dashboard</a><a href="#portfolio">Portfolio</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
+<nav class="nav-links" id="navLinks" aria-label="Main navigation"><a href="#home">Home</a><a href="#dashboard">Dashboard</a><a href="#portfolio">Portfolio</a><a href="#playzone">Play Zone ✦</a><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
 <a class="nav-cta" href="#contact">BOOK A SESSION ↗</a><button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
 </div></header>
 <main>
@@ -400,6 +451,16 @@ body>header,body>main,body>footer{position:relative;z-index:1}
     </article></div>
 <div class="portfolio-cta"><div><p>YOUR NEXT RELEASE STARTS HERE</p><h3>WANT YOUR TRACK TO SOUND THIS GOOD?</h3></div><a class="btn" href="#contact">LET'S WORK TOGETHER <span class="btn-arrow">↗</span></a></div>
 </div></section>
+
+<section class="section" id="playzone"><div class="container"><div class="playzone-shell">
+<div class="playzone-intro"><div class="playzone-kicker">✦ THE STUDIO ARCADE / 001</div><h2>FEEL THE<br><em>RHYTHM.</em></h2><p>Studio se seedha game zone mein. Beat ko feel karo, perfect moment par tap karo aur apna high score banao. Can you stay on beat?</p><div class="playzone-pills"><span>🎧 RHYTHM CHALLENGE</span><span>⚡ 12 BEATS</span><span>🏆 PERSONAL BEST</span></div></div>
+<div class="rhythm-game" aria-label="Beat the Rhythm music game"><div class="game-top"><div><div class="game-title">BEAT THE RHYTHM</div><div class="tiny-label">A QUICK MUSIC REFLEX CHALLENGE</div></div><span class="game-live">STUDIO ARCADE</span></div>
+<div class="game-stats"><div class="game-stat"><small>SCORE</small><strong id="rhythmScore">0000</strong></div><div class="game-stat"><small>COMBO</small><strong><em id="rhythmCombo">0</em>x</strong></div><div class="game-stat"><small>BEST</small><strong id="rhythmBest">0000</strong></div></div>
+<div class="beat-stage"><div class="beat-ring" id="beatRing"><div class="beat-core">♫</div></div><div class="beat-word" id="beatWord">READY WHEN YOU ARE</div></div>
+<div class="game-feedback" id="gameFeedback" aria-live="polite">TAP START, THEN HIT EVERY BEAT</div>
+<div class="game-controls"><button class="btn" id="startBeat" type="button">START GAME <span class="btn-arrow">↗</span></button><button class="btn btn-outline" id="tapBeat" type="button" disabled>TAP ON THE BEAT</button></div>
+<div class="game-result" id="gameResult" aria-live="polite"></div><p class="game-hint">12 beats · Timing is everything · Turn your sound on for the full vibe</p>
+</div></div></div></section>
 <section class="section" id="services"><div class="container"><div class="section-head"><div class="eyebrow">WHAT I DO / SERVICES</div><h2>CRAFTED FOR<br><em>YOUR SOUND.</em></h2><p class="lead">Dedicated sessions for the parts of your music that matter most. Pick the service that fits your next move.</p></div>
 <div class="services-grid">
 <article class="service"><div class="service-top"><span>01 / MIX</span><span class="service-icon">◉</span></div><h3>Mixing</h3><p>Bring vocals and instrumentals together with clarity, balance, punch and space.</p></article>
@@ -491,5 +552,42 @@ document.querySelectorAll('.project-card,.service,.price-card').forEach(card=>{
 if(matchMedia('(pointer:fine)').matches){
  document.addEventListener('pointermove',e=>{document.body.style.setProperty('--glow-x',e.clientX+'px');document.body.style.setProperty('--glow-y',e.clientY+'px');},{passive:true});
 }
+
+/* LIVE SOUNDscape: animated waveform, orbiting particles and audio-reactive glow */
+(()=>{
+ const canvas=document.getElementById('soundscape');if(!canvas)return;
+ const ctx=canvas.getContext('2d');if(!ctx)return;
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let w=0,h=0,dpr=1,t=0,particles=[];
+ const resize=()=>{dpr=Math.min(devicePixelRatio||1,1.7);w=innerWidth;h=innerHeight;canvas.width=w*dpr;canvas.height=h*dpr;canvas.style.width=w+'px';canvas.style.height=h+'px';ctx.setTransform(dpr,0,0,dpr,0,0);particles=Array.from({length:Math.min(64,Math.floor(w/18))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.8+.4,v:Math.random()*.28+.08,p:Math.random()*6.28}));};
+ resize();addEventListener('resize',resize,{passive:true});
+ function draw(){if(document.hidden){requestAnimationFrame(draw);return;}t+=.008;ctx.clearRect(0,0,w,h);
+ const glow=ctx.createRadialGradient(w*.78,h*.3,0,w*.78,h*.3,Math.max(w,h)*.62);glow.addColorStop(0,'rgba(191,145,75,.075)');glow.addColorStop(.48,'rgba(111,81,155,.025)');glow.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=glow;ctx.fillRect(0,0,w,h);
+ particles.forEach(p=>{p.y-=p.v;if(p.y< -5){p.y=h+5;p.x=Math.random()*w;}const a=.25+.35*(.5+.5*Math.sin(t*2+p.p));ctx.beginPath();ctx.arc(p.x+Math.sin(t+p.p)*8,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(232,203,151,'+a+')';ctx.fill();});
+ for(let line=0;line<3;line++){ctx.beginPath();for(let x=0;x<=w;x+=7){const y=h*(.28+line*.22)+Math.sin(x*.006+t*(1+line*.18)+line)*((18+line*9))+Math.sin(x*.014-t*1.4+line)*8;if(x===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);}ctx.strokeStyle=['rgba(220,181,119,.16)','rgba(137,111,177,.10)','rgba(220,181,119,.08)'][line];ctx.lineWidth=line===0?1.25:1;ctx.stroke();}
+ if(!reduce)requestAnimationFrame(draw);
+ }
+ draw();
+})();
+/* BEAT THE RHYTHM: Web Audio generated click track, no external audio files */
+(()=>{
+ const start=document.getElementById('startBeat'),tap=document.getElementById('tapBeat');if(!start||!tap)return;
+ const scoreEl=document.getElementById('rhythmScore'),comboEl=document.getElementById('rhythmCombo'),bestEl=document.getElementById('rhythmBest'),feedback=document.getElementById('gameFeedback'),ring=document.getElementById('beatRing'),word=document.getElementById('beatWord'),result=document.getElementById('gameResult');
+ let audioCtx=null,beats=[],hit=[],score=0,combo=0,running=false,timer=null,finishTimer=null;
+ let best=0;try{best=Number(localStorage.getItem('mwaRhythmBest')||0)||0;}catch(e){}bestEl.textContent=String(best).padStart(4,'0');
+ function tone(at){if(!audioCtx)return;const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=at%4===0?880:620;gain.gain.setValueAtTime(.0001,at);gain.gain.exponentialRampToValueAtTime(.12,at+.008);gain.gain.exponentialRampToValueAtTime(.0001,at+.095);osc.connect(gain);gain.connect(audioCtx.destination);osc.start(at);osc.stop(at+.1);}
+ function pulse(){ring.classList.add('pulse');setTimeout(()=>ring.classList.remove('pulse'),150);}
+ function stopGame(){running=false;tap.disabled=true;start.disabled=false;start.textContent='PLAY AGAIN ↻';word.textContent='ROUND COMPLETE';feedback.textContent='SESSION COMPLETE';result.classList.add('show');result.innerHTML='You scored <b>'+score+'</b> points. '+(score>=900?'Perfect groove! 🔥':score>=600?'Nice rhythm! Keep going.':'Keep practising — you got this!');if(score>best){best=score;bestEl.textContent=String(best).padStart(4,'0');try{localStorage.setItem('mwaRhythmBest',String(best));}catch(e){}result.innerHTML+=' <b>NEW PERSONAL BEST!</b>';} }
+ function startGame(){clearTimeout(timer);clearTimeout(finishTimer);try{const AC=window.AudioContext||window.webkitAudioContext;if(AC){audioCtx=audioCtx||new AC();audioCtx.resume();}}catch(e){}
+ score=0;combo=0;hit=[];beats=[];running=true;scoreEl.textContent='0000';comboEl.textContent='0';feedback.textContent='GET READY...';word.textContent='LISTEN TO THE BEAT';result.classList.remove('show');result.textContent='';start.disabled=true;tap.disabled=false;
+ const now=performance.now()+1250,interval=600;for(let i=0;i<12;i++)beats.push(now+i*interval);
+ let idx=0;const tick=()=>{if(!running||idx>=beats.length)return;const delay=Math.max(0,beats[idx]-performance.now());timer=setTimeout(()=>{if(!running)return;pulse();word.textContent='BEAT '+(idx+1)+' / 12';if(audioCtx)tone(audioCtx.currentTime);idx++;tick();},delay);};tick();
+ finishTimer=setTimeout(()=>{if(running)stopGame();},now-performance.now()+beats.length*interval+500);
+ }
+ function tapNow(){if(!running)return;const now=performance.now();let nearest=-1,delta=Infinity;beats.forEach((b,i)=>{if(!hit[i]){const d=Math.abs(now-b);if(d<delta){delta=d;nearest=i;}}});if(nearest<0||delta>260){combo=0;comboEl.textContent='0';feedback.textContent='OFF BEAT — FIND THE GROOVE';return;}hit[nearest]=true;let points=delta<=65?100:delta<=125?75:delta<=190?45:20;score+=points;combo++;scoreEl.textContent=String(score).padStart(4,'0');comboEl.textContent=String(combo);feedback.textContent=delta<=65?'PERFECT  +'+points:delta<=125?'GREAT  +'+points:delta<=190?'GOOD  +'+points:'CLOSE  +'+points;word.textContent=combo>=4?'🔥 ON FIRE!':'KEEP THE GROOVE';pulse();}
+ start.addEventListener('click',startGame);tap.addEventListener('click',tapNow);
+ document.addEventListener('keydown',e=>{if(e.code==='Space'&&running&&!/INPUT|TEXTAREA|BUTTON/.test(document.activeElement.tagName)){e.preventDefault();tapNow();}});
+})();
+
 </script>
 </body></html>
