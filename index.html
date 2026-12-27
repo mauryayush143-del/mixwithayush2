@@ -433,7 +433,7 @@ body>header,body>main,body>footer{position:relative;z-index:2}
 .arcade-heading{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:54px 0 18px}
 .arcade-heading h3{font-size:clamp(22px,3vw,30px);margin:5px 0 0;letter-spacing:-.8px}
 .arcade-heading p{color:#929b99;font:9px "DM Mono",monospace;letter-spacing:1px;margin:0}
-.arcade-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:34px}
+.arcade-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:34px}
 .arcade-card{position:relative;min-width:0;padding:21px;border:1px solid rgba(201,166,107,.24);background:linear-gradient(145deg,rgba(25,29,28,.96),rgba(11,14,14,.98));box-shadow:0 18px 45px rgba(0,0,0,.2);overflow:hidden}
 .arcade-card:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 100% 0%,rgba(201,166,107,.12),transparent 45%)}
 .arcade-card>*{position:relative}
@@ -459,9 +459,28 @@ body>header,body>main,body>footer{position:relative;z-index:2}
 .melody-key{min-height:72px;font-size:17px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
 .melody-key small{font-size:7px;color:#9ba49e}
 .melody-key.lit{background:rgba(201,166,107,.22);border-color:var(--gold);box-shadow:0 0 20px rgba(201,166,107,.18)}
-@media(max-width:900px){.arcade-grid{grid-template-columns:1fr 1fr}.arcade-card:last-child{grid-column:1/-1}}
+@media(max-width:900px){.arcade-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.arcade-heading{display:block;margin:38px 0 14px}.arcade-heading p{margin-top:7px}.arcade-grid{grid-template-columns:1fr;gap:11px;margin-top:22px}.arcade-card,.arcade-card:last-child{grid-column:auto;padding:18px}.arcade-card .arcade-desc{min-height:0}.melody-key{min-height:65px}}
 
+.sequencer{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:4px;margin:16px 0 12px}
+.seq-row{display:contents}
+.seq-label{grid-column:1/-1;color:#b9a77f;font:8px "DM Mono",monospace;letter-spacing:1px;margin:5px 0 -1px}
+.seq-step{height:27px;min-width:0;padding:0;border:1px solid #39413d;background:#111615;border-radius:3px;cursor:pointer;touch-action:manipulation}
+.seq-step:nth-of-type(4n){margin-right:4px}
+.seq-step.active{background:linear-gradient(145deg,#e4c58c,#967344);border-color:#f0d7a6;box-shadow:0 0 12px rgba(201,166,107,.28)}
+.seq-step.playing{outline:2px solid #fff0ca;outline-offset:1px}
+.sequencer-actions,.piano-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.secondary-action{background:#151a18;color:#e5d7bb;border-color:#66563d}
+.piano-toolbar{display:flex;justify-content:space-between;gap:8px;margin:12px 0 8px;color:#bda77c;font:8px "DM Mono",monospace;letter-spacing:.8px}
+.piano-toolbar span:last-child{color:#9ca5a1;text-align:right}
+.piano-keyboard{height:156px;display:flex;position:relative;isolation:isolate;background:#080a09;border:1px solid #5b5140;overflow:hidden;border-radius:3px;margin:0 0 14px;touch-action:manipulation}
+.piano-key{border-radius:0;cursor:pointer;touch-action:manipulation}
+.piano-key.white{position:relative;z-index:1;flex:1;min-width:0;background:linear-gradient(180deg,#fffdf7,#d8d5cc);border:1px solid #8c8980;border-top:0;color:#171816;display:flex;align-items:flex-end;justify-content:center;padding:0 0 8px;font:8px "DM Mono",monospace}
+.piano-key.white:active,.piano-key.white.pressed{background:#e8d0a3}
+.piano-key.black{position:absolute;z-index:3;top:0;width:clamp(13px,3.2%,22px);height:62%;background:linear-gradient(180deg,#343735,#080a09);border:1px solid #050606;border-radius:0 0 4px 4px;box-shadow:0 4px 5px #000;transform:translateX(-50%);color:#d7c49f;font:7px "DM Mono",monospace;padding-top:5px}
+.piano-key.black:active,.piano-key.black.pressed{background:linear-gradient(180deg,#b08d58,#5b4528)}
+.piano-hint{margin:9px 0 0;text-align:center;color:#929b96;font:8px "DM Mono",monospace;letter-spacing:.5px}
+@media(max-width:600px){.sequencer{gap:3px}.seq-step{height:23px}.piano-keyboard{height:138px}.piano-actions{grid-template-columns:1fr 1fr}.piano-actions .arcade-action:last-child{grid-column:1/-1}}
 </style>
 </head>
 <body>
@@ -569,26 +588,22 @@ body>header,body>main,body>footer{position:relative;z-index:2}
 <div class="game-controls"><button class="btn" id="startBeat" type="button">START BEAT LAB <span class="btn-arrow">↗</span></button></div>
 <div class="game-result" id="gameResult" aria-live="polite"></div><p class="game-hint">Use Q W E R on keyboard or tap the pads · Every round adds one new beat</p>
 </div></div>
-<div class="arcade-heading"><div><div class="playzone-kicker">✦ MORE WAYS TO PLAY</div><h3>CHOOSE YOUR NEXT <span style="color:var(--gold)">CHALLENGE.</span></h3></div><p>3 EXTRA GAMES / BUILT FOR THE GROOVE</p></div>
+<div class="arcade-heading"><div><div class="playzone-kicker">✦ MORE WAYS TO PLAY</div><h3>CHOOSE YOUR NEXT <span style="color:var(--gold)">CHALLENGE.</span></h3></div><p>3 EXTRA MUSIC TOOLS / BUILT FOR THE GROOVE</p></div>
 <div class="arcade-grid">
-<article class="arcade-card" id="bpmRush">
- <div class="arcade-card-head"><small>02 / TIMING CHALLENGE</small><small>⚡ BPM RUSH</small></div>
- <h3>HIT THE POCKET.</h3><p class="arcade-desc">Feel the metronome, lock into the groove and tap as close to the beat as possible. Build a streak without losing the pocket.</p>
- <div class="arcade-metrics"><span>POINTS<b id="bpmScore">0000</b></span><span>STREAK<b id="bpmStreak">0×</b></span><span>BEST<b id="bpmBest">0000</b></span></div>
- <button class="bpm-tap" id="bpmTap" type="button" disabled>TAP ON BEAT</button>
- <p class="arcade-status" id="bpmStatus" aria-live="polite">START A RUN · 20 SECONDS · 100 BPM</p>
- <button class="arcade-action" id="bpmStart" type="button">START BPM RUSH ↗</button>
+<article class="arcade-card" id="beatMaker">
+ <div class="arcade-card-head"><small>02 / PRODUCER MODE</small><small>🥁 BEAT MAKER STUDIO</small></div>
+ <h3>BUILD YOUR OWN BEAT.</h3><p class="arcade-desc">Create a 4-bar groove with kick, snare, hi-hat and 808. Tap the 16-step sequencer, press play and make your own pocket.</p>
+ <div class="sequencer" id="beatSequencer" aria-label="16 step drum sequencer"></div>
+ <p class="arcade-status" id="beatMakerStatus" aria-live="polite">TAP STEPS TO PROGRAM YOUR DRUMS.</p>
+ <div class="sequencer-actions"><button class="arcade-action" id="beatPlay" type="button">▶ PLAY BEAT</button><button class="arcade-action secondary-action" id="beatClear" type="button">CLEAR PATTERN</button></div>
 </article>
-<article class="arcade-card" id="soundDetective">
- <div class="arcade-card-head"><small>03 / EAR TRAINING</small><small>🎧 SOUND DETECTIVE</small></div>
- <h3>NAME THAT SOUND.</h3><p class="arcade-desc">A mystery sound plays. Trust your ears, identify the instrument and keep your correct-answer streak alive as the sounds get trickier.</p>
- <div class="arcade-metrics"><span>SCORE<b id="sdScore">0000</b></span><span>STREAK<b id="sdStreak">0×</b></span><span>BEST<b id="sdBest">0000</b></span></div>
- <button class="sound-play" id="sdPlay" type="button">▶ PLAY MYSTERY SOUND</button>
- <div class="sound-options" id="sdOptions">
-  <button class="sound-option" type="button" data-sound="kick">KICK</button><button class="sound-option" type="button" data-sound="snare">SNARE</button><button class="sound-option" type="button" data-sound="hat">HI-HAT</button><button class="sound-option" type="button" data-sound="bass">808 BASS</button>
- </div>
- <p class="arcade-status" id="sdStatus" aria-live="polite">PRESS PLAY, THEN PICK YOUR ANSWER.</p>
- <button class="arcade-action" id="sdNext" type="button">NEW MYSTERY ↗</button>
+<article class="arcade-card piano-card" id="pianoStudio">
+ <div class="arcade-card-head"><small>03 / PIANO ROOM</small><small>🎹 PIANO STUDIO</small></div>
+ <h3>PLAY YOUR OWN MELODY.</h3><p class="arcade-desc">A playable two-octave piano with real synthesized notes. Record a melody, replay it and experiment with chords on your phone or computer.</p>
+ <div class="piano-toolbar"><span> C4 — B5 / 2 OCTAVES</span><span id="pianoStatus">READY TO PLAY</span></div>
+ <div class="piano-keyboard" id="pianoKeys" aria-label="Two octave playable piano"></div>
+ <div class="piano-actions"><button class="arcade-action" id="pianoRecord" type="button">● RECORD</button><button class="arcade-action" id="pianoPlayback" type="button" disabled>▶ PLAY RECORDING</button><button class="arcade-action secondary-action" id="pianoClear" type="button">CLEAR</button></div>
+ <p class="piano-hint">Tap the keys · Or use A W S E D F T G Y H U J K O L P</p>
 </article>
 <article class="arcade-card" id="melodyHeist">
  <div class="arcade-card-head"><small>04 / MELODY MEMORY</small><small>🎹 MELODY HEIST</small></div>
@@ -735,37 +750,41 @@ if(matchMedia('(pointer:fine)').matches){
 
 
 
-/* EXTRA ARCADE GAMES — BPM RUSH, SOUND DETECTIVE, MELODY HEIST */
+/* PLAY ZONE: BEAT MAKER + TWO-OCTAVE PIANO + MELODY HEIST */
 (()=>{
  const $=id=>document.getElementById(id);
  const AC=window.AudioContext||window.webkitAudioContext;let audioCtx=null;
  function audio(){if(!AC)return null;audioCtx=audioCtx||new AC();if(audioCtx.state==="suspended")audioCtx.resume();return audioCtx;}
- function tone(freq,dur=.16,type="sine",vol=.22){const c=audio();if(!c)return;const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(freq,c.currentTime);g.gain.setValueAtTime(vol,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+dur);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+dur);}
+ function tone(freq,dur=.22,type="sine",vol=.2){const c=audio();if(!c)return;const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(freq,c.currentTime);g.gain.setValueAtTime(vol,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+dur);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+dur);}
  function drum(kind){const c=audio();if(!c)return;const t=c.currentTime;
   if(kind==="kick"||kind==="bass"){const o=c.createOscillator(),g=c.createGain();o.type=kind==="kick"?"sine":"triangle";o.frequency.setValueAtTime(kind==="kick"?145:78,t);o.frequency.exponentialRampToValueAtTime(kind==="kick"?42:38,t+.22);g.gain.setValueAtTime(.7,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g);g.connect(c.destination);o.start();o.stop(t+.26);}
-  else{const len=Math.floor(c.sampleRate*(kind==="hat"?.09:.18)),b=c.createBuffer(1,len,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=b;f.type="highpass";f.frequency.value=kind==="hat"?6500:kind==="snare"?1200:2800;g.gain.setValueAtTime(kind==="hat"?.16:.3,t);g.gain.exponentialRampToValueAtTime(.001,t+len/c.sampleRate);s.connect(f);f.connect(g);g.connect(c.destination);s.start();}
+  else{const len=Math.floor(c.sampleRate*(kind==="hat"?.09:.18)),b=c.createBuffer(1,len,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<len;i++)d[i]=Math.random()*2-1;const src=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();src.buffer=b;f.type="highpass";f.frequency.value=kind==="hat"?6500:1200;g.gain.setValueAtTime(kind==="hat"?.16:.3,t);g.gain.exponentialRampToValueAtTime(.001,t+len/c.sampleRate);src.connect(f);f.connect(g);g.connect(c.destination);src.start();}
  }
- const readBest=(key)=>{try{return Number(localStorage.getItem(key)||0)||0}catch(e){return 0}};
+ const readBest=key=>{try{return Number(localStorage.getItem(key)||0)||0}catch(e){return 0}};
  const saveBest=(key,val)=>{try{localStorage.setItem(key,String(val))}catch(e){}};
- /* BPM RUSH */
- if($("bpmStart")){
-  let running=false,score=0,streak=0,best=readBest("mwaBpmRushBest"),startAt=0,lastBeat=0,timer=null,beatTimer=null;
-  const interval=600, tap=$("bpmTap"),start=$("bpmStart"),status=$("bpmStatus");
-  $("bpmBest").textContent=String(best).padStart(4,"0");
-  function end(){running=false;clearInterval(timer);clearInterval(beatTimer);tap.disabled=true;start.disabled=false;start.textContent="RUN IT BACK ↻";status.textContent="TIME! FINAL SCORE "+score+" · BEST STREAK "+streak+"×";if(score>best){best=score;saveBest("mwaBpmRushBest",best);$("bpmBest").textContent=String(best).padStart(4,"0");status.textContent+=" · NEW PERSONAL BEST!";}}
-  start.addEventListener("click",()=>{audio();clearInterval(timer);clearInterval(beatTimer);running=true;score=0;streak=0;startAt=performance.now();lastBeat=startAt;tap.disabled=false;start.disabled=true;start.textContent="SESSION LIVE";$("bpmScore").textContent="0000";$("bpmStreak").textContent="0×";status.textContent="LOCK IN · 100 BPM · 20 SECONDS";tone(880,.12,"sine",.16);beatTimer=setInterval(()=>{if(running)tone(660,.07,"square",.055)},interval);timer=setInterval(()=>{const left=Math.max(0,20-(performance.now()-startAt)/1000);status.textContent="20s CHALLENGE · "+left.toFixed(1)+"s LEFT · STAY IN THE POCKET";if(left<=0)end()},100);});
-  tap.addEventListener("click",()=>{if(!running)return;const now=performance.now(),phase=((now-startAt)%interval),error=Math.min(phase,interval-phase);tap.classList.add("hit");setTimeout(()=>tap.classList.remove("hit"),100);tone(180,.045,"triangle",.08);if(error<85){score+=Math.max(5,Math.round(30-error/4));streak++;status.textContent=error<35?"PERFECT POCKET! 🔥":"ON THE BEAT! KEEP GOING";}else if(error<155){score+=8;streak++;status.textContent="GOOD TIMING · TIGHTEN IT UP";}else{streak=0;status.textContent="OFF BEAT · FIND THE GROOVE AGAIN";}$("bpmScore").textContent=String(score).padStart(4,"0");$("bpmStreak").textContent=streak+"×";});
+ /* BEAT MAKER STUDIO */
+ if($("beatSequencer")){
+  const rows=[{name:"KICK",sound:"kick",steps:[0,8]},{name:"SNARE",sound:"snare",steps:[4,12]},{name:"HI-HAT",sound:"hat",steps:[0,2,4,6,8,10,12,14]},{name:"808",sound:"bass",steps:[0,10]}];
+  const root=$("beatSequencer");let pattern=rows.map(r=>Array.from({length:16},(_,i)=>r.steps.includes(i))),playing=false,timer=null,step=0;
+  rows.forEach((row,r)=>{const label=document.createElement("div");label.className="seq-label";label.textContent=row.name;root.appendChild(label);for(let i=0;i<16;i++){const b=document.createElement("button");b.type="button";b.className="seq-step"+(pattern[r][i]?" active":"");b.setAttribute("aria-label",row.name+" step "+(i+1));b.addEventListener("click",()=>{pattern[r][i]=!pattern[r][i];b.classList.toggle("active",pattern[r][i]);});root.appendChild(b);}});
+  const cells=[...root.querySelectorAll(".seq-step")];
+  function tick(){cells.forEach(c=>c.classList.remove("playing"));rows.forEach((row,r)=>{if(pattern[r][step])drum(row.sound);cells[r*16+step].classList.add("playing");});step=(step+1)%16;}
+  $("beatPlay").addEventListener("click",()=>{audio();if(playing){clearInterval(timer);playing=false;cells.forEach(c=>c.classList.remove("playing"));$("beatPlay").textContent="▶ PLAY BEAT";$("beatMakerStatus").textContent="PATTERN PAUSED · EDIT YOUR GROOVE";return;}playing=true;step=0;tick();timer=setInterval(tick,150);$("beatPlay").textContent="Ⅱ STOP BEAT";$("beatMakerStatus").textContent="LOOPING · 100 BPM · 16 STEPS";});
+  $("beatClear").addEventListener("click",()=>{clearInterval(timer);playing=false;step=0;pattern=rows.map(()=>Array(16).fill(false));cells.forEach(c=>{c.classList.remove("active","playing")});$("beatPlay").textContent="▶ PLAY BEAT";$("beatMakerStatus").textContent="EMPTY PATTERN · BUILD A NEW BEAT";});
  }
- /* SOUND DETECTIVE */
- if($("sdNext")){
-  const names=["kick","snare","hat","bass"];let target="kick",score=0,streak=0,best=readBest("mwaSoundDetectiveBest"),locked=false;
-  $("sdBest").textContent=String(best).padStart(4,"0");
-  function play(){drum(target);}
-  function next(){target=names[Math.floor(Math.random()*names.length)];locked=false;$("sdStatus").textContent="MYSTERY LOADED · LISTEN CLOSELY";$("sdPlay").textContent="▶ REPLAY MYSTERY SOUND";$("sdOptions").querySelectorAll("button").forEach(b=>b.disabled=false);play();}
-  $("sdPlay").addEventListener("click",()=>{audio();play();});
-  $("sdNext").addEventListener("click",()=>{audio();next();});
-  $("sdOptions").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{if(locked)return;locked=true;const guess=b.dataset.sound;$("sdOptions").querySelectorAll("button").forEach(x=>x.disabled=true);if(guess===target){streak++;score+=100+Math.min(streak,10)*10;$("sdStatus").textContent="CORRECT! THAT'S THE "+target.toUpperCase()+" · +"+(100+Math.min(streak,10)*10)+" POINTS";}else{streak=0;$("sdStatus").textContent="NOT QUITE — IT WAS "+target.toUpperCase()+". LISTEN AGAIN!";}drum(target);$("sdScore").textContent=String(score).padStart(4,"0");$("sdStreak").textContent=streak+"×";if(score>best){best=score;saveBest("mwaSoundDetectiveBest",best);$("sdBest").textContent=String(best).padStart(4,"0");}}));
-  next();
+ /* PIANO STUDIO: 2 OCTAVES, RECORD AND PLAYBACK */
+ if($("pianoKeys")){
+  const root=$("pianoKeys"),white=[0,2,4,5,7,9,11,12,14,16,17,19,21,23],black=[1,3,6,8,10,13,15,18,20,22],names=["C","C♯","D","D♯","E","F","F♯","G","G♯","A","A♯","B"];
+  let recording=false,notes=[],startedAt=0,playTimer=null;const buttons=new Map();
+  function freq(n){return 261.625565*Math.pow(2,n/12);}
+  function play(n,fromRecord=false){audio();tone(freq(n),.48,"triangle",.24);const b=buttons.get(n);if(b){b.classList.add("pressed");setTimeout(()=>b.classList.remove("pressed"),130);}if(recording&&!fromRecord)notes.push({n,t:performance.now()-startedAt});$("pianoStatus").textContent=names[n%12]+(n<12?"4":"5")+" · PLAYING";}
+  white.forEach(n=>{const b=document.createElement("button");b.type="button";b.className="piano-key white";b.textContent=names[n%12]+(n<12?"4":"5");b.addEventListener("pointerdown",e=>{e.preventDefault();play(n)});root.appendChild(b);buttons.set(n,b);});
+  black.forEach(n=>{const b=document.createElement("button");b.type="button";b.className="piano-key black";b.textContent=names[n%12];const prev=white.filter(x=>x<n).length-1;b.style.left="calc("+((prev+1)/14*100)+"% - 0px)";b.addEventListener("pointerdown",e=>{e.preventDefault();play(n)});root.appendChild(b);buttons.set(n,b);});
+  $("pianoRecord").addEventListener("click",()=>{if(recording){recording=false;$("pianoRecord").textContent="● RECORD";$("pianoPlayback").disabled=!notes.length;$("pianoStatus").textContent="TAKE SAVED · "+notes.length+" NOTES";return;}notes=[];recording=true;startedAt=performance.now();$("pianoPlayback").disabled=true;$("pianoRecord").textContent="■ STOP RECORDING";$("pianoStatus").textContent="RECORDING · PLAY YOUR MELODY";});
+  $("pianoPlayback").addEventListener("click",()=>{if(!notes.length)return;audio();clearTimeout(playTimer);const start=performance.now();notes.forEach(item=>{playTimer=setTimeout(()=>play(item.n,true),item.t);});playTimer=setTimeout(()=>$("pianoStatus").textContent="PLAYBACK COMPLETE",notes[notes.length-1].t+550);});
+  $("pianoClear").addEventListener("click",()=>{recording=false;notes=[];clearTimeout(playTimer);$("pianoRecord").textContent="● RECORD";$("pianoPlayback").disabled=true;$("pianoStatus").textContent="RECORDING CLEARED";});
+  const map={KeyA:0,KeyW:1,KeyS:2,KeyE:3,KeyD:4,KeyF:5,KeyT:6,KeyG:7,KeyY:8,KeyH:9,KeyU:10,KeyJ:11,KeyK:12,KeyO:13,KeyL:14,KeyP:15};
+  document.addEventListener("keydown",e=>{if(e.repeat||e.target.matches("input,textarea,select")||!$("pianoStudio").getBoundingClientRect().width)return;if(map[e.code]!==undefined){e.preventDefault();play(map[e.code]);}});
  }
  /* MELODY HEIST */
  if($("mhStart")){
@@ -773,14 +792,13 @@ if(matchMedia('(pointer:fine)').matches){
   $("mhBest").textContent=String(best).padStart(4,"0");
   const wait=ms=>new Promise(r=>setTimeout(r,ms));
   async function flash(n){const k=keys[n];k.classList.add("lit");tone(freqs[n],.25,"sine",.22);await wait(260);k.classList.remove("lit");}
-  async function show(){showing=true;active=false;keys.forEach(k=>k.disabled=true);$("mhStatus").textContent="LISTEN TO THE MELODY · "+seq.length+" NOTES";await wait(500);for(const n of seq){if(!showing)return;await flash(n);await wait(130);}showing=false;active=true;at=0;keys.forEach(k=>k.disabled=false);$("mhStatus").textContent="YOUR TURN · REPEAT THE MELODY"; }
+  async function show(){showing=true;active=false;keys.forEach(k=>k.disabled=true);$("mhStatus").textContent="LISTEN TO THE MELODY · "+seq.length+" NOTES";await wait(500);for(const n of seq){if(!showing)return;await flash(n);await wait(130);}showing=false;active=true;at=0;keys.forEach(k=>k.disabled=false);$("mhStatus").textContent="YOUR TURN · REPEAT THE MELODY";}
   function finish(){active=false;showing=false;keys.forEach(k=>k.disabled=true);$("mhStatus").textContent="WRONG NOTE · SCORE "+score+" · TRY TO BEAT YOUR BEST";$("mhStart").textContent="PLAY AGAIN ↻";}
-  function advance(){level++;seq.push(Math.floor(Math.random()*5));score+=50; $("mhLevel").textContent=String(level).padStart(2,"0");$("mhScore").textContent=String(score).padStart(4,"0");if(score>best){best=score;saveBest("mwaMelodyHeistBest",best);$("mhBest").textContent=String(best).padStart(4,"0");}$("mhStatus").textContent="LEVEL CLEARED! NEXT MELODY GETS LONGER";setTimeout(show,650);}
-  keys.forEach((k)=>k.addEventListener("click",async()=>{if(!active)return;const n=Number(k.dataset.note);await flash(n);if(seq[at]!==n){finish();return;}at++;if(at===seq.length){active=false;keys.forEach(x=>x.disabled=true);advance();}}));
-  $("mhStart").addEventListener("click",()=>{audio();seq=[];at=0;level=1;score=0;active=false;showing=false;$("mhLevel").textContent="01";$("mhScore").textContent="0000";$("mhStart").disabled=true;$("mhStart").textContent="MELODY LIVE";seq.push(Math.floor(Math.random()*5));show().finally(()=>{$("mhStart").disabled=false;});});
+  function advance(){level++;seq.push(Math.floor(Math.random()*5));score+=50;$("mhLevel").textContent=String(level).padStart(2,"0");$("mhScore").textContent=String(score).padStart(4,"0");if(score>best){best=score;saveBest("mwaMelodyHeistBest",best);$("mhBest").textContent=String(best).padStart(4,"0");}$("mhStatus").textContent="LEVEL CLEARED! NEXT MELODY GETS LONGER";setTimeout(show,650);}
+  keys.forEach(k=>k.addEventListener("click",async()=>{if(!active)return;const n=Number(k.dataset.note);await flash(n);if(seq[at]!==n){finish();return;}at++;if(at===seq.length){active=false;keys.forEach(x=>x.disabled=true);advance();}}));
+  $("mhStart").addEventListener("click",()=>{audio();seq=[];at=0;level=1;score=0;active=false;showing=false;$("mhLevel").textContent="01";$("mhScore").textContent="0000";$("mhStart").disabled=true;$("mhStart").textContent="MELODY LIVE";seq.push(Math.floor(Math.random()*5));show().finally(()=>$("mhStart").disabled=false);});
   keys.forEach(k=>k.disabled=true);
  }
 })();
-
 </script>
 </body></html>
