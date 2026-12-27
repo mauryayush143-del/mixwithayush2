@@ -488,6 +488,32 @@ body>header,body>main,body>footer{position:relative;z-index:2}
 .piano-key.black:active,.piano-key.black.pressed{background:linear-gradient(180deg,#b08d58,#5b4528)}
 .piano-hint{margin:9px 0 0;text-align:center;color:#929b96;font:8px "DM Mono",monospace;letter-spacing:.5px}
 @media(max-width:600px){.sequencer{gap:3px}.seq-step{height:23px}.piano-keyboard{height:138px}.piano-actions{grid-template-columns:1fr 1fr}.piano-actions .arcade-action:last-child{grid-column:1/-1}}
+
+/* DJ SHOWDOWN */
+.dj-showdown{grid-column:1/-1}
+.dj-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:18px 0;color:var(--gold2);font:9px "DM Mono",monospace;letter-spacing:1px}
+.dj-toolbar label{display:flex;align-items:center;gap:10px}
+.dj-toolbar select{background:#151a19;color:#ead2a3;border:1px solid #65543b;padding:10px;font:inherit;max-width:180px}
+.dj-decks{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dj-deck{display:flex;flex-direction:column;align-items:center;gap:9px;padding:18px 12px;border:1px solid #39403c;background:linear-gradient(145deg,#1c2220,#0c1010);min-width:0}
+.dj-deck>b{font:11px "DM Mono",monospace;letter-spacing:2px;color:var(--gold2)}
+.dj-deck>small{font:8px "DM Mono",monospace;color:#aab0aa;text-align:center}
+.dj-vinyl{width:clamp(112px,22vw,176px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:repeating-radial-gradient(circle,#171a19 0 3px,#333632 4px 5px,#111514 6px 8px);border:5px solid #090b0b;box-shadow:0 8px 24px #000,0 0 0 1px #6e5a3b;position:relative}
+.dj-vinyl:before{content:"";position:absolute;inset:28%;border-radius:50%;background:radial-gradient(circle,#d8bd88 0 5%,#8e7045 6% 12%,#1b201d 13% 100%);border:1px solid #d2b77f}
+.dj-vinyl span{z-index:1;font:10px "DM Mono",monospace;color:#f4e5c6}
+.dj-vinyl.spinning{animation:djSpin 1.8s linear infinite}
+@keyframes djSpin{to{transform:rotate(360deg)}}
+.dj-deck .arcade-action{width:100%;max-width:220px}
+.dj-mixer{margin-top:16px;padding:18px;border:1px solid rgba(201,166,107,.3);background:#0c1110}
+.dj-control{display:grid;gap:8px;margin:10px 0}
+.dj-control label{display:flex;justify-content:space-between;gap:10px;color:#d9d1bf;font:9px "DM Mono",monospace;letter-spacing:1px}
+.dj-control output{color:var(--gold2)}
+.dj-control input{width:100%;accent-color:#c9a66b}
+.dj-eq{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.dj-scratch{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;border-top:1px solid #343a36;margin-top:15px;padding-top:15px;color:var(--gold2);font:9px "DM Mono",monospace;letter-spacing:1px}
+.dj-scratch button{width:56px;height:56px;border-radius:50%;border:1px solid #b7975e;background:radial-gradient(circle,#c9a66b,#705331);color:#101311;font-size:26px;touch-action:none}
+.dj-scratch small{color:#8f9992;font-size:8px}
+@media(max-width:520px){.dj-decks{gap:8px}.dj-deck{padding:14px 8px}.dj-deck .arcade-action{font-size:8px;padding:11px 5px}.dj-mixer{padding:13px}.dj-toolbar{align-items:flex-start}}
 </style>
 </head>
 <body>
@@ -612,16 +638,24 @@ body>header,body>main,body>footer{position:relative;z-index:2}
  <div class="piano-actions"><button class="arcade-action" id="pianoRecord" type="button">● RECORD</button><button class="arcade-action" id="pianoPlayback" type="button" disabled>▶ PLAY RECORDING</button><button class="arcade-action secondary-action" id="pianoClear" type="button">CLEAR</button></div>
  <p class="piano-hint">Tap the keys · Or use A W S E D F T G Y H U J K O L P</p>
 </article>
-<article class="arcade-card drop-arena" id="dropArena">
-  <div class="arcade-card-head"><small>04 / RHYTHM BATTLE</small><small>⚡ DROP ARENA</small></div>
-  <h3>HIT THE DROP. OWN THE CROWD.</h3><p class="arcade-desc">A moving beat sweeps across the lane. Tap DROP exactly when it enters the gold zone. Build combos, survive faster rounds and chase your high score.</p>
-  <div class="arcade-metrics"><span>ROUND<b id="daRound">01</b></span><span>SCORE<b id="daScore">0000</b></span><span>BEST<b id="daBest">0000</b></span></div>
-  <div class="drop-lane" id="dropLane"><span class="drop-zone"></span><span class="drop-runner" id="dropRunner"></span></div>
-  <div class="drop-combo" id="dropCombo">READY TO DROP?</div>
-  <button class="drop-hit" id="dropHit" type="button">⚡ DROP THE BEAT</button>
-  <p class="arcade-status" id="dropStatus" aria-live="polite">PRESS START, THEN HIT THE GOLD ZONE.</p>
-  <button class="arcade-action" id="dropStart" type="button">START DROP ARENA ↗</button>
- </article>
+<article class="arcade-card dj-showdown" id="djShowdown">
+ <div class="arcade-card-head"><small>04 / DJ ARENA</small><small>🎧 DJ SHOWDOWN</small></div>
+ <h3>TAKE CONTROL OF THE DECKS.</h3>
+ <p class="arcade-desc">Mix two live rhythm decks, switch styles, ride the crossfader and scratch the vinyl. Build your own mini DJ set right here.</p>
+ <div class="dj-toolbar"><label>SET VIBE <select id="djGenre"><option value="hiphop">HIP-HOP / TRAP</option><option value="house">DEEP HOUSE</option><option value="edm">EDM / CLUB</option></select></label><span id="djStatus" aria-live="polite">AUDIO ENGINE READY</span></div>
+ <div class="dj-decks">
+  <div class="dj-deck" data-deck="A"><div class="dj-vinyl" id="djVinylA"><span> A </span></div><b>DECK A</b><small id="djTrackA">GROOVE ONE · 90 BPM</small><button class="arcade-action dj-play" id="djPlayA" type="button">▶ PLAY DECK A</button><button class="arcade-action secondary-action dj-cue" id="djCueA" type="button">CUE / STOP</button></div>
+  <div class="dj-deck" data-deck="B"><div class="dj-vinyl alt" id="djVinylB"><span> B </span></div><b>DECK B</b><small id="djTrackB">GROOVE TWO · 90 BPM</small><button class="arcade-action dj-play" id="djPlayB" type="button">▶ PLAY DECK B</button><button class="arcade-action secondary-action dj-cue" id="djCueB" type="button">CUE / STOP</button></div>
+ </div>
+ <div class="dj-mixer">
+  <div class="dj-control"><label for="djCross">CROSSFADER <output id="djCrossValue">50 / 50</output></label><input id="djCross" type="range" min="0" max="100" value="50"></div>
+  <div class="dj-eq"><div class="dj-control"><label for="djBass">BASS <output id="djBassValue">0</output></label><input id="djBass" type="range" min="-12" max="12" value="0"></div><div class="dj-control"><label for="djTreble">TREBLE <output id="djTrebleValue">0</output></label><input id="djTreble" type="range" min="-12" max="12" value="0"></div></div>
+  <div class="dj-control"><label for="djMaster">MASTER VOLUME <output id="djMasterValue">70%</output></label><input id="djMaster" type="range" min="0" max="100" value="70"></div>
+  <div class="dj-scratch"><span>VINYL SCRATCH</span><button id="djScratch" type="button" aria-label="Scratch the vinyl">↻</button><small>PRESS & DRAG / HOLD TO SCRATCH</small></div>
+ </div>
+ <p class="arcade-status" id="djFeedback" aria-live="polite">START EITHER DECK. MIX BOTH FOR THE FULL DJ EXPERIENCE.</p>
+ <button class="arcade-action secondary-action" id="djStopAll" type="button">■ STOP BOTH DECKS</button>
+</article>
 </div>
 </div></section>
 <section class="section" id="services"><div class="container"><div class="section-head"><div class="eyebrow">WHAT I DO / SERVICES</div><h2>CRAFTED FOR<br><em>YOUR SOUND.</em></h2><p class="lead">Dedicated sessions for the parts of your music that matter most. Pick the service that fits your next move.</p></div>
@@ -807,6 +841,43 @@ if(matchMedia('(pointer:fine)').matches){
   hit.addEventListener("click",()=>{if(!active)return;const inside=position>=.70&&position<=.87;if(inside){combo++;const points=100+Math.min(combo,20)*15;score+=points;if(combo%5===0){round++;speed=Math.min(.82,speed+.055);$("daRound").textContent=String(round).padStart(2,"0");}tone(440+Math.min(combo,12)*35,.13,"sine",.18);$("dropCombo").textContent=combo>=5?"🔥 "+combo+" HIT COMBO!":"CLEAN HIT! +"+points;$("dropStatus").textContent="PERFECT TIMING · KEEP THE STREAK ALIVE";if(score>best){best=score;saveBest("mwaDropArenaBest",best);$("daBest").textContent=String(best).padStart(4,"0");}}else{combo=0;drum("snare");$("dropCombo").textContent="MISS! COMBO RESET";$("dropStatus").textContent="WAIT FOR THE GOLD ZONE · DON'T SPAM";}$("daScore").textContent=String(score).padStart(4,"0");});
   start.addEventListener("click",()=>{audio();begin();});hit.disabled=true;
  }
+})();
+</script>
+
+<script>
+(()=> {
+ const $=id=>document.getElementById(id);
+ const status=$('djStatus'), feedback=$('djFeedback');
+ if(!$('djShowdown')||$('djShowdown').dataset.ready)return;
+ $('djShowdown').dataset.ready='1';
+ let ctx=null, master=null, decks={}, scratchOsc=null, scratchGain=null;
+ const genre=$('djGenre');
+ const presets={hiphop:{bpm:90,tracks:['BOOM BAP GROOVE','TRAP NIGHT DRIVE']},house:{bpm:122,tracks:['DEEP HOUSE FLOW','AFTERHOURS CLUB']},edm:{bpm:128,tracks:['FESTIVAL BUILD','MAINSTAGE DROP']}};
+ function audio(){
+  if(!ctx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC){status.textContent='WEB AUDIO NOT SUPPORTED';return false}ctx=new AC();master=ctx.createGain();master.gain.value=.7;master.connect(ctx.destination);['A','B'].forEach((id,i)=>{const gain=ctx.createGain(),bass=ctx.createBiquadFilter(),treble=ctx.createBiquadFilter();bass.type='lowshelf';bass.frequency.value=180;treble.type='highshelf';treble.frequency.value=3200;gain.connect(bass);bass.connect(treble);treble.connect(master);decks[id]={gain,bass,treble,timer:null,step:0,playing:false,osc:[]};});crossfade();}
+  if(ctx.state==='suspended')ctx.resume();return true;
+ }
+ function crossfade(){if(!decks.A||!decks.B)return;const x=+$('djCross').value/100;decks.A.gain.gain.setTargetAtTime(Math.cos(x*Math.PI/2),ctx.currentTime,.025);decks.B.gain.gain.setTargetAtTime(Math.sin(x*Math.PI/2),ctx.currentTime,.025)}
+ function tone(deck,freq,dur,type,vol,when){const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.setValueAtTime(freq,when);g.gain.setValueAtTime(.0001,when);g.gain.exponentialRampToValueAtTime(vol,when+.008);g.gain.exponentialRampToValueAtTime(.0001,when+dur);o.connect(g);g.connect(deck.gain);o.start(when);o.stop(when+dur+.02)}
+ function hit(id,step){const d=decks[id],t=ctx.currentTime+.01,style=genre.value;if(step%4===0){tone(d,style==='house'?55:style==='edm'?48:52,.16,'sine',.8,t);tone(d,style==='hiphop'?105:85,.07,'triangle',.22,t)}
+ if(step%4===2){tone(d,style==='house'?190:style==='edm'?220:175,.11,'triangle',.25,t)}
+ if(step%2===1){tone(d,style==='edm'?8500:style==='house'?7200:6200,.035,'square',.045,t)}
+ if(style==='trap'&&step%8===6)tone(d,style==='house'?440:style==='edm'?660:330,.08,'sine',.08,t)}
+ function play(id){if(!audio())return;const d=decks[id];if(d.playing)return;d.playing=true;d.step=0;const bpm=presets[genre.value].bpm;const interval=60000/bpm/4;hit(id,d.step++);d.timer=setInterval(()=>{if(!d.playing)return;hit(id,d.step++%16)},interval);$('djVinyl'+id).classList.add('spinning');$('djPlay'+id).textContent='Ⅱ PAUSE DECK '+id;status.textContent='DECK '+id+' LIVE · '+bpm+' BPM';feedback.textContent='NICE. BRING IN THE OTHER DECK AND RIDE THE CROSSFADER.'}
+ function stop(id){const d=decks[id];if(!d)return;d.playing=false;clearInterval(d.timer);$('djVinyl'+id).classList.remove('spinning');$('djPlay'+id).textContent='▶ PLAY DECK '+id}
+ ['A','B'].forEach(id=>{$('djPlay'+id).addEventListener('click',()=>{if(!audio())return;decks[id].playing?stop(id):play(id)});$('djCue'+id).addEventListener('click',()=>{if(decks[id]?.playing){stop(id);status.textContent='DECK '+id+' CUED'}else{if(audio()){hit(id,0);status.textContent='DECK '+id+' CUE HIT'}}})});
+ genre.addEventListener('change',()=>{const p=presets[genre.value];['A','B'].forEach((id,i)=>{$('djTrack'+id).textContent=p.tracks[i]+' · '+p.bpm+' BPM';if(decks[id]?.playing){stop(id);play(id)}});status.textContent='STYLE LOADED · '+p.bpm+' BPM'});
+ $('djCross').addEventListener('input',e=>{if(audio())crossfade();$('djCrossValue').textContent=(100-e.target.value)+' / '+e.target.value});
+ $('djBass').addEventListener('input',e=>{if(audio())Object.values(decks).forEach(d=>d.bass.gain.setTargetAtTime(+e.target.value,ctx.currentTime,.03));$('djBassValue').textContent=e.target.value});
+ $('djTreble').addEventListener('input',e=>{if(audio())Object.values(decks).forEach(d=>d.treble.gain.setTargetAtTime(+e.target.value,ctx.currentTime,.03));$('djTrebleValue').textContent=e.target.value});
+ $('djMaster').addEventListener('input',e=>{if(audio())master.gain.setTargetAtTime(+e.target.value/100,ctx.currentTime,.03);$('djMasterValue').textContent=e.target.value+'%'});
+ const scratch=$('djScratch');let scratching=false;
+ function scratchStart(e){e.preventDefault();if(!audio())return;scratching=true;scratch.setPointerCapture?.(e.pointerId);scratchOsc=ctx.createOscillator();scratchGain=ctx.createGain();scratchOsc.type='sawtooth';scratchOsc.frequency.value=95;scratchGain.gain.value=.0001;scratchOsc.connect(scratchGain);scratchGain.connect(master);scratchOsc.start();scratchGain.gain.setTargetAtTime(.07,ctx.currentTime,.02);feedback.textContent='SCRATCH IT UP!'}
+ function scratchMove(e){if(!scratching||!scratchOsc)return;const rect=scratch.getBoundingClientRect(),pos=Math.max(0,Math.min(1,(e.clientX-rect.left)/rect.width));scratchOsc.frequency.setTargetAtTime(55+pos*900,ctx.currentTime,.012)}
+ function scratchEnd(){if(!scratching)return;scratching=false;if(scratchGain)scratchGain.gain.setTargetAtTime(.0001,ctx.currentTime,.025);if(scratchOsc){scratchOsc.stop(ctx.currentTime+.12);scratchOsc=null}feedback.textContent='SCRATCH COMPLETE · KEEP THE MIX MOVING'}
+ scratch.addEventListener('pointerdown',scratchStart);scratch.addEventListener('pointermove',scratchMove);scratch.addEventListener('pointerup',scratchEnd);scratch.addEventListener('pointercancel',scratchEnd);scratch.addEventListener('lostpointercapture',scratchEnd);
+ $('djStopAll').addEventListener('click',()=>{['A','B'].forEach(stop);status.textContent='ALL DECKS STOPPED';feedback.textContent='SET PAUSED. READY FOR YOUR NEXT MIX.'});
+ window.addEventListener('pagehide',()=>['A','B'].forEach(stop));
 })();
 </script>
 </body></html>
