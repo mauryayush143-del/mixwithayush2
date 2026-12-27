@@ -388,6 +388,46 @@ body>header,body>main,body>footer{position:relative;z-index:2}
 .beat-lab .game-feedback{min-height:26px}
 @media(max-width:520px){.lab-pads{gap:7px}.lab-pad{min-height:105px}.pad-icon{font-size:23px}.lab-pad b{font-size:9px}.lab-pad small{font-size:7px}.beat-lab .rhythm-game{padding:15px}.lab-stage{height:120px}}
 
+
+/* HARD FIX: keep the mobile dropdown above every visual layer */
+@media(max-width:760px){
+  header{position:sticky!important;top:0!important;z-index:9999!important;overflow:visible!important}
+  header .menu-btn{position:relative!important;z-index:10001!important}
+  header .nav-links.open{
+    display:flex!important;
+    position:fixed!important;
+    top:68px!important;
+    left:0!important;
+    right:0!important;
+    width:100vw!important;
+    max-height:calc(100dvh - 68px)!important;
+    overflow-y:auto!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    gap:0!important;
+    padding:14px 22px 24px!important;
+    background:rgba(9,10,11,.99)!important;
+    border-bottom:1px solid rgba(201,166,107,.45)!important;
+    box-shadow:0 18px 36px rgba(0,0,0,.55)!important;
+    visibility:visible!important;
+    opacity:1!important;
+    pointer-events:auto!important;
+    transform:none!important;
+    z-index:10000!important;
+  }
+  header .nav-links.open a{
+    display:block!important;
+    width:100%!important;
+    padding:15px 4px!important;
+    color:#f5f5f2!important;
+    font-size:11px!important;
+    line-height:1.5!important;
+    border-bottom:1px solid rgba(255,255,255,.1)!important;
+    visibility:visible!important;
+    opacity:1!important;
+  }
+}
+
 </style>
 </head>
 <body>
