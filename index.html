@@ -164,6 +164,112 @@ body{background-image:radial-gradient(700px circle at var(--glow-x) var(--glow-y
 @media(max-width:520px){.hero{min-height:740px}.hero-content{padding:72px 0 165px}.hero h1{font-size:clamp(53px,15vw,76px)}.sound-float{bottom:17px;left:15px;right:auto;width:190px}.hero-bottom{margin-top:40px;gap:15px}.hero-stat{padding-left:9px}.hero-stat strong{font-size:12px}.hero-stat span{font-size:7px}}
 @media(prefers-reduced-motion:reduce){.marquee-track,.sound-float,.sound-bars i,.hero:before,.hero h1 .gold{animation:none!important}.hero-bg{transform:none!important}}
 
+
+/* MOBILE-FIRST FINISH — tuned for real phone screens */
+@media(max-width:760px){
+  html{scroll-padding-top:72px}
+  body{font-size:14px}
+  .container{width:calc(100% - 34px)}
+  header{height:68px}
+  .nav{min-height:68px}
+  .brand{gap:10px}
+  .brand img{width:42px!important;height:42px!important}
+  .brand-name{font-size:12px;letter-spacing:1.25px}
+  .menu-btn{display:grid;place-items:center;width:43px;height:43px;padding:0;border:1px solid rgba(234,210,163,.35);color:var(--gold2);font-size:19px;border-radius:2px}
+  .nav-links{display:flex;visibility:hidden;opacity:0;pointer-events:none;position:absolute;top:67px;left:0;right:0;padding:14px 20px 22px;background:rgba(9,10,11,.98);border-bottom:1px solid rgba(201,166,107,.28);backdrop-filter:blur(18px);gap:0;transform:translateY(-8px);transition:opacity .25s ease,transform .25s ease,visibility .25s}
+  .nav-links.open{visibility:visible;opacity:1;pointer-events:auto;transform:translateY(0)}
+  .nav-links a{width:100%;padding:13px 2px;font-size:10px;border-bottom:1px solid rgba(255,255,255,.065);letter-spacing:1.8px}
+  .nav-links a:after{display:none}
+  .nav-links a.nav-active{color:var(--gold2);padding-left:10px;border-left:2px solid var(--gold)}
+  .nav-cta{display:none}
+  .hero{min-height:720px;align-items:flex-start}
+  .hero-bg{background-position:61% center}
+  .hero-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,9,10,.88),rgba(7,9,10,.12) 65%)}
+  .hero-content{padding:84px 0 205px;max-width:100%}
+  .hero-kicker{font-size:8px;line-height:1.65;letter-spacing:1.25px;padding:8px 10px;max-width:100%;white-space:normal}
+  .hero h1{font-size:clamp(48px,12.8vw,76px);line-height:.94;letter-spacing:-3.2px;margin:22px 0 18px}
+  .hero-copy{max-width:440px;font-size:13px;line-height:1.8}
+  .hero-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:23px}
+  .hero-actions .btn{min-height:48px;padding:0 10px;font-size:8px;letter-spacing:1px;gap:7px;text-align:center}
+  .hero-bottom{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:33px}
+  .hero-stat{padding-left:9px;min-width:0}
+  .hero-stat strong{font-size:11px;white-space:nowrap}
+  .hero-stat span{font-size:7px;letter-spacing:.45px;line-height:1.5}
+  .hero-scroll{display:none}
+  .sound-float{position:absolute;right:17px;bottom:16px;left:17px;width:auto;max-width:300px;padding:10px 13px;display:grid;grid-template-columns:1fr;gap:0;animation:floatCard 6s ease-in-out infinite}
+  .sound-bars{height:29px;margin:6px 0}
+  .sound-bars i{max-height:27px}
+  .sound-float-foot{font-size:7px}
+  .marquee{padding:15px 0}
+  .marquee-track{animation-duration:25s}
+  .marquee-track span{font-size:9px;padding:0 20px;letter-spacing:2px}
+  .section{padding:68px 0}
+  .section-head{margin-bottom:28px}
+  h2{font-size:clamp(32px,9vw,46px);letter-spacing:-1.8px;line-height:1.02}
+  .lead{font-size:13px;line-height:1.8}
+  .dashboard-grid,.contact-layout{grid-template-columns:1fr;gap:24px}
+  .demo-panel{padding:18px}
+  .demo-title{font-size:17px}
+  .track{padding:15px 0}
+  .wave{gap:2px}
+  .wave i{min-width:2px}
+  .projects{grid-template-columns:1fr;gap:15px}
+  .project-card{display:grid;grid-template-columns:1fr}
+  .thumb{aspect-ratio:16/9}
+  .project-caption{padding:13px 14px}
+  .services-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .service{min-height:185px;padding:17px 15px}
+  .service h3{font-size:15px;margin:20px 0 8px}
+  .service p{font-size:11px;line-height:1.65}
+  .service-top{font-size:8px}
+  .pricing-grid{grid-template-columns:1fr;gap:11px}
+  .price-card{padding:21px 20px}
+  .price-card h3{margin:10px 0 4px}
+  .price{font-size:34px;margin:3px 0 6px}
+  .price-card p{font-size:11px}
+  .price-card.featured{border-color:var(--gold);background:linear-gradient(120deg,#201d17,#101213)}
+  .price-note{font-size:11px;line-height:1.7}
+  .process-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 13px}
+  .process-step{padding-top:14px}
+  .process-step h3{font-size:13px;margin:9px 0 5px}
+  .process-step p{font-size:11px;line-height:1.65}
+  .portfolio-top{display:block;margin-bottom:25px}
+  .project-count{display:inline-block;margin-top:8px}
+  .portfolio-cta{padding:23px 20px;gap:16px}
+  .portfolio-cta h3{font-size:22px;line-height:1.15}
+  .portfolio-cta .btn{width:100%}
+  .contact-info,.contact-form{padding:21px 18px}
+  .contact-form input,.contact-form textarea,.contact-form select{font-size:16px;min-height:48px}
+  .contact-form textarea{min-height:116px}
+  .contact-form .btn{width:100%;min-height:49px}
+  .form-grid{grid-template-columns:1fr;gap:10px}
+  .contact-form select{grid-column:auto}
+  .social-link{min-height:42px;display:flex;align-items:center}
+  footer{padding:23px 0 calc(24px + env(safe-area-inset-bottom))}
+  .footer-inner{align-items:flex-start;flex-direction:column;gap:12px}
+  .float-book{right:12px;bottom:calc(12px + env(safe-area-inset-bottom));min-height:44px;padding:11px 14px;font-size:8px;box-shadow:0 7px 24px rgba(0,0,0,.45)}
+  .modal{padding:10px}
+  .modal-box{width:100%}
+  .modal-close{top:-43px}
+}
+@media(max-width:390px){
+  .container{width:calc(100% - 28px)}
+  .hero{min-height:735px}
+  .hero-content{padding-top:73px}
+  .hero h1{font-size:clamp(45px,12.5vw,55px);letter-spacing:-2.7px}
+  .hero-actions .btn{font-size:7px;letter-spacing:.7px}
+  .hero-stat strong{font-size:10px}
+  .hero-stat span{font-size:6.5px}
+  .services-grid{gap:8px}
+  .service{padding:15px 12px;min-height:190px}
+  .sound-float{left:14px;right:14px}
+}
+@media(hover:none) and (pointer:coarse){
+  .project-card:hover,.service:hover,.price-card:hover,.hero-stat:hover{transform:none;box-shadow:none}
+  .btn:hover:after{left:-80%}
+  .marquee-track{animation-duration:30s}
+}
+
 </style>
 </head>
 <body>
@@ -184,8 +290,8 @@ body{background-image:radial-gradient(700px circle at var(--glow-x) var(--glow-y
 <p class="hero-copy">Your music deserves more than a quick polish. Bring clarity, depth and impact to every element with focused audio engineering built around your sound.</p>
 <div class="hero-actions"><a class="btn" href="#contact">LET'S CREATE <span class="btn-arrow">↗</span></a><a class="btn btn-outline" href="#portfolio">EXPLORE THE WORK</a></div>
 <div class="hero-bottom"><div class="hero-stat"><strong>Mixing</strong><span>Clarity & balance</span></div><div class="hero-stat"><strong>Mastering</strong><span>Release finish</span></div><div class="hero-stat"><strong>Production</strong><span>Your creative vision</span></div></div>
-</div></div><div class="hero-scroll">SCROLL TO EXPLORE</div></section>
-<div class="sound-float" aria-label="Animated audio visualizer"><div class="sound-float-top"><span>STUDIO SIGNAL</span><span>● ONLINE</span></div><div class="sound-bars" aria-hidden="true"><i style="--bar:12px;--speed:0.35s;--delay:0s"></i><i style="--bar:29px;--speed:0.48s;--delay:-0.17s"></i><i style="--bar:15px;--speed:0.61s;--delay:-0.34s"></i><i style="--bar:32px;--speed:0.74s;--delay:-0.51s"></i><i style="--bar:18px;--speed:0.87s;--delay:-0.68s"></i><i style="--bar:35px;--speed:0.35s;--delay:-0.8500000000000001s"></i><i style="--bar:21px;--speed:0.48s;--delay:-1.02s"></i><i style="--bar:38px;--speed:0.61s;--delay:0s"></i><i style="--bar:24px;--speed:0.74s;--delay:-0.17s"></i><i style="--bar:41px;--speed:0.87s;--delay:-0.34s"></i><i style="--bar:27px;--speed:0.35s;--delay:-0.51s"></i><i style="--bar:13px;--speed:0.48s;--delay:-0.68s"></i><i style="--bar:30px;--speed:0.61s;--delay:-0.8500000000000001s"></i><i style="--bar:16px;--speed:0.74s;--delay:-1.02s"></i><i style="--bar:33px;--speed:0.87s;--delay:0s"></i><i style="--bar:19px;--speed:0.35s;--delay:-0.17s"></i><i style="--bar:36px;--speed:0.48s;--delay:-0.34s"></i><i style="--bar:22px;--speed:0.61s;--delay:-0.51s"></i><i style="--bar:39px;--speed:0.74s;--delay:-0.68s"></i><i style="--bar:25px;--speed:0.87s;--delay:-0.8500000000000001s"></i><i style="--bar:42px;--speed:0.35s;--delay:-1.02s"></i><i style="--bar:28px;--speed:0.48s;--delay:0s"></i><i style="--bar:14px;--speed:0.61s;--delay:-0.17s"></i></div><div class="sound-float-foot"><span> MIX / MASTER / REPEAT</span><strong>MWA®</strong></div></div>
+</div></div><div class="hero-scroll">SCROLL TO EXPLORE</div><div class="sound-float" aria-label="Animated audio visualizer"><div class="sound-float-top"><span>STUDIO SIGNAL</span><span>● ONLINE</span></div><div class="sound-bars" aria-hidden="true"><i style="--bar:12px;--speed:0.35s;--delay:0s"></i><i style="--bar:29px;--speed:0.48s;--delay:-0.17s"></i><i style="--bar:15px;--speed:0.61s;--delay:-0.34s"></i><i style="--bar:32px;--speed:0.74s;--delay:-0.51s"></i><i style="--bar:18px;--speed:0.87s;--delay:-0.68s"></i><i style="--bar:35px;--speed:0.35s;--delay:-0.8500000000000001s"></i><i style="--bar:21px;--speed:0.48s;--delay:-1.02s"></i><i style="--bar:38px;--speed:0.61s;--delay:0s"></i><i style="--bar:24px;--speed:0.74s;--delay:-0.17s"></i><i style="--bar:41px;--speed:0.87s;--delay:-0.34s"></i><i style="--bar:27px;--speed:0.35s;--delay:-0.51s"></i><i style="--bar:13px;--speed:0.48s;--delay:-0.68s"></i><i style="--bar:30px;--speed:0.61s;--delay:-0.8500000000000001s"></i><i style="--bar:16px;--speed:0.74s;--delay:-1.02s"></i><i style="--bar:33px;--speed:0.87s;--delay:0s"></i><i style="--bar:19px;--speed:0.35s;--delay:-0.17s"></i><i style="--bar:36px;--speed:0.48s;--delay:-0.34s"></i><i style="--bar:22px;--speed:0.61s;--delay:-0.51s"></i><i style="--bar:39px;--speed:0.74s;--delay:-0.68s"></i><i style="--bar:25px;--speed:0.87s;--delay:-0.8500000000000001s"></i><i style="--bar:42px;--speed:0.35s;--delay:-1.02s"></i><i style="--bar:28px;--speed:0.48s;--delay:0s"></i><i style="--bar:14px;--speed:0.61s;--delay:-0.17s"></i></div><div class="sound-float-foot"><span> MIX / MASTER / REPEAT</span><strong>MWA®</strong></div></div>
+</section>
 <div class="marquee" aria-label="Mixing, mastering, beat production, vocal detail and sound design"><div class="marquee-track" aria-hidden="true"><span>MIXING <b>✦</b> MASTERING <b>✦</b> BEAT PRODUCTION <b>✦</b> VOCAL DETAIL <b>✦</b> SOUND DESIGN <b>✦</b></span><span>MIXING <b>✦</b> MASTERING <b>✦</b> BEAT PRODUCTION <b>✦</b> VOCAL DETAIL <b>✦</b> SOUND DESIGN <b>✦</b></span></div></div>
 <section class="section" id="dashboard"><div class="container dashboard-grid">
 <div><div class="eyebrow">THE SOUND CHECK / DASHBOARD</div><h2>THE DIFFERENCE<br>IS IN THE <em>DETAIL.</em></h2><p class="lead">A mix should feel clear, balanced and alive. Listen to the same demo before and after processing. Tap play on either version to compare the transformation.</p><p class="lead" style="font-size:12px">For the fairest comparison, listen on the same device at a comfortable volume.</p></div>
