@@ -757,6 +757,36 @@ body>header,body>main,body>footer{position:relative;z-index:2}
 #playzone #melodyCipher .mc-progress i{background:linear-gradient(90deg,#63e6b4,#63d9ee,#b7a0ff)}
 @media(max-width:600px){#playzone .arcade-grid{gap:16px}#playzone .arcade-card{padding:20px 17px;border-radius:18px}#playzone .arcade-card:after{font-size:42px;top:52px;right:15px}#playzone .arcade-card h3{max-width:82%;font-size:19px}#playzone .arcade-card-head{align-items:flex-start;flex-wrap:wrap}#playzone .arcade-card-head small{font-size:7px!important}}
 
+
+/* MOBILE NAV VISIBILITY + PLAY ZONE SPOTLIGHT */
+@media(max-width:760px){
+ header{z-index:80}
+ .nav-links{top:78px;left:12px;right:12px;padding:16px;background:rgba(9,12,15,.98);border:1px solid rgba(201,166,107,.42);border-radius:16px;box-shadow:0 18px 55px rgba(0,0,0,.78),0 0 28px rgba(201,166,107,.12);display:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-height:calc(100svh - 112px);overflow-y:auto;backdrop-filter:blur(20px)}
+ .nav-links.open{display:grid}
+ .nav-links a{display:flex;align-items:center;min-height:50px;padding:12px 13px;background:linear-gradient(145deg,#1b2021,#111516);border:1px solid #343b3d;border-radius:9px;color:#f4f2ec!important;font-size:11px!important;font-weight:700;letter-spacing:1.15px;box-shadow:inset 0 1px rgba(255,255,255,.035);transition:.2s}
+ .nav-links a[href="#playzone"]{grid-column:1/-1;min-height:58px;padding:14px 16px;color:#fff4d7!important;border:1px solid #d4a94e;background:linear-gradient(100deg,#5b3c10,#a87524 48%,#4b3517);box-shadow:0 0 12px rgba(242,183,73,.42),0 0 30px rgba(242,183,73,.2),inset 0 0 18px rgba(255,224,155,.12);text-shadow:0 0 10px rgba(255,218,139,.55);position:relative;overflow:hidden}
+ .nav-links a[href="#playzone"]:before{content:"✦";font-size:19px;margin-right:11px;color:#ffe8a8;text-shadow:0 0 12px #ffca65}
+ .nav-links a:active{transform:scale(.98)}
+ .menu-btn{min-width:48px;min-height:46px;border:1px solid rgba(201,166,107,.65);border-radius:8px;color:#f4dfb4;font-size:22px;box-shadow:0 0 14px rgba(201,166,107,.12)}
+}
+@media(min-width:761px){
+ .nav-links a{font-size:10px;color:#f0eee8}
+ .nav-links a[href="#playzone"]{color:#ffe4a6;border:1px solid rgba(201,166,107,.55);padding:9px 12px;background:linear-gradient(110deg,rgba(201,166,107,.17),rgba(201,166,107,.035));box-shadow:0 0 18px rgba(201,166,107,.13);border-radius:4px}
+}
+#playzone{border-top:1px solid rgba(255,203,105,.45);box-shadow:inset 0 1px 0 rgba(255,224,160,.12),inset 0 45px 100px rgba(190,126,35,.055)}
+#playzone .playzone-spotlight{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 0 34px;padding:24px 26px;border:1px solid rgba(255,199,91,.72);border-radius:14px;background:radial-gradient(ellipse at 12% 50%,rgba(255,184,65,.23),transparent 48%),linear-gradient(105deg,#261b0d,#151719 68%,#101315);box-shadow:0 0 18px rgba(238,166,57,.22),0 0 48px rgba(238,166,57,.12),inset 0 0 30px rgba(255,197,94,.055);overflow:hidden}
+#playzone .playzone-spotlight:after{content:"";position:absolute;inset:-60% auto -60% -25%;width:35%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,rgba(255,225,165,.12),transparent);animation:playZoneSweep 5s ease-in-out infinite;pointer-events:none}
+#playzone .spotlight-label{font:10px "DM Mono",monospace;letter-spacing:2.4px;color:#ffd88c;text-shadow:0 0 12px rgba(255,190,79,.65)}
+#playzone .spotlight-title{margin:7px 0 0;font-size:clamp(24px,4vw,38px);line-height:1.05;letter-spacing:-1.2px;color:#fff8e9}
+#playzone .spotlight-title span{color:#f3c36e;text-shadow:0 0 18px rgba(243,195,110,.3)}
+#playzone .spotlight-status{flex:0 0 auto;padding:10px 13px;border:1px solid rgba(255,206,113,.55);border-radius:30px;color:#ffe3aa;background:rgba(224,157,51,.12);font:9px "DM Mono",monospace;letter-spacing:1.3px;box-shadow:0 0 15px rgba(255,189,79,.12)}
+@keyframes playZoneSweep{0%,35%{left:-35%}75%,100%{left:125%}}
+@media(max-width:520px){
+ #playzone .playzone-spotlight{align-items:flex-start;flex-direction:column;padding:20px;margin-bottom:26px;gap:13px}
+ #playzone .spotlight-title{font-size:27px}
+ #playzone .spotlight-status{font-size:8px;padding:8px 11px}
+}
+
 </style>
 </head>
 <body>
@@ -848,7 +878,7 @@ body>header,body>main,body>footer{position:relative;z-index:2}
 <div class="portfolio-cta"><div><p>YOUR NEXT RELEASE STARTS HERE</p><h3>WANT YOUR TRACK TO SOUND THIS GOOD?</h3></div><a class="btn" href="#contact">LET'S WORK TOGETHER <span class="btn-arrow">↗</span></a></div>
 </div></section>
 
-<section class="section" id="playzone"><div class="container"><section class="leaderboard-panel" id="arcadeLeaderboard" aria-labelledby="leaderboardTitle">
+<section class="section" id="playzone"><div class="container"><div class="playzone-spotlight"><div><div class="spotlight-label">✦ THE ARCADE IS OPEN</div><h2 class="spotlight-title">PLAY ZONE <span> / LEVEL UP.</span></h2></div><div class="spotlight-status">● LIVE GAMES · TOP 3 LEADERBOARD</div></div><section class="leaderboard-panel" id="arcadeLeaderboard" aria-labelledby="leaderboardTitle">
  <div class="leaderboard-head"><div><div class="playzone-kicker">✦ THE ALL-TIME HALL OF FAME</div><h3 id="leaderboardTitle">TOP <span>3 PLAYERS.</span></h3><p>Play any scored challenge, save your name and claim your place.</p></div><div class="leaderboard-live">GLOBAL LEADERBOARD</div></div>
  <div class="leaderboard-entry"><label for="leaderboardName">YOUR PLAYER NAME</label><input id="leaderboardName" maxlength="18" autocomplete="nickname" placeholder="Enter your name"><div class="avatar-picker" id="avatarPicker" role="group" aria-label="Choose your player avatar"><span class="avatar-picker-label">CHOOSE YOUR AVATAR</span><button type="button" class="avatar-choice is-selected" data-avatar="rap01" aria-label="Street rapper" aria-pressed="true"><img src="https://raw.githubusercontent.com/mauryayush143-del/mixwithayush2/main/assets/avatars/rap01.svg" alt="Street rapper" loading="lazy"></button><button type="button" class="avatar-choice" data-avatar="rap02" aria-label="Masked hoodie rapper" aria-pressed="false"><img src="https://raw.githubusercontent.com/mauryayush143-del/mixwithayush2/main/assets/avatars/rap02.svg" alt="Masked hoodie rapper" loading="lazy"></button><button type="button" class="avatar-choice" data-avatar="rap03" aria-label="Red street rapper" aria-pressed="false"><img src="https://raw.githubusercontent.com/mauryayush143-del/mixwithayush2/main/assets/avatars/rap03.svg" alt="Red street rapper" loading="lazy"></button><button type="button" class="avatar-choice" data-avatar="rap04" aria-label="DJ headphones rapper" aria-pressed="false"><img src="https://raw.githubusercontent.com/mauryayush143-del/mixwithayush2/main/assets/avatars/rap04.svg" alt="DJ headphones rapper" loading="lazy"></button><button type="button" class="avatar-choice" data-avatar="rap05" aria-label="Bandana rapper" aria-pressed="false"><img src="https://raw.githubusercontent.com/mauryayush143-del/mixwithayush2/main/assets/avatars/rap05.svg" alt="Bandana rapper" loading="lazy"></button><button type="button" class="avatar-choice" data-avatar="rap06" aria-label="Gold chain rapper" aria-pressed="false"><img src="https://raw.githubusercontent.com/mauryayush143-del/mixwithayush2/main/assets/avatars/rap06.svg" alt="Gold chain rapper" loading="lazy"></button><button type="button" class="avatar-choice" data-avatar="rap07" aria-label="Purple headphone rapper" aria-pressed="false"><img src="https://raw.githubusercontent.com/mauryayush143-del/mixwithayush2/main/assets/avatars/rap07.svg" alt="Purple headphone rapper" loading="lazy"></button><button type="button" class="avatar-choice" data-avatar="rap08" aria-label="Crowned rapper" aria-pressed="false"><img src="https://raw.githubusercontent.com/mauryayush143-del/mixwithayush2/main/assets/avatars/rap08.svg" alt="Crowned rapper" loading="lazy"></button></div><button class="arcade-action" id="savePlayerName" type="button">SAVE NAME + AVATAR</button><span id="leaderboardStatus" role="status">Connect leaderboard to go live.</span></div>
  <div class="leaderboard-list" id="leaderboardList"><div class="leaderboard-empty">🏆 TOP 3 WILL APPEAR HERE<br><small>Finish a scored game to enter the leaderboard.</small></div></div>
