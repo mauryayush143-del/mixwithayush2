@@ -1654,9 +1654,39 @@ window.MWA_LEADERBOARD_CONFIG={url:"https://qujzjbqgkpkquutfxehd.supabase.co",ke
  function paint(){ $('smTime').textContent=String(Math.ceil(time)).padStart(2,'0');$('smScore').textContent=String(score).padStart(4,'0');$('smMoves').textContent=String(moves).padStart(2,'0');$('smLevel').textContent=String(level).padStart(2,'0')+' / 03';$('smProgress').style.width=(matched/(deck.length||1)*100)+'%'; }
  function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
  function makeBoard(){const pairs=level===1?6:level===2?7:8;deck=shuffle(Array.from({length:pairs},(_,n)=>[n,n]).flat().map((note,id)=>({note,id})));opened=[];matched=0;moves=0;locked=false;board.innerHTML='';deck.forEach(tile=>{const b=document.createElement('button');b.type='button';b.className='sm-tile';b.dataset.id=tile.id;b.setAttribute('aria-label','Hidden artist portrait tile');b.innerHTML='<b aria-hidden="true"></b>';b.addEventListener('click',()=>flip(tile,b));board.appendChild(b);});$('smStatus').textContent='LEVEL '+level+' · '+pairs+' PAIRS · FIND EVERY MATCH.';paint();}
- function flip(tile,button){if(!active||locked||button.disabled||button.classList.contains('is-open')||button.classList.contains('is-matched'))return;audio();playNote(tile.note);button.classList.add('is-open');button.innerHTML=avatarSvg(tile.note)+'<small>'+avatarNames[tile.note%8]+'</small>';button.setAttribute('aria-label','Revealed '+avatarNames[tile.note%8]+' inspired portrait');opened.push({tile,button});if(opened.length<2)return;moves++;const [a,b]=opened;if(a.tile.note===b.tile.note){a.button.classList.remove('is-open');b.button.classList.remove('is-open');a.button.classList.add('is-matched');b.button.classList.add('is-matched');a.button.disabled=true;b.button.disabled=true;matched+=2;const gained=100+Math.max(0,8-Math.floor(moves/2))*5;score+=gained;$('smStatus').textContent='MATCH FOUND! +'+gained+' POINTS · KEEP GOING.';opened=[];paint();if(matched===deck.length)setTimeout(levelClear,450);}else{locked=true;$('smStatus').textContent='NOT A MATCH — LISTEN AND REMEMBER THE NOTES.';setTimeout(()=>{for(const x of opened){x.button.classList.remove('is-open');x.butto
-
-n.innerHTML='<b aria-hidden="true"></b>';x.button.setAttribute('aria-label','Hidden artist portrait tile');}opened=[];locked=false;},850);paint();}}
+ function flip(tile,button){
+    if(!active||locked||button.disabled||button.classList.contains('is-open')||button.classList.contains('is-matched'))return;
+    audio();playNote(tile.note);
+    button.classList.add('is-open');
+    button.innerHTML=avatarSvg(tile.note)+'<small>'+avatarNames[tile.note%8]+'</small>';
+    button.setAttribute('aria-label','Revealed '+avatarNames[tile.note%8]+' inspired portrait');
+    opened.push({tile,button});
+    if(opened.length<2)return;
+    moves++;
+    const [a,b]=opened;
+    if(a.tile.note===b.tile.note){
+      a.button.classList.remove('is-open');b.button.classList.remove('is-open');
+      a.button.classList.add('is-matched');b.button.classList.add('is-matched');
+      a.button.disabled=true;b.button.disabled=true;matched+=2;
+      const gained=100+Math.max(0,8-Math.floor(moves/2))*5;
+      score+=gained;$('smStatus').textContent='MATCH FOUND! +'+gained+' POINTS · KEEP GOING.';
+      opened=[];paint();
+      if(matched===deck.length)setTimeout(levelClear,450);
+    }else{
+      locked=true;
+      $('smStatus').textContent='NOT A MATCH — LISTEN AND REMEMBER THE NOTES.';
+      const pending=[a,b];
+      setTimeout(()=>{
+        for(const item of pending){
+          item.button.classList.remove('is-open');
+          item.button.innerHTML='<b aria-hidden="true"></b>';
+          item.button.setAttribute('aria-label','Hidden artist portrait tile');
+        }
+        opened=[];locked=false;paint();
+      },850);
+      paint();
+    }
+  }
  function finish(msg){active=false;clearInterval(timer);locked=true;board.querySelectorAll('button').forEach(b=>b.disabled=true);$('smStatus').textContent=msg+' FINAL SCORE: '+score+'.';$('smStart').disabled=false;$('smStart').textContent='↻ PLAY AGAIN';if(score>best){best=score;try{localStorage.setItem('mwaSoundMatchBest',String(best))}catch(e){}$('smBest').textContent='PERSONAL BEST · '+String(best).padStart(4,'0');}if(score>0&&window.mwaSubmitArcadeScore)window.mwaSubmitArcadeScore('Sound Match',score);}
  function levelClear(){if(!active)return;if(level===3){finish('ALL 3 LEVELS CLEARED! YOU HAVE PERFECT PITCH.');return;}score+=250;level++;$('smStatus').textContent='LEVEL CLEARED! +250 BONUS · LEVEL '+level+' IS READY.';setTimeout(()=>{if(active)makeBoard();},900);}
  function start(){
