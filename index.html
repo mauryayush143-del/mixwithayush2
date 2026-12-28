@@ -892,6 +892,15 @@ body>header,body>main,body>footer{position:relative;z-index:1}
 }
 .section-head,.dashboard-grid>div,.project-card,.service,.price-card,.process-step,.contact-info,.contact-form,.portfolio-cta{will-change:auto}
 
+
+/* Keep the portfolio player clean: pause/hide ambient visuals while a video is open. */
+body.video-playing:before,body.video-playing:after{display:none!important}
+body.video-playing .ambient-field,body.video-playing #soundscape{display:none!important;visibility:hidden!important}
+body.video-playing{background:#090a0b!important;background-image:none!important;background-attachment:scroll!important}
+.project-card.is-playing{position:relative;z-index:5;transform:none!important}
+.project-card.is-playing .thumb{isolation:isolate;background:#000}
+.project-card.is-playing .portfolio-inline-video{position:relative;z-index:2;background:#000}
+.portfolio-video-close{position:absolute;z-index:4;top:10px;right:10px;padding:8px 10px;border:1px solid rgba(255,255,255,.55);border-radius:2px;background:rgba(5,7,8,.88);color:#fff;font:9px "DM Mono",monospace;letter-spacing:1px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -1123,22 +1132,28 @@ function fmt(s){if(!Number.isFinite(s))return '00:00';return String(Math.floor(s
 audios.forEach((audio,index)=>{const track=document.getElementById(index?'trackAfter':'trackBefore'),button=track.querySelector('.play-audio'),time=document.getElementById(index?'afterTime':'beforeTime');
 audio.addEventListener('loadedmetadata',()=>time.textContent=fmt(audio.duration));audio.addEventListener('timeupdate',()=>time.textContent=fmt(audio.currentTime));audio.addEventListener('play',()=>{audios.forEach(other=>{if(other!==audio)other.pause();});track.classList.add('playing');button.textContent='Ⅱ';button.setAttribute('aria-label','Pause '+(index?'after':'before')+' mix');});audio.addEventListener('pause',()=>{track.classList.remove('playing');button.textContent='▶';});audio.addEventListener('ended',()=>{track.classList.remove('playing');button.textContent='▶';});button.addEventListener('click',()=>{if(audio.paused){audio.play().catch(()=>{button.textContent='▶';});}else audio.pause();});});
 const portfolio=document.getElementById('portfolio');
+function stopInline(card){
+  if(!card)return;
+  const thumb=card.querySelector('.thumb');
+  if(thumb&&thumb.dataset.original)thumb.innerHTML=thumb.dataset.original;
+  card.classList.remove('is-playing');
+  if(!portfolio.querySelector('.project-card.is-playing'))document.body.classList.remove('video-playing');
+}
 function playInline(card,id){
   if(!card||!/^[\w-]{11}$/.test(id))return;
   portfolio.querySelectorAll('.project-card').forEach(other=>{
-    if(other!==card){
-      const t=other.querySelector('.thumb');
-      if(t&&t.dataset.original)t.innerHTML=t.dataset.original;
-      other.classList.remove('is-playing');
-    }
+    if(other!==card)stopInline(other);
   });
   const thumb=card.querySelector('.thumb');
   if(!thumb)return;
   if(!thumb.dataset.original)thumb.dataset.original=thumb.innerHTML;
-  thumb.innerHTML='<iframe class="portfolio-inline-video" src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0" title="Portfolio project video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
+  thumb.innerHTML='<iframe class="portfolio-inline-video" src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0" title="Portfolio project video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe><button class="portfolio-video-close" type="button" data-close-video aria-label="Close video">CLOSE VIDEO ×</button>';
   card.classList.add('is-playing');
+  document.body.classList.add('video-playing');
 }
 portfolio.addEventListener('click',e=>{
+  const close=e.target.closest('[data-close-video]');
+  if(close){e.preventDefault();stopInline(close.closest('.project-card'));return;}
   const trigger=e.target.closest('[data-video]');
   if(!trigger)return;
   e.preventDefault();
