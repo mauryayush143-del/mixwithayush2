@@ -1213,7 +1213,7 @@ body.video-playing{background:#090a0b!important;background-image:none!important;
 <div class="portfolio-cta"><div><p>YOUR NEXT RELEASE STARTS HERE</p><h3>WANT YOUR TRACK TO SOUND THIS GOOD?</h3></div><a class="btn" href="#contact">LET'S WORK TOGETHER <span class="btn-arrow">↗</span></a></div>
 </div></section>
 
-<section class="section" id="playzone"><div class="container"><div class="section-head"><div class="eyebrow">INTERACTIVE MUSIC GAMES</div><h2>PLAY <em>ZONE.</em></h2><p class="lead">Take a break, challenge your ears and climb the leaderboard.</p></div><section class="leaderboard-panel" id="arcadeLeaderboard" aria-labelledby="leaderboardTitle">
+<section class="section" id="playzone"><div class="container"><audio id="playZoneIntroAudio" preload="metadata" src="./ElevenLabs_audio_elevenlabs-v4_%5Benergetic%5D%20Gam_2026-12-28T01_57_22.mp3"></audio><button id="playZoneIntroFallback" type="button" hidden style="margin:0 0 18px;padding:10px 14px;border:1px solid #766346;background:#111516;color:#ead2a3;font:10px 'DM Mono',monospace;letter-spacing:1px;cursor:pointer">▶ PLAY GAMING ZONE INTRO</button><div class="section-head"><div class="eyebrow">INTERACTIVE MUSIC GAMES</div><h2>PLAY <em>ZONE.</em></h2><p class="lead">Take a break, challenge your ears and climb the leaderboard.</p></div><section class="leaderboard-panel" id="arcadeLeaderboard" aria-labelledby="leaderboardTitle">
  <div class="leaderboard-head"><div><div class="playzone-kicker">✦ THE ALL-TIME HALL OF FAME</div><h3 id="leaderboardTitle">TOP <span>3 PLAYERS.</span></h3><p>Play any scored challenge, save your name and claim your place.</p></div><div class="leaderboard-live">GLOBAL LEADERBOARD</div></div>
  <div class="leaderboard-entry"><label for="leaderboardName">YOUR PLAYER NAME</label><input id="leaderboardName" maxlength="18" autocomplete="nickname" placeholder="Enter your name"><div class="avatar-picker" id="avatarPicker" role="group" aria-label="Choose your player avatar"><span class="avatar-picker-label">CHOOSE YOUR AVATAR</span><button type="button" class="avatar-choice is-selected" data-avatar="rap01" aria-label="Street rapper" aria-pressed="true"><img src="https://raw.githubusercontent.com/mauryayush143-del/mixwithayush2/main/assets/avatars/rap01.svg" alt="Street rapper" loading="lazy"></button><button type="button" class="avatar-choice" data-avatar="rap02" aria-label="Masked hoodie rapper" aria-pressed="false"><img src="https://raw.githubusercontent.com/mauryayush143-del/mixwithayush2/main/assets/avatars/rap02.svg" alt="Masked hoodie rapper" loading="lazy"></button><button type="button" class="avatar-choice" data-avatar="rap03" aria-label="Red street rapper" aria-pressed="false"><img src="https://raw.githubusercontent.com/mauryayush143-del/mixwithayush2/main/assets/avatars/rap03.svg" alt="Red street rapper" loading="lazy"></button><button type="button" class="avatar-choice" data-avatar="rap04" aria-label="DJ headphones rapper" aria-pressed="false"><img src="https://raw.githubusercontent.com/mauryayush143-del/mixwithayush2/main/assets/avatars/rap04.svg" alt="DJ headphones rapper" loading="lazy"></button><button type="button" class="avatar-choice" data-avatar="rap05" aria-label="Bandana rapper" aria-pressed="false"><img src="https://raw.githubusercontent.com/mauryayush143-del/mixwithayush2/main/assets/avatars/rap05.svg" alt="Bandana rapper" loading="lazy"></button><button type="button" class="avatar-choice" data-avatar="rap06" aria-label="Gold chain rapper" aria-pressed="false"><img src="https://raw.githubusercontent.com/mauryayush143-del/mixwithayush2/main/assets/avatars/rap06.svg" alt="Gold chain rapper" loading="lazy"></button><button type="button" class="avatar-choice" data-avatar="rap07" aria-label="Purple headphone rapper" aria-pressed="false"><img src="https://raw.githubusercontent.com/mauryayush143-del/mixwithayush2/main/assets/avatars/rap07.svg" alt="Purple headphone rapper" loading="lazy"></button><button type="button" class="avatar-choice" data-avatar="rap08" aria-label="Crowned rapper" aria-pressed="false"><img src="https://raw.githubusercontent.com/mauryayush143-del/mixwithayush2/main/assets/avatars/rap08.svg" alt="Crowned rapper" loading="lazy"></button></div><button class="arcade-action" id="savePlayerName" type="button">SAVE NAME + AVATAR</button><span id="leaderboardStatus" role="status">Connect leaderboard to go live.</span></div>
  <div class="leaderboard-list" id="leaderboardList"><div class="leaderboard-empty">🏆 TOP 3 WILL APPEAR HERE<br><small>Finish a scored game to enter the leaderboard.</small></div></div>
@@ -1701,4 +1701,39 @@ window.MWA_LEADERBOARD_CONFIG={url:"https://qujzjbqgkpkquutfxehd.supabase.co",ke
 </script>
 
 
+<script>
+/* USER-OWNED GAMING ZONE INTRO */
+(()=>{
+ const zone=document.getElementById('playzone');
+ const audio=document.getElementById('playZoneIntroAudio');
+ const fallback=document.getElementById('playZoneIntroFallback');
+ if(!zone||!audio||!fallback)return;
+ audio.volume=.28;
+ let started=false;
+ async function startIntro(){
+  if(started||!audio.paused)return;
+  try{
+   await audio.play();
+   started=true;
+   fallback.hidden=true;
+  }catch(e){
+   fallback.hidden=false;
+  }
+ }
+ fallback.addEventListener('click',startIntro);
+ document.querySelectorAll('a[href="#playzone"]').forEach(link=>{
+  link.addEventListener('click',startIntro);
+ });
+ if('IntersectionObserver' in window){
+  const introObserver=new IntersectionObserver(entries=>{
+   entries.forEach(entry=>{
+    if(entry.isIntersecting){startIntro();introObserver.disconnect();}
+   });
+  },{threshold:.12});
+  introObserver.observe(zone);
+ }else{
+  window.addEventListener('load',()=>{if(zone.getBoundingClientRect().top<innerHeight)startIntro();},{once:true});
+ }
+})();
+</script>
 </body></html>
