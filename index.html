@@ -1084,6 +1084,11 @@ body.video-playing{background:#090a0b!important;background-image:none!important;
 .newyear-lights i:nth-child(3n){background:#e98b75;box-shadow:0 0 8px 2px rgba(233,139,117,.62),0 0 18px 4px rgba(233,139,117,.2)}
 .newyear-lights i:nth-child(4n){background:#a8c9b2;box-shadow:0 0 8px 2px rgba(168,201,178,.58),0 0 18px 4px rgba(168,201,178,.2)}
 .newyear-lights i:before{content:"";position:absolute;left:3px;top:-5px;width:3px;height:6px;background:#8b7652;border-radius:2px}
+/* FESTIVE DRAPED LIGHTS — stagger bulbs into soft hanging swags instead of a straight row */
+.newyear-lights:before{top:-27px;height:58px;border-bottom-width:1px;border-radius:0 0 50% 50%;transform:scaleY(.82)}
+.newyear-lights i:nth-child(8n+1){margin-top:8px}.newyear-lights i:nth-child(8n+2){margin-top:15px}.newyear-lights i:nth-child(8n+3){margin-top:23px}.newyear-lights i:nth-child(8n+4){margin-top:28px}.newyear-lights i:nth-child(8n+5){margin-top:25px}.newyear-lights i:nth-child(8n+6){margin-top:18px}.newyear-lights i:nth-child(8n+7){margin-top:11px}.newyear-lights i:nth-child(8n){margin-top:7px}
+.newyear-lights i{filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
+@media(max-width:760px){.newyear-lights:before{top:-20px;height:43px}.newyear-lights i:nth-child(8n+1){margin-top:6px}.newyear-lights i:nth-child(8n+2){margin-top:11px}.newyear-lights i:nth-child(8n+3){margin-top:17px}.newyear-lights i:nth-child(8n+4){margin-top:21px}.newyear-lights i:nth-child(8n+5){margin-top:18px}.newyear-lights i:nth-child(8n+6){margin-top:13px}.newyear-lights i:nth-child(8n+7){margin-top:8px}.newyear-lights i:nth-child(8n){margin-top:5px}}
 .newyear-glow{position:fixed;right:3vw;top:92px;z-index:2;pointer-events:none;color:rgba(234,210,163,.78);font:10px "DM Mono",monospace;letter-spacing:2px;text-shadow:0 0 12px rgba(201,166,107,.45);opacity:.7}
 @keyframes newYearTwinkle{0%{opacity:.42;transform:translateY(0) scale(.82)}100%{opacity:1;transform:translateY(2px) scale(1.12)}}
 @media(max-width:760px){.newyear-lights{height:24px;padding:0 2%}.newyear-lights i{flex-basis:7px;width:7px;height:10px;margin-top:7px}.newyear-glow{top:90px;right:18px;font-size:8px;opacity:.55}}
