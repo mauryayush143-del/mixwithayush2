@@ -1152,6 +1152,17 @@ body.video-playing{background:#090a0b!important;background-image:none!important;
 @keyframes newYearBannerIn{from{opacity:0;translate:0 -12px}to{opacity:1;translate:0 0}}
 @media(max-width:760px){.newyear-message{top:84px;min-width:220px;padding:8px 15px}.newyear-message-kicker{font-size:7px;letter-spacing:1.7px}.newyear-message strong{font-size:15px;letter-spacing:1.3px}.newyear-message-year{font-size:7px}.newyear-side-sparkles span:nth-child(5),.newyear-side-sparkles span:nth-child(6){display:none}}
 @media(prefers-reduced-motion:reduce){.newyear-message{animation:none}.newyear-side-sparkles span{animation:none;opacity:.65}}
+
+/* NEW YEAR — tiny festive bulbs framing every navigation option */
+.nav-links a{position:relative;isolation:isolate;padding-inline:8px}
+.nav-links a:before,.nav-links a:after{content:"";position:absolute;top:50%;width:5px;height:8px;border-radius:50%;transform:translateY(-50%);background:#e8c879;box-shadow:0 0 7px 2px rgba(232,200,121,.55);animation:navFestiveGlow 1.8s ease-in-out infinite alternate;pointer-events:none}
+.nav-links a:before{left:-3px}
+.nav-links a:after{right:-3px;animation-delay:-.9s}
+.nav-links a:nth-child(3n):before,.nav-links a:nth-child(3n):after{background:#e98b75;box-shadow:0 0 7px 2px rgba(233,139,117,.48)}
+.nav-links a:nth-child(4n):before,.nav-links a:nth-child(4n):after{background:#a8c9b2;box-shadow:0 0 7px 2px rgba(168,201,178,.48)}
+@keyframes navFestiveGlow{from{opacity:.4;filter:brightness(.8)}to{opacity:1;filter:brightness(1.35)}}
+@media(max-width:760px){.nav-links a{padding:5px 13px}.nav-links a:before{left:0}.nav-links a:after{right:0}}
+@media(prefers-reduced-motion:reduce){.nav-links a:before,.nav-links a:after{animation:none;opacity:.8}}
 </style>
 
 <canvas id="soundscape" aria-hidden="true"></canvas>
