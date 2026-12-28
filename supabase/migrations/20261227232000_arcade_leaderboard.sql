@@ -10,6 +10,8 @@ create table if not exists public.arcade_scores (
   created_at timestamptz not null default now()
 );
 
+alter table public.arcade_scores add column if not exists avatar text not null default '🎧' check (char_length(avatar) between 1 and 8);
+
 alter table public.arcade_scores enable row level security;
 
 drop policy if exists "Public can submit arcade scores" on public.arcade_scores;
@@ -36,7 +38,7 @@ grant usage, select on sequence public.arcade_scores_id_seq to anon, authenticat
 create or replace view public.arcade_top3
 with (security_invoker = true)
 as
-select player_id, player_name, score as high_score
+select player_id, player_name, avatar, score as high_score
 from (
   select distinct on (player_id)
     player_id, player_name, score, created_at
