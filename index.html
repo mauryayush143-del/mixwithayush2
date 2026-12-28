@@ -824,6 +824,21 @@ body>header,body>main,body>footer{position:relative;z-index:2}
 @keyframes rewardBorderFlow{to{background-position:250% 0}}@keyframes rewardGlow{to{transform:translate(45px,35px) scale(1.25);opacity:.65}}@keyframes rewardDot{50%{opacity:.45;box-shadow:0 0 4px #6df2d2}}@keyframes rewardCrown{50%{transform:translateY(-4px);text-shadow:0 0 24px rgba(241,214,142,.8)}}
 @media(max-width:650px){.artist-reward-banner{grid-template-columns:1fr;gap:20px;padding:23px 19px;margin-bottom:25px}.reward-prize{justify-self:stretch;min-height:130px}.reward-copy h3{font-size:29px}.reward-copy p{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.artist-reward-banner:before,.reward-live-dot,.reward-glow,.reward-crown{animation:none}}
+
+/* SOUND MATCH — playable memory puzzle */
+#playzone #soundMatch{--game-accent:#b69cff;--game-mark:"♫";background:radial-gradient(ellipse at 90% 0,rgba(182,156,255,.2),transparent 48%),linear-gradient(145deg,#251b43,#17172f 58%,#10172c);border:1px solid rgba(182,156,255,.55)}
+.sm-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:18px 0 12px}
+.sm-stats>div{padding:10px 12px;border:1px solid rgba(182,156,255,.22);border-radius:10px;background:rgba(8,10,26,.48)}
+.sm-stats small{display:block;color:#b9aed9;font:8px "DM Mono",monospace;letter-spacing:1px}
+.sm-stats strong{display:block;margin-top:3px;color:#fff;font-size:20px;font-variant-numeric:tabular-nums}
+.sm-progress{height:5px;border-radius:8px;background:rgba(255,255,255,.1);overflow:hidden}.sm-progress i{display:block;width:0;height:100%;background:linear-gradient(90deg,#a78bfa,#5eead4);transition:width .3s}
+.sm-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:16px 0;perspective:900px}
+.sm-tile{position:relative;min-width:0;min-height:76px;border:1px solid rgba(182,156,255,.42);border-radius:12px;background:linear-gradient(145deg,#3a2c65,#211d43);color:#f4efff;cursor:pointer;box-shadow:inset 0 1px rgba(255,255,255,.1),0 6px 14px rgba(0,0,0,.2);transition:transform .2s,border-color .2s,background .2s;display:grid;place-items:center;touch-action:manipulation}
+.sm-tile:before{content:"?";font:700 27px Georgia,serif;color:#bba8ff}.sm-tile:hover:not(:disabled){transform:translateY(-3px);border-color:#d3c4ff}.sm-tile.is-open,.sm-tile.is-matched{background:linear-gradient(145deg,#215b61,#17394d);border-color:#6de7d6}.sm-tile.is-open:before,.sm-tile.is-matched:before{content:none}.sm-tile b{font-size:25px;line-height:1}.sm-tile small{font:8px "DM Mono",monospace;letter-spacing:1px;margin-top:4px}.sm-tile.is-matched{opacity:.65;cursor:default;box-shadow:0 0 18px rgba(109,231,214,.13)}.sm-tile:disabled{cursor:default}.sm-empty{grid-column:1/-1;min-height:150px;display:grid;place-items:center;text-align:center;padding:20px;border:1px dashed rgba(182,156,255,.35);border-radius:12px;color:#c8bce9;font:10px "DM Mono",monospace;letter-spacing:1.2px}
+.sm-status{min-height:40px;padding:12px 14px;border-radius:9px;background:rgba(8,10,26,.5);color:#d8d0ef;font-size:11px;line-height:1.6}.sm-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:13px}.sm-actions>span{font:9px "DM Mono",monospace;letter-spacing:1px;color:#c5b7e9}
+@media(max-width:520px){.sm-board{gap:7px}.sm-tile{min-height:66px;border-radius:9px}.sm-tile b{font-size:22px}.sm-stats{gap:6px}.sm-stats>div{padding:9px 8px}.sm-stats strong{font-size:18px}.sm-actions{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){.sm-tile{transition:none}}
+
 </style>
 </head>
 <body>
@@ -1008,6 +1023,17 @@ body>header,body>main,body>footer{position:relative;z-index:2}
  </div>
  <div class="mc-footer"><span id="mcStreak">STREAK ×0</span><button class="arcade-action" id="mcStart" type="button">▶ START PUZZLE</button></div>
  <p class="piano-hint">Listen to the note order · Tap the matching pads · Faster solves earn bonus points.</p>
+</article>
+<article class="arcade-card sound-match" id="soundMatch">
+ <div class="arcade-card-head"><small>06 / MEMORY QUEST</small><small>🎧 SOUND MATCH</small></div>
+ <h3>FIND THE HIDDEN PAIRS.</h3>
+ <p class="arcade-desc">Flip the sound tiles, listen to each note and find every matching pair. Clear three increasingly tricky boards before the clock runs out.</p>
+ <div class="sm-stats"><div><small>TIME LEFT</small><strong id="smTime">90</strong></div><div><small>SCORE</small><strong id="smScore">0000</strong></div><div><small>MOVES</small><strong id="smMoves">00</strong></div><div><small>LEVEL</small><strong id="smLevel">01 / 03</strong></div></div>
+ <div class="sm-progress"><i id="smProgress"></i></div>
+ <div class="sm-board" id="smBoard" aria-label="Sound matching puzzle board"><div class="sm-empty">PRESS START TO DEAL THE SOUND TILES</div></div>
+ <div class="sm-status" id="smStatus" aria-live="polite">Match all pairs. Fewer moves and faster matches earn more points.</div>
+ <div class="sm-actions"><span id="smBest">PERSONAL BEST · 0000</span><button class="arcade-action" id="smStart" type="button">▶ START GAME</button></div>
+ <p class="piano-hint">Tap two tiles to hear their notes · Match identical sounds · Clear 3 levels to win.</p>
 </article>
 </div>
 </div></section>
@@ -1310,6 +1336,29 @@ window.MWA_LEADERBOARD_CONFIG={url:"https://qujzjbqgkpkquutfxehd.supabase.co",ke
  function start(){clearInterval(timer);audio();score=0;solved=0;streak=0;time=60;active=true;at=0;paint();$('mcFeedback').textContent='Decode all five patterns before time runs out.';$('mcStart').disabled=true;$('mcStart').textContent='PUZZLE LIVE';timer=setInterval(()=>{time=Math.max(0,time-.1);paint();if(time<=0)finish('TIME IS UP!');},100);nextPuzzle();}
  pads.forEach(p=>p.addEventListener('click',()=>{if(!active||clueBusy)return;const n=Number(p.dataset.note);tone(n);if(n===sequence[at]){at++;$('mcFeedback').textContent='NICE NOTE! '+at+' / '+sequence.length;if(at===sequence.length){streak++;solved++;const bonus=Math.ceil(time)*3+streak*20;score+=100+bonus;paint();$('mcFeedback').textContent='PERFECT MELODY! +'+(100+bonus)+' POINTS';if(solved===5){finish('ALL FIVE SOLVED!');return;}$('mcMessage').textContent='PUZZLE '+solved+' CLEARED';pads.forEach(x=>x.disabled=true);$('mcReplay').disabled=true;setTimeout(()=>{if(active)nextPuzzle();},700);}}else{streak=0;score=Math.max(0,score-15);at=0;paint();$('mcFeedback').textContent='WRONG NOTE · -15 POINTS · TRY THE PATTERN AGAIN';$('mcMessage').textContent='RESET — LISTEN AGAIN';}}));
  $('mcReplay').addEventListener('click',playClue);$('mcStart').addEventListener('click',start);paint();
+})();
+</script>
+
+<script>
+/* SOUND MATCH — three-level audio memory puzzle */
+(()=>{
+ const root=document.getElementById('soundMatch');if(!root)return;
+ const $=id=>document.getElementById(id),board=$('smBoard');
+ const notes=[261.63,293.66,329.63,349.23,392,440,493.88,523.25,587.33,659.25,698.46,783.99];
+ const symbols=['♩','♪','♫','♬','𝄞','♭','♮','♯','𝅘𝅥𝅮','𝅘𝅥𝅯','𝄢','𝄟'];
+ let ctx=null,deck=[],opened=[],matched=0,moves=0,score=0,level=1,time=90,timer=null,active=false,locked=false,best=0;
+ try{best=Number(localStorage.getItem('mwaSoundMatchBest')||0)}catch(e){}
+ $('smBest').textContent='PERSONAL BEST · '+String(best).padStart(4,'0');
+ function audio(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;ctx=ctx||new AC();if(ctx.state==='suspended')ctx.resume();return ctx;}
+ function playNote(n){const c=audio();if(!c)return;const o=c.createOscillator(),g=c.createGain();o.type='triangle';o.frequency.value=notes[n];g.gain.setValueAtTime(.0001,c.currentTime);g.gain.exponentialRampToValueAtTime(.16,c.currentTime+.015);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.38);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+.4);}
+ function paint(){ $('smTime').textContent=String(Math.ceil(time)).padStart(2,'0');$('smScore').textContent=String(score).padStart(4,'0');$('smMoves').textContent=String(moves).padStart(2,'0');$('smLevel').textContent=String(level).padStart(2,'0')+' / 03';$('smProgress').style.width=(matched/(deck.length||1)*100)+'%'; }
+ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+ function makeBoard(){const pairs=level===1?8:level===2?10:12;deck=shuffle(Array.from({length:pairs},(_,n)=>[n,n]).flat().map((note,id)=>({note,id})));opened=[];matched=0;moves=0;locked=false;board.innerHTML='';deck.forEach(tile=>{const b=document.createElement('button');b.type='button';b.className='sm-tile';b.dataset.id=tile.id;b.setAttribute('aria-label','Hidden sound tile');b.innerHTML='<b aria-hidden="true">?</b>';b.addEventListener('click',()=>flip(tile,b));board.appendChild(b);});$('smStatus').textContent='LEVEL '+level+' · '+pairs+' PAIRS · FIND EVERY MATCH.';paint();}
+ function flip(tile,button){if(!active||locked||button.disabled||button.classList.contains('is-open')||button.classList.contains('is-matched'))return;audio();playNote(tile.note);button.classList.add('is-open');button.innerHTML='<b aria-hidden="true">'+symbols[tile.note]+'</b><small>NOTE '+String(tile.note+1).padStart(2,'0')+'</small>';button.setAttribute('aria-label','Revealed sound tile '+(tile.note+1));opened.push({tile,button});if(opened.length<2)return;moves++;const [a,b]=opened;if(a.tile.note===b.tile.note){a.button.classList.remove('is-open');b.button.classList.remove('is-open');a.button.classList.add('is-matched');b.button.classList.add('is-matched');a.button.disabled=true;b.button.disabled=true;matched+=2;const gained=100+Math.max(0,8-Math.floor(moves/2))*5;score+=gained;$('smStatus').textContent='MATCH FOUND! +'+gained+' POINTS · KEEP GOING.';opened=[];paint();if(matched===deck.length)setTimeout(levelClear,450);}else{locked=true;$('smStatus').textContent='NOT A MATCH — LISTEN AND REMEMBER THE NOTES.';setTimeout(()=>{for(const x of opened){x.button.classList.remove('is-open');x.button.innerHTML='<b aria-hidden="true">?</b>';x.button.setAttribute('aria-label','Hidden sound tile');}opened=[];locked=false;},850);paint();}}
+ function finish(msg){active=false;clearInterval(timer);locked=true;board.querySelectorAll('button').forEach(b=>b.disabled=true);$('smStatus').textContent=msg+' FINAL SCORE: '+score+'.';$('smStart').disabled=false;$('smStart').textContent='↻ PLAY AGAIN';if(score>best){best=score;try{localStorage.setItem('mwaSoundMatchBest',String(best))}catch(e){}$('smBest').textContent='PERSONAL BEST · '+String(best).padStart(4,'0');}if(score>0&&window.mwaSubmitArcadeScore)window.mwaSubmitArcadeScore('Sound Match',score);}
+ function levelClear(){if(!active)return;if(level===3){finish('ALL 3 LEVELS CLEARED! YOU HAVE PERFECT PITCH.');return;}score+=250;level++;$('smStatus').textContent='LEVEL CLEARED! +250 BONUS · LEVEL '+level+' IS READY.';setTimeout(()=>{if(active)makeBoard();},900);}
+ function start(){clearInterval(timer);audio();score=0;level=1;time=90;moves=0;active=true;$('smStart').disabled=true;$('smStart').textContent='GAME LIVE';makeBoard();timer=setInterval(()=>{time=Math.max(0,time-.1);paint();if(time<=0)finish('TIME UP!');},100);}
+ $('smStart').addEventListener('click',start);paint();
 })();
 </script>
 </body></html>
