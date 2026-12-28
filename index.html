@@ -1201,7 +1201,19 @@ body.video-playing{background:#090a0b!important;background-image:none!important;
 <script>
 (()=> {
  const expiry=new Date(2027,0,30);
- if(new Date()>=expiry) document.documentElement.classList.add('newyear-ended');
+ if(new Date()>=expiry){
+  document.documentElement.classList.add('newyear-ended');
+  document.querySelectorAll('.offer-banner').forEach(el=>el.remove());
+  document.querySelectorAll('.price-card').forEach(card=>{
+   const oldPrice=card.querySelector('.price-old');
+   const currentPrice=card.querySelector('.price');
+   if(oldPrice&&currentPrice){currentPrice.textContent=oldPrice.textContent.trim();oldPrice.remove();}
+   const label=card.querySelector('.price-label');
+   if(label) label.textContent=label.textContent.replace(/\\s*[·\\-]\\s*30% OFF/gi,'');
+  });
+  const note=document.querySelector('.price-note');
+  if(note) note.textContent='MIXING + MASTERING PACKAGE: ₹1,999.';
+ }
 })();
 </script>
 
