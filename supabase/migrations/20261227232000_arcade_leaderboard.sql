@@ -38,7 +38,7 @@ grant usage, select on sequence public.arcade_scores_id_seq to anon, authenticat
 create or replace view public.arcade_top3
 with (security_invoker = true)
 as
-select player_id, player_name, avatar, score as high_score
+select player_id, player_name, score as high_score, avatar
 from (
   select distinct on (player_id)
     player_id, player_name, score, created_at
