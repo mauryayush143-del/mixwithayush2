@@ -1643,54 +1643,73 @@ n.innerHTML='<b aria-hidden="true"></b>';x.button.setAttribute('aria-label','Hid
 </script>
 
 
-<!-- MC STAN background music: official YouTube embed; browser autoplay rules may require one tap. -->
+<!-- MC STAN background music: starts on Play Zone entry at a low volume. -->
 <div id="mwa-youtube-audio" aria-hidden="true"></div>
-<button id="mwa-music-dock" type="button" aria-label="Play MC Stan background music" aria-pressed="false">
-  <span class="mwa-music-dot"></span><span class="mwa-music-label">MC STAN · TAP TO PLAY</span>
-</button>
+<div id="mwa-music-dock" aria-live="polite">
+  <span class="mwa-music-dot"></span><span class="mwa-music-label">MC STAN · PLAY ZONE SOUND</span>
+</div>
 <script>
 (function(){
   const dock=document.getElementById('mwa-music-dock');
   const label=dock&&dock.querySelector('.mwa-music-label');
-  if(!dock||!label)return;
-  let player=null,ready=false,playing=false,failed=false;
+  const zone=document.getElementById('playzone');
+  if(!dock||!label||!zone)return;
   const videoId='GbXtCRCT0Ig';
-  const zone=document.getElementById("playzone");
-  let zoneActive=false;
-  function setPlaying(on){
-    playing=on;dock.classList.toggle('is-playing',on);
-    dock.setAttribute('aria-pressed',String(on));
-    dock.setAttribute('aria-label',on?'Pause MC Stan background music':'Play MC Stan background music');
-    label.textContent=on?'MC STAN · PLAYING':'MC STAN · TAP TO PLAY';
+  let player=null,apiLoading=false,ready=false,playing=false,zoneActive=false;
+  function status(on){
+    playing=on;
+    dock.classList.toggle('is-playing',on);
+    label.textContent=on?'MC STAN · PLAYING':'MC STAN · PLAY ZONE SOUND';
   }
-  function loadPlayer(){
-    if(player||failed)return;
-    if(!window.YT||!window.YT.Player){failed=true;label.textContent='MUSIC UNAVAILABLE';return;}
-    player=new YT.Player('mwa-youtube-audio',{width:'200',height:'200',videoId,
+  function startPlayer(){
+    if(player||apiLoading)return;
+    apiLoading=true;
+    if(window.YT&&window.YT.Player){createPlayer();return;}
+    const previous=window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady=function(){
+      if(typeof previous==='function')try{previous();}catch(e){}
+      createPlayer();
+    };
+    if(!document.querySelector('script[src*="youtube.com/iframe_api"]')){
+      const script=document.createElement('script');
+      script.src='https://www.youtube.com/iframe_api';
+      script.async=true;
+      document.head.appendChild(script);
+    }
+  }
+  function createPlayer(){
+    if(player||!window.YT||!window.YT.Player)return;
+    player=new YT.Player('mwa-youtube-audio',{
+      width:'200',height:'200',videoId,
       playerVars:{autoplay:1,controls:0,disablekb:1,fs:0,loop:1,playlist:videoId,playsinline:1,rel:0},
       events:{
-        onReady:function(e){ready=true;e.target.setVolume(42);e.target.playVideo();},
-        onStateChange:function(e){if(e.data===YT.PlayerState.PLAYING)setPlaying(true);else if(e.data===YT.PlayerState.PAUSED||e.data===YT.PlayerState.ENDED)setPlaying(false);},
-        onError:function(){failed=true;setPlaying(false);label.textContent='OPEN MC STAN ON YOUTUBE';}
+        onReady:function(e){
+          ready=true;
+          e.target.setVolume(18);
+          if(zoneActive)e.target.playVideo();
+        },
+        onStateChange:function(e){
+          if(e.data===YT.PlayerState.PLAYING)status(true);
+          else if(e.data===YT.PlayerState.PAUSED||e.data===YT.PlayerState.ENDED)status(false);
+        },
+        onError:function(){label.textContent='MC STAN · AUDIO UNAVAILABLE';}
       }
     });
   }
-  dock.addEventListener('click',function(){
-    if(failed){window.open('https://www.youtube.com/watch?v='+videoId,'_blank','noopener');return;}
-    if(!ready){loadPlayer();label.textContent='STARTING MC STAN…';return;}
-    if(playing)player.pauseVideo();else{player.unMute();player.playVideo();}
-  });
-  // Attempt on page load; browsers that block audible autoplay fall back to the visible tap control.
   function enterZone(){
-    if(!zoneActive){zoneActive=true;dock.classList.add('zone-active');}
-    if(!ready)loadPlayer();
-    else if(player&&!playing){player.playVideo();}
+    if(zoneActive)return;
+    zoneActive=true;
+    dock.classList.add('zone-active');
+    startPlayer();
+    if(ready&&player)player.playVideo();
   }
   function leaveZone(){
-    zoneActive=false;dock.classList.remove('zone-active');
-    if(player&&ready&&playing)player.pauseVideo();
+    if(!zoneActive)return;
+    zoneActive=false;
+    dock.classList.remove('zone-active');
+    if(ready&&player)player.pauseVideo();
   }
-  if(zone&&'IntersectionObserver' in window){
+  if('IntersectionObserver' in window){
     const observer=new IntersectionObserver(entries=>{
       entries.forEach(entry=>{
         if(entry.isIntersecting&&entry.intersectionRatio>=0.18)enterZone();
@@ -1698,18 +1717,10 @@ n.innerHTML='<b aria-hidden="true"></b>';x.button.setAttribute('aria-label','Hid
       });
     },{threshold:[0,0.08,0.18,0.35]});
     observer.observe(zone);
-  }else if(zone){
-    // Older-browser fallback: check visibility when scrolling.
-    const checkZone=()=>{const r=zone.getBoundingClientRect();if(r.top<window.innerHeight*.82&&r.bottom>window.innerHeight*.18)enterZone();else leaveZone();};
-    window.addEventListener('scroll',checkZone,{passive:true});checkZone();
+  }else{
+    const check=()=>{const r=zone.getBoundingClientRect();if(r.top<innerHeight*.82&&r.bottom>innerHeight*.18)enterZone();else leaveZone();};
+    addEventListener('scroll',check,{passive:true});check();
   }
-  else{
-    const tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';tag.async=true;
-    window.onYouTubeIframeAPIReady=function(){start();};
-    tag.onerror=function(){failed=true;label.textContent='PLAY MC STAN';};
-    document.head.appendChild(tag);
-  }
-  window.setTimeout(function(){if(!playing&&!failed&&label.textContent==='STARTING MC STAN…')label.textContent='MC STAN · TAP TO PLAY';},4500);
 })();
 </script>
 </body></html>
