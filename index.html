@@ -839,6 +839,37 @@ body>header,body>main,body>footer{position:relative;z-index:2}
 @media(max-width:520px){.sm-board{gap:7px}.sm-tile{min-height:86px;border-radius:9px}.sm-tile img{min-height:84px;padding:3px 2px 0}.sm-tile b{font-size:22px}.sm-stats{gap:6px}.sm-stats>div{padding:9px 8px}.sm-stats strong{font-size:18px}.sm-actions{align-items:flex-start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){.sm-tile{transition:none}}
 
+
+/* STUDIO ATMOSPHERE — subtle instrumental-inspired page backdrop */
+body{
+ background-color:#090a0b;
+ background-image:
+  radial-gradient(ellipse at 12% 18%,rgba(35,91,92,.17),transparent 34%),
+  radial-gradient(ellipse at 88% 38%,rgba(116,77,38,.13),transparent 32%),
+  radial-gradient(ellipse at 48% 82%,rgba(44,65,92,.14),transparent 38%),
+  repeating-linear-gradient(90deg,rgba(205,180,130,.025) 0 1px,transparent 1px 78px);
+ background-attachment:fixed;
+}
+body:before{
+ content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.17;
+ background:
+  repeating-linear-gradient(90deg,transparent 0 18px,rgba(201,166,107,.17) 18px 19px,transparent 19px 39px);
+ mask-image:linear-gradient(180deg,transparent 0%,#000 18%,#000 82%,transparent 100%);
+}
+body:after{
+ content:"";position:fixed;z-index:0;pointer-events:none;right:-110px;top:18%;
+ width:390px;height:390px;border:1px solid rgba(201,166,107,.09);border-radius:50%;
+ box-shadow:0 0 0 34px rgba(201,166,107,.018),0 0 0 70px rgba(201,166,107,.014),0 0 90px rgba(64,155,157,.045);
+ animation:studioOrbit 42s linear infinite;
+}
+body>header,body>main,body>footer{position:relative;z-index:1}
+@keyframes studioOrbit{to{transform:rotate(360deg)}}
+@media(max-width:700px){
+ body:before{opacity:.09;background:repeating-linear-gradient(90deg,transparent 0 13px,rgba(201,166,107,.15) 13px 14px,transparent 14px 29px)}
+ body:after{width:220px;height:220px;right:-130px;top:31%;opacity:.65}
+}
+@media(prefers-reduced-motion:reduce){body:after{animation:none}}
+
 </style>
 </head>
 <body>
