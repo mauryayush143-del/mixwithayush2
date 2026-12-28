@@ -1092,6 +1092,21 @@ body.video-playing{background:#090a0b!important;background-image:none!important;
 }
 @media(prefers-reduced-motion:reduce){#soundMatch .sm-tile,#soundMatch .sm-tile>svg{animation:none!important;transition:none!important}}
 </style>
+<style id="sound-match-portrait-render-fix">
+/* Robust revealed-card rendering: SVG portrait fills the tile consistently */
+#soundMatch .sm-board{align-items:stretch}
+#soundMatch .sm-tile{position:relative!important;display:block!important;overflow:hidden!important;isolation:isolate;min-width:0;min-height:86px;padding:0!important}
+#soundMatch .sm-tile:has(>svg):before,
+#soundMatch .sm-tile:has(>svg):after{content:none!important;display:none!important}
+#soundMatch .sm-tile>svg{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;min-width:0!important;min-height:0!important;margin:0!important;padding:0 0 18px!important;box-sizing:border-box!important;object-fit:fill!important;transform:none!important;z-index:1}
+#soundMatch .sm-tile>small{position:absolute!important;z-index:3!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;height:18px!important;box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;margin:0!important;padding:0 3px!important;overflow:hidden!important;white-space:nowrap!important;text-overflow:ellipsis!important;font:600 7px/1 "DM Mono",monospace!important;letter-spacing:.35px!important;color:#f5efff!important;background:rgba(10,13,27,.88)!important;text-shadow:none!important;border-radius:0 0 8px 8px}
+#soundMatch .sm-tile.is-open,#soundMatch .sm-tile.is-matched{transform:none!important}
+@media(max-width:520px){
+ #soundMatch .sm-tile{min-height:86px!important;height:86px!important}
+ #soundMatch .sm-tile>svg{padding-bottom:17px!important}
+ #soundMatch .sm-tile>small{height:17px!important;font-size:6px!important}
+}
+</style>
 </head>
 <body>
 <canvas id="soundscape" aria-hidden="true"></canvas>
