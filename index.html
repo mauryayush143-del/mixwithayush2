@@ -1077,6 +1077,21 @@ body.video-playing{background:#090a0b!important;background-image:none!important;
 
 /* Show music control only while Play Zone is in view */
 </style>
+<style id="sound-match-card-layout-fix">
+/* Sound Match: keep each generated portrait inside its own card on mobile and desktop */
+#soundMatch .sm-board{grid-auto-rows:minmax(104px,1fr);align-items:stretch}
+#soundMatch .sm-tile{position:relative;display:grid;grid-template:1fr/1fr;place-items:center;min-width:0;min-height:104px;height:100%;padding:0;overflow:hidden;isolation:isolate}
+#soundMatch .sm-tile>svg{grid-area:1/1;display:block;width:100%;height:100%;min-width:0;min-height:0;max-width:100%;max-height:100%;padding:2px 3px 19px;box-sizing:border-box;object-fit:contain;align-self:stretch;justify-self:stretch}
+#soundMatch .sm-tile>small{z-index:2;position:absolute;left:3px;right:3px;bottom:5px;display:block;overflow:hidden;text-align:center;white-space:nowrap;text-overflow:ellipsis;font-size:clamp(6px,1.7vw,8px);line-height:1.1;letter-spacing:.35px;padding:3px 2px;border-radius:4px;background:linear-gradient(90deg,rgba(12,15,31,.15),rgba(12,15,31,.78),rgba(12,15,31,.15));pointer-events:none}
+#soundMatch .sm-tile.is-open,#soundMatch .sm-tile.is-matched{transform:none}
+@media(max-width:520px){
+ #soundMatch .sm-board{grid-auto-rows:86px;gap:7px}
+ #soundMatch .sm-tile{min-height:86px;height:86px}
+ #soundMatch .sm-tile>svg{padding:1px 2px 17px}
+ #soundMatch .sm-tile>small{bottom:4px;font-size:6px;letter-spacing:.2px}
+}
+@media(prefers-reduced-motion:reduce){#soundMatch .sm-tile,#soundMatch .sm-tile>svg{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 <canvas id="soundscape" aria-hidden="true"></canvas>
