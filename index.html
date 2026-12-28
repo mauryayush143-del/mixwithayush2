@@ -1003,6 +1003,34 @@ body.video-playing{background:#090a0b!important;background-image:none!important;
  .contact-info-v2,.contact-form-v2,.contact-monogram,.contact-detail-icon,.contact-form-mark{transition:none!important}
  .contact-info-v2:hover,.contact-form-v2:hover{transform:none}
 }
+
+/* CONTACT — visible ambient motion (always-on, not hover-only) */
+.contact-redesign{background-size:180% 180%;animation:contactBgDrift 14s ease-in-out infinite alternate}
+.contact-redesign:before{animation:contactOrbit 18s linear infinite,contactRingGlow 3.8s ease-in-out infinite alternate!important;opacity:.48!important}
+.contact-info-v2,.contact-form-v2{animation:contactCardFloat 7s ease-in-out infinite}
+.contact-form-v2{animation-delay:-3.5s}
+.contact-info-v2:after,.contact-form-v2:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;border:1px solid transparent;background:linear-gradient(120deg,transparent 8%,rgba(201,166,107,.34),transparent 48%,rgba(201,166,107,.12),transparent 88%) border-box;mask:linear-gradient(#000 0 0) padding-box,linear-gradient(#000 0 0);mask-composite:exclude;opacity:.55;animation:contactBorderFlow 6s linear infinite}
+.contact-monogram:after{animation:contactMonogramPulse 2.8s ease-in-out infinite!important}
+.contact-live i{animation:contactLivePulse 1.5s ease-in-out infinite!important}
+.contact-detail-icon{animation:contactIconGlow 4s ease-in-out infinite}
+.contact-detail:nth-child(2) .contact-detail-icon{animation-delay:1.3s}
+.contact-detail:nth-child(3) .contact-detail-icon{animation-delay:2.6s}
+.contact-form-mark{animation:contactMarkFloat 3s ease-in-out infinite}
+@keyframes contactBgDrift{0%{background-position:0% 20%}100%{background-position:100% 80%}}
+@keyframes contactRingGlow{from{filter:drop-shadow(0 0 0 rgba(201,166,107,0))}to{filter:drop-shadow(0 0 13px rgba(201,166,107,.22))}}
+@keyframes contactCardFloat{0%,100%{translate:0 0}50%{translate:0 -5px}}
+@keyframes contactBorderFlow{0%{filter:hue-rotate(0deg);opacity:.22}50%{opacity:.75}100%{filter:hue-rotate(22deg);opacity:.22}}
+@keyframes contactMonogramPulse{0%,100%{transform:scale(.94);opacity:.35}50%{transform:scale(1.12);opacity:.95}}
+@keyframes contactIconGlow{0%,75%,100%{box-shadow:0 0 0 rgba(201,166,107,0);border-color:#414342}88%{box-shadow:0 0 18px rgba(201,166,107,.22);border-color:#c9a66b}}
+@keyframes contactMarkFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px) rotate(5deg)}}
+@media(max-width:760px){
+ .contact-info-v2,.contact-form-v2{animation-duration:9s}
+ .contact-info-v2:after,.contact-form-v2:after{animation-duration:9s}
+}
+@media(prefers-reduced-motion:reduce){
+ .contact-redesign,.contact-redesign:before,.contact-info-v2,.contact-form-v2,.contact-info-v2:after,.contact-form-v2:after,.contact-monogram:after,.contact-live i,.contact-detail-icon,.contact-form-mark{animation:none!important;translate:none!important}
+}
+
 </style>
 </head>
 <body>
