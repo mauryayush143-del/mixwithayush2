@@ -966,6 +966,43 @@ body.video-playing{background:#090a0b!important;background-image:none!important;
  .ambient-grid{opacity:.035!important}
  .ambient-spectrum{opacity:.045!important}
 }
+
+/* CONTACT SECTION — polished studio micro-interactions */
+.contact-redesign{isolation:isolate}
+.contact-redesign:before{animation:contactOrbit 28s linear infinite;opacity:.22}
+.contact-info-v2,.contact-form-v2{position:relative;overflow:hidden;box-shadow:0 18px 55px rgba(0,0,0,.18);transition:transform .55s cubic-bezier(.22,.8,.22,1),border-color .4s,box-shadow .4s}
+.contact-info-v2:before,.contact-form-v2:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(115deg,transparent 15%,rgba(201,166,107,.075) 48%,transparent 78%);transform:translateX(-100%);transition:opacity .35s}
+.contact-info-v2:hover,.contact-form-v2:hover{transform:translateY(-4px);border-color:rgba(201,166,107,.48);box-shadow:0 24px 65px rgba(0,0,0,.28),0 0 28px rgba(201,166,107,.045)}
+.contact-info-v2:hover:before,.contact-form-v2:hover:before{opacity:1;animation:contactSweep 1.2s ease forwards}
+.contact-monogram{isolation:isolate;box-shadow:0 0 0 5px rgba(201,166,107,.035);transition:transform .5s cubic-bezier(.22,.8,.22,1),box-shadow .5s}
+.contact-monogram:after{content:"";position:absolute;inset:-7px;border:1px solid rgba(201,166,107,.28);border-radius:50%;opacity:.55;transform:scale(.92);transition:transform .5s,opacity .5s}
+.contact-info-v2:hover .contact-monogram{transform:rotate(-6deg) scale(1.04);box-shadow:0 0 24px rgba(201,166,107,.13)}
+.contact-info-v2:hover .contact-monogram:after{transform:scale(1.08);opacity:.95}
+.contact-live i{animation:contactLivePulse 2.4s ease-in-out infinite}
+.contact-detail{position:relative;isolation:isolate}
+.contact-detail:before{content:"";position:absolute;inset:5px -10px;background:linear-gradient(90deg,rgba(201,166,107,.09),transparent 85%);opacity:0;transform:translateX(-8px);transition:opacity .3s,transform .3s;z-index:-1}
+.contact-detail:hover:before{opacity:1;transform:translateX(0)}
+.contact-detail-icon{transition:color .3s,border-color .3s,background .3s,transform .3s}
+.contact-detail:hover .contact-detail-icon{color:#111;border-color:#c9a66b;background:#c9a66b;transform:translateY(-2px)}
+.contact-detail>b{transition:transform .3s,color .3s}
+.contact-detail:hover>b{transform:translate(3px,-3px);color:#ead2a3}
+.contact-form-mark{display:inline-block;transition:transform .4s;color:#c9a66b}
+.contact-form-v2:hover .contact-form-mark{transform:translate(4px,4px) rotate(8deg)}
+.contact-form-v2 input:focus,.contact-form-v2 select:focus,.contact-form-v2 textarea:focus{box-shadow:0 0 0 3px rgba(201,166,107,.1),0 8px 22px rgba(0,0,0,.16)}
+.contact-submit{box-shadow:0 8px 22px rgba(201,166,107,.08)}
+.contact-submit:hover{transform:translateY(-3px);box-shadow:0 13px 30px rgba(201,166,107,.2)}
+@keyframes contactOrbit{to{transform:rotate(360deg)}}
+@keyframes contactSweep{to{transform:translateX(100%)}}
+@keyframes contactLivePulse{0%,100%{box-shadow:0 0 0 0 rgba(155,193,139,.3)}50%{box-shadow:0 0 0 6px rgba(155,193,139,0)}}
+@media(max-width:760px){
+ .contact-info-v2:hover,.contact-form-v2:hover{transform:none}
+ .contact-redesign:before{animation-duration:42s}
+}
+@media(prefers-reduced-motion:reduce){
+ .contact-redesign:before,.contact-live i{animation:none!important}
+ .contact-info-v2,.contact-form-v2,.contact-monogram,.contact-detail-icon,.contact-form-mark{transition:none!important}
+ .contact-info-v2:hover,.contact-form-v2:hover{transform:none}
+}
 </style>
 </head>
 <body>
