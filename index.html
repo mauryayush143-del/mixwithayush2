@@ -1714,46 +1714,55 @@ window.MWA_LEADERBOARD_CONFIG={url:"https://qujzjbqgkpkquutfxehd.supabase.co",ke
 
 
 <script>
-/* GAMING ZONE INTRO — preload, unlock on first gesture, play on each zone entry */
+/* GAMING ZONE INTRO — reliable HTML audio fallback + WebAudio */
 (()=>{
  const zone=document.getElementById('playzone'),audio=document.getElementById('playZoneIntroAudio'),fallback=document.getElementById('playZoneIntroFallback');
  if(!zone||!audio||!fallback)return;
- const AC=window.AudioContext||window.webkitAudioContext;
  audio.volume=.28;audio.preload='auto';audio.load();
- let ctx=null,buffer=null,source=null,gain=null,userInteracted=false,inside=false,started=false,loading=true;
- if(AC){try{ctx=new AC();}catch(e){ctx=null;}}
- const startPlayback=()=>{
-  if(!inside||!userInteracted||started)return;
-  if(ctx&&buffer&&ctx.state==='running'){
-   try{source=ctx.createBufferSource();gain=ctx.createGain();gain.gain.value=.28;source.buffer=buffer;source.connect(gain);gain.connect(ctx.destination);source.start(0);started=true;fallback.hidden=true;return;}catch(e){}
-  }
-  if(!ctx||!buffer){audio.currentTime=0;audio.play().then(()=>{started=true;fallback.hidden=true;}).catch(()=>{fallback.hidden=false;});}
- };
+ const AC=window.AudioContext||window.webkitAudioContext;
+ let ctx=null,buffer=null,source=null,userInteracted=false,inside=false,started=false;
+ try{if(AC)ctx=new AC();}catch(e){ctx=null;}
  if(ctx){
-  fetch(audio.currentSrc||audio.src).then(r=>{if(!r.ok)throw Error('audio unavailable');return r.arrayBuffer();})
-   .then(data=>ctx.decodeAudioData(data)).then(decoded=>{buffer=decoded;loading=false;if(inside)startPlayback();})
-   .catch(()=>{loading=false;if(inside&&userInteracted)startPlayback();});
+  fetch(audio.currentSrc||audio.src).then(r=>{if(!r.ok)throw Error('fetch failed');return r.arrayBuffer();})
+   .then(b=>ctx.decodeAudioData(b)).then(b=>{buffer=b;if(inside&&userInteracted)playIntro();})
+   .catch(()=>{buffer=null;});
+ }
+ function playIntro(){
+  if(!inside||!userInteracted||started)return;
+  if(ctx&&buffer){
+   const resume=ctx.state==='suspended'?ctx.resume():Promise.resolve();
+   resume.then(()=>{
+    if(!inside||started||ctx.state!=='running')return;
+    try{source=ctx.createBufferSource();const gain=ctx.createGain();gain.gain.value=.28;source.buffer=buffer;source.connect(gain);gain.connect(ctx.destination);source.start(0);started=true;fallback.hidden=true;}
+    catch(e){playHtmlAudio();}
+   }).catch(playHtmlAudio);
+  }else playHtmlAudio();
+ }
+ function playHtmlAudio(){
+  if(!inside||!userInteracted||started)return;
+  audio.currentTime=0;
+  audio.play().then(()=>{started=true;fallback.hidden=true;}).catch(()=>{fallback.hidden=false;});
  }
  function unlock(){
   userInteracted=true;
-  if(ctx&&ctx.state==='suspended')ctx.resume().then(()=>{if(inside)startPlayback();}).catch(()=>{});
-  if(inside)startPlayback();
+  if(ctx&&ctx.state==='suspended')ctx.resume().catch(()=>{});
+  checkZone();
   document.removeEventListener('pointerdown',unlock,true);
   document.removeEventListener('touchstart',unlock,true);
   document.removeEventListener('keydown',unlock,true);
  }
  function checkZone(){
-  const r=zone.getBoundingClientRect(),nowInside=r.top<window.innerHeight*.98&&r.bottom>0;
-  if(nowInside&&!inside){inside=true;started=false;if(source){try{source.stop();}catch(e){}source=null;}if(audio.paused)audio.currentTime=0;startPlayback();}
-  else if(!nowInside&&inside){inside=false;if(source){try{source.stop();}catch(e){}source=null;}if(!audio.paused){audio.pause();audio.currentTime=0;}started=false;}
+  const r=zone.getBoundingClientRect(),visible=r.top<window.innerHeight*.98&&r.bottom>0;
+  if(visible&&!inside){inside=true;started=false;if(source){try{source.stop();}catch(e){}source=null;}audio.pause();audio.currentTime=0;playIntro();}
+  else if(!visible&&inside){inside=false;if(source){try{source.stop();}catch(e){}source=null;}audio.pause();audio.currentTime=0;started=false;}
  }
  document.addEventListener('pointerdown',unlock,true);
  document.addEventListener('touchstart',unlock,{capture:true,passive:true});
  document.addEventListener('keydown',unlock,true);
- fallback.addEventListener('click',()=>{userInteracted=true;if(ctx&&ctx.state==='suspended')ctx.resume().then(()=>{checkZone();startPlayback();}).catch(()=>{});else{checkZone();startPlayback();}});
+ fallback.addEventListener('click',()=>{userInteracted=true;playIntro();});
  window.addEventListener('scroll',checkZone,{passive:true});
  window.addEventListener('resize',checkZone,{passive:true});
- if('IntersectionObserver'in window){const observer=new IntersectionObserver(checkZone,{threshold:0});observer.observe(zone);}
+ if('IntersectionObserver'in window){new IntersectionObserver(checkZone,{threshold:0}).observe(zone);}
  checkZone();
 })();
 </script>
