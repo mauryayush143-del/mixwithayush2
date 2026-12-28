@@ -1402,16 +1402,21 @@ body.video-playing{background:#090a0b!important;background-image:none!important;
 <footer><div class="container footer-inner"><a class="footer-brand" href="#home">MIX WITH <b>AYUSH</b></a><span>© <span id="year"></span> MIX WITH AYUSH. ALL RIGHTS RESERVED.</span><a href="#home">BACK TO TOP ↑</a></div></footer>
 <a class="float-book" href="#contact">BOOK A SESSION <span>↗</span></a>
 <button class="back-top" id="backTop" type="button" aria-label="Back to top" title="Back to top">
- <span class="back-top-arrow" aria-hidden="true">↑</span><span class="back-top-label">TOP</span>
+ <span class="back-top-orbit" aria-hidden="true"></span><span class="back-top-arrow" aria-hidden="true">↑</span><span class="back-top-label">BACK TO TOP</span>
 </button>
 <style>
-.back-top{position:fixed;right:27px;bottom:91px;z-index:36;width:48px;height:48px;border:1px solid rgba(234,210,163,.75);border-radius:50%;background:rgba(16,18,20,.94);color:var(--gold2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;box-shadow:0 8px 28px rgba(0,0,0,.38),0 0 18px rgba(201,166,107,.12);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .25s,visibility .25s,transform .25s,background .25s,border-color .25s}
-.back-top.is-visible{opacity:1;visibility:visible;transform:translateY(0)}
-.back-top:hover{background:var(--gold);color:#101112;border-color:var(--gold2);transform:translateY(-3px)}
-.back-top-arrow{font:22px/20px Manrope,Arial,sans-serif;font-weight:700}
-.back-top-label{font:7px/10px "DM Mono",monospace;letter-spacing:1px}
-@media(max-width:760px){.back-top{right:17px;bottom:82px;width:44px;height:44px}}
-@media(prefers-reduced-motion:reduce){.back-top{transition:none}}
+.back-top{position:fixed;right:27px;bottom:91px;z-index:36;width:58px;height:58px;border:1px solid rgba(234,210,163,.72);border-radius:50%;background:radial-gradient(circle at 35% 25%,rgba(234,210,163,.18),transparent 42%),linear-gradient(145deg,#20201c,#090b0c 72%);color:var(--gold2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;box-shadow:0 9px 30px rgba(0,0,0,.46),0 0 0 5px rgba(201,166,107,.055),0 0 24px rgba(201,166,107,.16),inset 0 1px 0 rgba(255,255,255,.12);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(14px) scale(.88);transition:opacity .3s,visibility .3s,transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s}
+.back-top:before{content:"";position:absolute;inset:5px;border:1px dashed rgba(234,210,163,.32);border-radius:50%;animation:backTopOrbit 18s linear infinite;pointer-events:none}
+.back-top:after{content:"";position:absolute;inset:-5px;border:1px solid rgba(201,166,107,.2);border-radius:50%;transform:scale(.94);opacity:.65;transition:transform .35s,opacity .35s;pointer-events:none}
+.back-top.is-visible{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
+.back-top:hover{color:#101112;border-color:#fff0ca;box-shadow:0 12px 34px rgba(0,0,0,.5),0 0 0 6px rgba(201,166,107,.09),0 0 32px rgba(201,166,107,.3);transform:translateY(-4px) scale(1.04)}
+.back-top:hover:after{transform:scale(1.13);opacity:1}
+.back-top-arrow{width:29px;height:29px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#f0d9a9,#b78e50);color:#111;font:700 23px/1 Manrope,Arial,sans-serif;box-shadow:0 2px 12px rgba(201,166,107,.3);transition:transform .3s}
+.back-top:hover .back-top-arrow{transform:translateY(-2px)}
+.back-top-label{font:6px/9px "DM Mono",monospace;letter-spacing:1.15px}
+@keyframes backTopOrbit{to{transform:rotate(360deg)}}
+@media(max-width:760px){.back-top{right:17px;bottom:82px;width:54px;height:54px}}
+@media(prefers-reduced-motion:reduce){.back-top,.back-top:before{transition:none;animation:none}}
 </style>
 <script>
 (()=> {
