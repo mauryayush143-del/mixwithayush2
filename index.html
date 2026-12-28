@@ -1074,16 +1074,6 @@ body.video-playing{background:#090a0b!important;background-image:none!important;
 @media(prefers-reduced-motion:reduce){.contact-redesign .contact-info-v2 a.contact-detail.contact-float-card{animation:none!important;translate:none!important}}
 
 
-/* LOW-IMPACT BACKGROUND MUSIC CONTROL */
-#mwa-music-dock{position:fixed;right:18px;bottom:18px;z-index:90;display:flex;align-items:center;gap:9px;max-width:calc(100vw - 36px);padding:10px 14px;border:1px solid rgba(201,166,107,.42);border-radius:999px;background:rgba(13,16,16,.94);color:#ead2a3;box-shadow:0 8px 28px rgba(0,0,0,.28);backdrop-filter:blur(12px);font:9px "DM Mono",monospace;letter-spacing:1px;cursor:pointer;transition:transform .25s,border-color .25s,background .25s}
-#mwa-music-dock:hover{transform:translateY(-2px);border-color:var(--gold2);background:#171a19}
-#mwa-music-dock .mwa-music-dot{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#8b9290}
-#mwa-music-dock.is-playing .mwa-music-dot{background:#70d6a7;box-shadow:0 0 10px #70d6a7;animation:mwaMusicPulse 1.5s ease-in-out infinite}
-#mwa-music-dock .mwa-music-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#mwa-youtube-audio{position:fixed;left:-10000px;top:0;width:200px;height:200px;pointer-events:none}
-@keyframes mwaMusicPulse{50%{opacity:.45;transform:scale(.8)}}
-@media(max-width:520px){#mwa-music-dock{right:12px;bottom:12px;padding:9px 12px;font-size:8px}}
-@media(prefers-reduced-motion:reduce){#mwa-music-dock .mwa-music-dot{animation:none}}
 
 /* Show music control only while Play Zone is in view */
 #mwa-music-dock{opacity:0;pointer-events:none;transform:translateY(10px)}
@@ -1647,84 +1637,4 @@ n.innerHTML='<b aria-hidden="true"></b>';x.button.setAttribute('aria-label','Hid
 </script>
 
 
-<!-- MC STAN background music: starts on Play Zone entry at a low volume. -->
-<div id="mwa-youtube-audio" aria-hidden="true"></div>
-<div id="mwa-music-dock" aria-live="polite">
-  <span class="mwa-music-dot"></span><span class="mwa-music-label">MC STAN · PLAY ZONE SOUND</span>
-</div>
-<script>
-(function(){
-  const dock=document.getElementById('mwa-music-dock');
-  const label=dock&&dock.querySelector('.mwa-music-label');
-  const zone=document.getElementById('playzone');
-  if(!dock||!label||!zone)return;
-  const videoId='GbXtCRCT0Ig';
-  let player=null,apiLoading=false,ready=false,playing=false,zoneActive=false;
-  function status(on){
-    playing=on;
-    dock.classList.toggle('is-playing',on);
-    label.textContent=on?'MC STAN · PLAYING':'MC STAN · PLAY ZONE SOUND';
-  }
-  function startPlayer(){
-    if(player||apiLoading)return;
-    apiLoading=true;
-    if(window.YT&&window.YT.Player){createPlayer();return;}
-    const previous=window.onYouTubeIframeAPIReady;
-    window.onYouTubeIframeAPIReady=function(){
-      if(typeof previous==='function')try{previous();}catch(e){}
-      createPlayer();
-    };
-    if(!document.querySelector('script[src*="youtube.com/iframe_api"]')){
-      const script=document.createElement('script');
-      script.src='https://www.youtube.com/iframe_api';
-      script.async=true;
-      document.head.appendChild(script);
-    }
-  }
-  function createPlayer(){
-    if(player||!window.YT||!window.YT.Player)return;
-    player=new YT.Player('mwa-youtube-audio',{
-      width:'200',height:'200',videoId,
-      playerVars:{autoplay:1,controls:0,disablekb:1,fs:0,loop:1,playlist:videoId,playsinline:1,rel:0},
-      events:{
-        onReady:function(e){
-          ready=true;
-          e.target.setVolume(18);
-          if(zoneActive)e.target.playVideo();
-        },
-        onStateChange:function(e){
-          if(e.data===YT.PlayerState.PLAYING)status(true);
-          else if(e.data===YT.PlayerState.PAUSED||e.data===YT.PlayerState.ENDED)status(false);
-        },
-        onError:function(){label.textContent='MC STAN · AUDIO UNAVAILABLE';}
-      }
-    });
-  }
-  function enterZone(){
-    if(zoneActive)return;
-    zoneActive=true;
-    dock.classList.add('zone-active');
-    startPlayer();
-    if(ready&&player)player.playVideo();
-  }
-  function leaveZone(){
-    if(!zoneActive)return;
-    zoneActive=false;
-    dock.classList.remove('zone-active');
-    if(ready&&player)player.pauseVideo();
-  }
-  if('IntersectionObserver' in window){
-    const observer=new IntersectionObserver(entries=>{
-      entries.forEach(entry=>{
-        if(entry.isIntersecting&&entry.intersectionRatio>=0.18)enterZone();
-        else if(!entry.isIntersecting||entry.intersectionRatio<0.08)leaveZone();
-      });
-    },{threshold:[0,0.08,0.18,0.35]});
-    observer.observe(zone);
-  }else{
-    const check=()=>{const r=zone.getBoundingClientRect();if(r.top<innerHeight*.82&&r.bottom>innerHeight*.18)enterZone();else leaveZone();};
-    addEventListener('scroll',check,{passive:true});check();
-  }
-})();
-</script>
 </body></html>
