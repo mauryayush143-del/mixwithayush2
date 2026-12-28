@@ -981,15 +981,26 @@ body>header,body>main,body>footer{position:relative;z-index:2}
 </div></div>
 <div class="arcade-heading"><div><div class="playzone-kicker">✦ MORE WAYS TO PLAY</div><h3>CHOOSE YOUR NEXT <span style="color:var(--gold)">CHALLENGE.</span></h3></div><p>3 EXTRA MUSIC TOOLS / BUILT FOR THE GROOVE</p></div>
 <div class="arcade-grid">
+<article class="arcade-card sound-match" id="soundMatch">
+ <div class="arcade-card-head"><small>02 / MEMORY QUEST</small><small>🎧 SOUND MATCH</small></div>
+ <h3>FIND THE HIDDEN PAIRS.</h3>
+ <p class="arcade-desc">Match original Indian hip-hop inspired illustrated portraits — Stan, Raftaar, Samay and more. Remember each face; every reveal plays a note.</p>
+ <div class="sm-stats"><div><small>TIME LEFT</small><strong id="smTime">90</strong></div><div><small>SCORE</small><strong id="smScore">0000</strong></div><div><small>MOVES</small><strong id="smMoves">00</strong></div><div><small>LEVEL</small><strong id="smLevel">01 / 03</strong></div></div>
+ <div class="sm-progress"><i id="smProgress"></i></div>
+ <div class="sm-board" id="smBoard" aria-label="Sound matching puzzle board"><div class="sm-empty">PRESS START TO DEAL THE SOUND TILES</div></div>
+ <div class="sm-status" id="smStatus" aria-live="polite">Match all pairs. Fewer moves and faster matches earn more points.</div>
+ <div class="sm-actions"><span id="smBest">PERSONAL BEST · 0000</span><button class="arcade-action" id="smStart" type="button">▶ START GAME</button></div>
+ <p class="piano-hint">Match Indian hip-hop portraits · Remember each face · Every reveal plays a note · Clear 3 levels to win.</p>
+</article>
 <article class="arcade-card" id="beatMaker">
- <div class="arcade-card-head"><small>02 / PRODUCER MODE</small><small>🥁 BEAT MAKER STUDIO</small></div>
+ <div class="arcade-card-head"><small>03 / PRODUCER MODE</small><small>🥁 BEAT MAKER STUDIO</small></div>
  <h3>BUILD YOUR OWN BEAT.</h3><p class="arcade-desc">Create a 4-bar groove with kick, snare, hi-hat and 808. Tap the 16-step sequencer, press play and make your own pocket.</p>
  <div class="sequencer" id="beatSequencer" aria-label="16 step drum sequencer"></div>
  <p class="arcade-status" id="beatMakerStatus" aria-live="polite">TAP STEPS TO PROGRAM YOUR DRUMS.</p>
  <div class="sequencer-actions"><button class="arcade-action" id="beatPlay" type="button">▶ PLAY BEAT</button><button class="arcade-action secondary-action" id="beatClear" type="button">CLEAR PATTERN</button></div>
 </article>
 <article class="arcade-card piano-card" id="pianoStudio">
- <div class="arcade-card-head"><small>03 / PIANO ROOM</small><small>🎹 PIANO STUDIO</small></div>
+ <div class="arcade-card-head"><small>04 / PIANO ROOM</small><small>🎹 PIANO STUDIO</small></div>
  <h3>PLAY YOUR OWN MELODY.</h3><p class="arcade-desc">A playable two-octave piano with real synthesized notes. Record a melody, replay it and experiment with chords on your phone or computer.</p>
  <div class="piano-toolbar"><span> C4 — B5 / 2 OCTAVES</span><span id="pianoStatus">READY TO PLAY</span></div>
  <div class="piano-keyboard" id="pianoKeys" aria-label="Two octave playable piano"></div>
@@ -997,7 +1008,7 @@ body>header,body>main,body>footer{position:relative;z-index:2}
  <p class="piano-hint">Tap the keys · Or use A W S E D F T G Y H U J K O L P</p>
 </article>
 <article class="arcade-card rhyme-rush" id="rhymeRush">
- <div class="arcade-card-head"><small>04 / RAP ARENA</small><small>🎤 RHYME RUSH</small></div>
+ <div class="arcade-card-head"><small>05 / RAP ARENA</small><small>🎤 RHYME RUSH</small></div>
  <h3>OWN THE BEAT. WIN THE CROWD.</h3>
  <p class="arcade-desc">A fast freestyle word battle. Catch the beat, find rhymes before the clock runs out, build combos and climb through three rounds.</p>
  <div class="rr-top"><span id="rrRound">ROUND 01 / 03</span><span id="rrClock">30.0s</span><span id="rrScore">SCORE 0000</span></div>
@@ -1009,9 +1020,8 @@ body>header,body>main,body>footer{position:relative;z-index:2}
  <div class="rr-footer"><span id="rrCombo">COMBO ×0</span><span id="rrBest">PERSONAL BEST 0000</span></div>
  <p class="piano-hint">Tip: rhyme by sound, not spelling. Works with phone keyboard too.</p>
 </article>
-
 <article class="arcade-card melody-cipher" id="melodyCipher">
- <div class="arcade-card-head"><small>05 / SOUND PUZZLE</small><small>🎼 MELODY CIPHER</small></div>
+ <div class="arcade-card-head"><small>06 / SOUND PUZZLE</small><small>🎼 MELODY CIPHER</small></div>
  <h3>CRACK THE MELODY.</h3>
  <p class="arcade-desc">Listen to the hidden note pattern, remember the order and replay it on the note pads. Solve as many puzzles as you can before the timer hits zero.</p>
  <div class="mc-stats"><div><small>TIME LEFT</small><strong id="mcTime">60</strong></div><div><small>SCORE</small><strong id="mcScore">0000</strong></div><div><small>PUZZLES</small><strong id="mcSolved">0 / 5</strong></div></div>
@@ -1023,17 +1033,6 @@ body>header,body>main,body>footer{position:relative;z-index:2}
  </div>
  <div class="mc-footer"><span id="mcStreak">STREAK ×0</span><button class="arcade-action" id="mcStart" type="button">▶ START PUZZLE</button></div>
  <p class="piano-hint">Listen to the note order · Tap the matching pads · Faster solves earn bonus points.</p>
-</article>
-<article class="arcade-card sound-match" id="soundMatch">
- <div class="arcade-card-head"><small>06 / MEMORY QUEST</small><small>🎧 SOUND MATCH</small></div>
- <h3>FIND THE HIDDEN PAIRS.</h3>
- <p class="arcade-desc">Match original Indian hip-hop inspired illustrated portraits — Stan, Raftaar, Samay and more. Remember each face; every reveal plays a note.</p>
- <div class="sm-stats"><div><small>TIME LEFT</small><strong id="smTime">90</strong></div><div><small>SCORE</small><strong id="smScore">0000</strong></div><div><small>MOVES</small><strong id="smMoves">00</strong></div><div><small>LEVEL</small><strong id="smLevel">01 / 03</strong></div></div>
- <div class="sm-progress"><i id="smProgress"></i></div>
- <div class="sm-board" id="smBoard" aria-label="Sound matching puzzle board"><div class="sm-empty">PRESS START TO DEAL THE SOUND TILES</div></div>
- <div class="sm-status" id="smStatus" aria-live="polite">Match all pairs. Fewer moves and faster matches earn more points.</div>
- <div class="sm-actions"><span id="smBest">PERSONAL BEST · 0000</span><button class="arcade-action" id="smStart" type="button">▶ START GAME</button></div>
- <p class="piano-hint">Match Indian hip-hop portraits · Remember each face · Every reveal plays a note · Clear 3 levels to win.</p>
 </article>
 </div>
 </div></section>
