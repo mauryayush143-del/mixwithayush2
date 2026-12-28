@@ -655,6 +655,13 @@ body>header,body>main,body>footer{position:relative;z-index:2}
 @media(max-width:760px){#portfolio .portfolio-top{gap:20px!important}#portfolio .section-head h2{font-size:clamp(42px,11vw,62px)!important;letter-spacing:-1.8px!important}#portfolio .projects{gap:15px!important}#portfolio .portfolio-cta{padding:28px 24px!important}}
 @media(max-width:520px){#portfolio .projects{grid-template-columns:1fr!important;gap:18px!important}#portfolio .project-card{border-radius:3px!important}#portfolio .thumb{aspect-ratio:16/9!important}#portfolio .project-caption{min-height:76px!important;padding:14px 15px!important}#portfolio .portfolio-cta:after{display:none}#portfolio .project-count{font-size:9px!important}}
 
+
+/* INLINE PORTFOLIO VIDEO — playback stays inside each project card */
+.project-open{display:block;width:100%;padding:0;border:0;background:#141819;text-align:left;cursor:pointer}
+.project-open:focus-visible{outline:3px solid #c9a66b;outline-offset:3px}
+.portfolio-inline-video{position:absolute;inset:0;width:100%;height:100%;display:block;border:0;background:#000}
+.project-card.is-playing .thumb{background:#000}
+.project-card.is-playing .project-open{cursor:default}
 </style>
 </head>
 <body>
@@ -690,58 +697,58 @@ body>header,body>main,body>footer{position:relative;z-index:2}
 
 </div></section>
 <section class="section" id="portfolio"><div class="container"><div class="portfolio-top"><div class="section-head"><div class="eyebrow">SELECTED WORK / VIDEO PORTFOLIO</div><h2>LET THE WORK<br><em>SPEAK.</em></h2><p class="lead">A selection of projects. Choose a thumbnail to watch the video without leaving this page.</p></div><div class="project-count">09 PROJECTS / VIDEO</div></div><div class="projects"><article class="project-card" data-project>
-      <button class="project-open" type="button" data-video="RtNb0LrTl4E" aria-label="Play Project 01">
+      <div class="project-open" role="button" tabindex="0" data-video="RtNb0LrTl4E" aria-label="Play Project 01">
         <span class="thumb"><img src="https://img.youtube.com/vi/RtNb0LrTl4E/hqdefault.jpg" alt="Project 01 video thumbnail" loading="lazy" decoding="async"><span class="play-icon">▶</span><span class="project-index">PROJECT 01</span></span>
-      </button>
-      <div class="project-caption"><div><span class="tiny-label">MIX WITH AYUSH / PORTFOLIO</span><h3>Project 01</h3></div><button class="watch-link" type="button" data-video="RtNb0LrTl4E">WATCH <span>↗</span></button></div>
+      </div>
+      <div class="project-caption"><div><span class="tiny-label">MIX WITH AYUSH / PORTFOLIO</span><h3>Project 01</h3></div><button class="watch-link" type="button" data-video="RtNb0LrTl4E">WATCH <span>↗</span></div></div>
     </article>
 <article class="project-card" data-project>
-      <button class="project-open" type="button" data-video="NlBVSgrIqaE" aria-label="Play Project 02">
+      <div class="project-open" role="button" tabindex="0" data-video="NlBVSgrIqaE" aria-label="Play Project 02">
         <span class="thumb"><img src="https://img.youtube.com/vi/NlBVSgrIqaE/hqdefault.jpg" alt="Project 02 video thumbnail" loading="lazy" decoding="async"><span class="play-icon">▶</span><span class="project-index">PROJECT 02</span></span>
-      </button>
-      <div class="project-caption"><div><span class="tiny-label">MIX WITH AYUSH / PORTFOLIO</span><h3>Project 02</h3></div><button class="watch-link" type="button" data-video="NlBVSgrIqaE">WATCH <span>↗</span></button></div>
+      </div>
+      <div class="project-caption"><div><span class="tiny-label">MIX WITH AYUSH / PORTFOLIO</span><h3>Project 02</h3></div><button class="watch-link" type="button" data-video="NlBVSgrIqaE">WATCH <span>↗</span></div></div>
     </article>
 <article class="project-card" data-project>
-      <button class="project-open" type="button" data-video="t0DnP9wryFQ" aria-label="Play Project 03">
+      <div class="project-open" role="button" tabindex="0" data-video="t0DnP9wryFQ" aria-label="Play Project 03">
         <span class="thumb"><img src="https://img.youtube.com/vi/t0DnP9wryFQ/hqdefault.jpg" alt="Project 03 video thumbnail" loading="lazy" decoding="async"><span class="play-icon">▶</span><span class="project-index">PROJECT 03</span></span>
-      </button>
-      <div class="project-caption"><div><span class="tiny-label">MIX WITH AYUSH / PORTFOLIO</span><h3>Project 03</h3></div><button class="watch-link" type="button" data-video="t0DnP9wryFQ">WATCH <span>↗</span></button></div>
+      </div>
+      <div class="project-caption"><div><span class="tiny-label">MIX WITH AYUSH / PORTFOLIO</span><h3>Project 03</h3></div><button class="watch-link" type="button" data-video="t0DnP9wryFQ">WATCH <span>↗</span></div></div>
     </article>
 <article class="project-card" data-project>
-      <button class="project-open" type="button" data-video="ewmtsBFZz8w" aria-label="Play Project 04">
+      <div class="project-open" role="button" tabindex="0" data-video="ewmtsBFZz8w" aria-label="Play Project 04">
         <span class="thumb"><img src="https://img.youtube.com/vi/ewmtsBFZz8w/hqdefault.jpg" alt="Project 04 video thumbnail" loading="lazy" decoding="async"><span class="play-icon">▶</span><span class="project-index">PROJECT 04</span></span>
-      </button>
-      <div class="project-caption"><div><span class="tiny-label">MIX WITH AYUSH / PORTFOLIO</span><h3>Project 04</h3></div><button class="watch-link" type="button" data-video="ewmtsBFZz8w">WATCH <span>↗</span></button></div>
+      </div>
+      <div class="project-caption"><div><span class="tiny-label">MIX WITH AYUSH / PORTFOLIO</span><h3>Project 04</h3></div><button class="watch-link" type="button" data-video="ewmtsBFZz8w">WATCH <span>↗</span></div></div>
     </article>
 <article class="project-card" data-project>
-      <button class="project-open" type="button" data-video="6vCLDnDL9Zg" aria-label="Play Project 05">
+      <div class="project-open" role="button" tabindex="0" data-video="6vCLDnDL9Zg" aria-label="Play Project 05">
         <span class="thumb"><img src="https://img.youtube.com/vi/6vCLDnDL9Zg/hqdefault.jpg" alt="Project 05 video thumbnail" loading="lazy" decoding="async"><span class="play-icon">▶</span><span class="project-index">PROJECT 05</span></span>
-      </button>
-      <div class="project-caption"><div><span class="tiny-label">MIX WITH AYUSH / PORTFOLIO</span><h3>Project 05</h3></div><button class="watch-link" type="button" data-video="6vCLDnDL9Zg">WATCH <span>↗</span></button></div>
+      </div>
+      <div class="project-caption"><div><span class="tiny-label">MIX WITH AYUSH / PORTFOLIO</span><h3>Project 05</h3></div><button class="watch-link" type="button" data-video="6vCLDnDL9Zg">WATCH <span>↗</span></div></div>
     </article>
 <article class="project-card" data-project>
-      <button class="project-open" type="button" data-video="lGmVqgznbtA" aria-label="Play Project 06">
+      <div class="project-open" role="button" tabindex="0" data-video="lGmVqgznbtA" aria-label="Play Project 06">
         <span class="thumb"><img src="https://img.youtube.com/vi/lGmVqgznbtA/hqdefault.jpg" alt="Project 06 video thumbnail" loading="lazy" decoding="async"><span class="play-icon">▶</span><span class="project-index">PROJECT 06</span></span>
-      </button>
-      <div class="project-caption"><div><span class="tiny-label">MIX WITH AYUSH / PORTFOLIO</span><h3>Project 06</h3></div><button class="watch-link" type="button" data-video="lGmVqgznbtA">WATCH <span>↗</span></button></div>
+      </div>
+      <div class="project-caption"><div><span class="tiny-label">MIX WITH AYUSH / PORTFOLIO</span><h3>Project 06</h3></div><button class="watch-link" type="button" data-video="lGmVqgznbtA">WATCH <span>↗</span></div></div>
     </article>
 <article class="project-card" data-project>
-      <button class="project-open" type="button" data-video="gDrbt4oMrPE" aria-label="Play Project 07">
+      <div class="project-open" role="button" tabindex="0" data-video="gDrbt4oMrPE" aria-label="Play Project 07">
         <span class="thumb"><img src="https://img.youtube.com/vi/gDrbt4oMrPE/hqdefault.jpg" alt="Project 07 video thumbnail" loading="lazy" decoding="async"><span class="play-icon">▶</span><span class="project-index">PROJECT 07</span></span>
-      </button>
-      <div class="project-caption"><div><span class="tiny-label">MIX WITH AYUSH / PORTFOLIO</span><h3>Project 07</h3></div><button class="watch-link" type="button" data-video="gDrbt4oMrPE">WATCH <span>↗</span></button></div>
+      </div>
+      <div class="project-caption"><div><span class="tiny-label">MIX WITH AYUSH / PORTFOLIO</span><h3>Project 07</h3></div><button class="watch-link" type="button" data-video="gDrbt4oMrPE">WATCH <span>↗</span></div></div>
     </article>
 <article class="project-card" data-project>
-      <button class="project-open" type="button" data-video="2Ubpk1aX31o" aria-label="Play Project 08">
+      <div class="project-open" role="button" tabindex="0" data-video="2Ubpk1aX31o" aria-label="Play Project 08">
         <span class="thumb"><img src="https://img.youtube.com/vi/2Ubpk1aX31o/hqdefault.jpg" alt="Project 08 video thumbnail" loading="lazy" decoding="async"><span class="play-icon">▶</span><span class="project-index">PROJECT 08</span></span>
-      </button>
-      <div class="project-caption"><div><span class="tiny-label">MIX WITH AYUSH / PORTFOLIO</span><h3>Project 08</h3></div><button class="watch-link" type="button" data-video="2Ubpk1aX31o">WATCH <span>↗</span></button></div>
+      </div>
+      <div class="project-caption"><div><span class="tiny-label">MIX WITH AYUSH / PORTFOLIO</span><h3>Project 08</h3></div><button class="watch-link" type="button" data-video="2Ubpk1aX31o">WATCH <span>↗</span></div></div>
     </article>
 <article class="project-card" data-project>
-      <button class="project-open" type="button" data-video="Gv8sHLWTx50" aria-label="Play Project 09">
+      <div class="project-open" role="button" tabindex="0" data-video="Gv8sHLWTx50" aria-label="Play Project 09">
         <span class="thumb"><img src="https://img.youtube.com/vi/Gv8sHLWTx50/hqdefault.jpg" alt="Project 09 video thumbnail" loading="lazy" decoding="async"><span class="play-icon">▶</span><span class="project-index">PROJECT 09</span></span>
-      </button>
-      <div class="project-caption"><div><span class="tiny-label">MIX WITH AYUSH / PORTFOLIO</span><h3>Project 09</h3></div><button class="watch-link" type="button" data-video="Gv8sHLWTx50">WATCH <span>↗</span></button></div>
+      </div>
+      <div class="project-caption"><div><span class="tiny-label">MIX WITH AYUSH / PORTFOLIO</span><h3>Project 09</h3></div><button class="watch-link" type="button" data-video="Gv8sHLWTx50">WATCH <span>↗</span></div></div>
     </article></div>
 <div class="portfolio-cta"><div><p>YOUR NEXT RELEASE STARTS HERE</p><h3>WANT YOUR TRACK TO SOUND THIS GOOD?</h3></div><a class="btn" href="#contact">LET'S WORK TOGETHER <span class="btn-arrow">↗</span></a></div>
 </div></section>
@@ -822,7 +829,7 @@ body>header,body>main,body>footer{position:relative;z-index:2}
 </main>
 <footer><div class="container footer-inner"><a class="footer-brand" href="#home">MIX WITH <b>AYUSH</b></a><span>© <span id="year"></span> MIX WITH AYUSH. ALL RIGHTS RESERVED.</span><a href="#home">BACK TO TOP ↑</a></div></footer>
 <a class="float-book" href="#contact">BOOK A SESSION <span>↗</span></a>
-<div class="modal" id="videoModal" role="dialog" aria-modal="true" aria-label="Portfolio video"><div class="modal-box"><button class="modal-close" id="modalClose" type="button">CLOSE ✕</button><iframe id="videoFrame" title="YouTube portfolio video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div></div>
+
 <script>
 (function(){
 const menu=document.getElementById('menuBtn'),nav=document.getElementById('navLinks');
@@ -834,11 +841,32 @@ const audios=[document.getElementById('beforeAudio'),document.getElementById('af
 function fmt(s){if(!Number.isFinite(s))return '00:00';return String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');}
 audios.forEach((audio,index)=>{const track=document.getElementById(index?'trackAfter':'trackBefore'),button=track.querySelector('.play-audio'),time=document.getElementById(index?'afterTime':'beforeTime');
 audio.addEventListener('loadedmetadata',()=>time.textContent=fmt(audio.duration));audio.addEventListener('timeupdate',()=>time.textContent=fmt(audio.currentTime));audio.addEventListener('play',()=>{audios.forEach(other=>{if(other!==audio)other.pause();});track.classList.add('playing');button.textContent='Ⅱ';button.setAttribute('aria-label','Pause '+(index?'after':'before')+' mix');});audio.addEventListener('pause',()=>{track.classList.remove('playing');button.textContent='▶';});audio.addEventListener('ended',()=>{track.classList.remove('playing');button.textContent='▶';});button.addEventListener('click',()=>{if(audio.paused){audio.play().catch(()=>{button.textContent='▶';});}else audio.pause();});});
-const modal=document.getElementById('videoModal'),frame=document.getElementById('videoFrame');
-function openVideo(id){frame.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';modal.classList.add('open');document.body.style.overflow='hidden';}
-function closeVideo(){modal.classList.remove('open');frame.src='';document.body.style.overflow='';}
-document.querySelectorAll('[data-video]').forEach(el=>el.addEventListener('click',()=>openVideo(el.dataset.video)));
-document.getElementById('modalClose').addEventListener('click',closeVideo);modal.addEventListener('click',e=>{if(e.target===modal)closeVideo();});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeVideo();});
+const portfolio=document.getElementById('portfolio');
+function playInline(card,id){
+  if(!card||!/^[\w-]{11}$/.test(id))return;
+  portfolio.querySelectorAll('.project-card').forEach(other=>{
+    if(other!==card){
+      const t=other.querySelector('.thumb');
+      if(t&&t.dataset.original)t.innerHTML=t.dataset.original;
+      other.classList.remove('is-playing');
+    }
+  });
+  const thumb=card.querySelector('.thumb');
+  if(!thumb)return;
+  if(!thumb.dataset.original)thumb.dataset.original=thumb.innerHTML;
+  thumb.innerHTML='<iframe class="portfolio-inline-video" src="https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0" title="Portfolio project video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
+  card.classList.add('is-playing');
+}
+portfolio.addEventListener('click',e=>{
+  const trigger=e.target.closest('[data-video]');
+  if(!trigger)return;
+  e.preventDefault();
+  playInline(trigger.closest('.project-card'),trigger.dataset.video);
+});
+portfolio.addEventListener('keydown',e=>{
+  const trigger=e.target.closest('.project-open[data-video]');
+  if(trigger&&(e.key==='Enter'||e.key===' ')){e.preventDefault();playInline(trigger.closest('.project-card'),trigger.dataset.video);}
+});
 document.getElementById('year').textContent=new Date().getFullYear();
 // Optional root-level image auto-detection for GitHub Pages.
 // Drop a matching image beside index.html; no folder path or HTML edit is needed.
