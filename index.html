@@ -1122,11 +1122,19 @@ body.video-playing{background:#090a0b!important;background-image:none!important;
 @keyframes offerRgbText{from{text-shadow:0 0 5px #fff,0 0 12px #25d9ff,0 0 22px #a855f7}to{text-shadow:0 0 6px #fff,0 0 15px #ff315f,0 0 25px #45ff83,0 0 36px #25d9ff}}
 @media(prefers-reduced-motion:reduce){.offer-banner,.offer-banner:before,.offer-banner strong{animation:none}}
 
-/* STRAIGHT NEW YEAR LIGHTS — even height across the page */
-.newyear-lights{height:68px!important;overflow:visible!important}
-.newyear-lights:before{top:14px!important;height:0!important;border-bottom:1px solid rgba(201,166,107,.55)!important;border-radius:0!important;transform:none!important}
-.newyear-lights i{margin-top:14px!important}
-@media(max-width:760px){.newyear-lights{height:24px!important}.newyear-lights:before{top:7px!important}.newyear-lights i{margin-top:7px!important}}
+/* SOFT DRAPED NEW YEAR LIGHTS — playful hanging curve */
+.newyear-lights{height:104px!important;overflow:visible!important}
+.newyear-lights:before{top:12px!important;height:70px!important;border:1px solid rgba(201,166,107,.55)!important;border-top:0!important;border-radius:0 0 50% 50%!important;transform:scaleX(1.02)!important}
+.newyear-lights i{position:relative!important}
+.newyear-lights i:nth-child(8n+1){margin-top:12px!important}
+.newyear-lights i:nth-child(8n+2){margin-top:27px!important}
+.newyear-lights i:nth-child(8n+3){margin-top:43px!important}
+.newyear-lights i:nth-child(8n+4){margin-top:55px!important}
+.newyear-lights i:nth-child(8n+5){margin-top:58px!important}
+.newyear-lights i:nth-child(8n+6){margin-top:45px!important}
+.newyear-lights i:nth-child(8n+7){margin-top:29px!important}
+.newyear-lights i:nth-child(8n){margin-top:15px!important}
+@media(max-width:760px){.newyear-lights{height:76px!important}.newyear-lights:before{top:8px!important;height:48px!important}.newyear-lights i:nth-child(8n+1){margin-top:9px!important}.newyear-lights i:nth-child(8n+2){margin-top:19px!important}.newyear-lights i:nth-child(8n+3){margin-top:30px!important}.newyear-lights i:nth-child(8n+4){margin-top:38px!important}.newyear-lights i:nth-child(8n+5){margin-top:40px!important}.newyear-lights i:nth-child(8n+6){margin-top:31px!important}.newyear-lights i:nth-child(8n+7){margin-top:20px!important}.newyear-lights i:nth-child(8n){margin-top:10px!important}}
 </style>
 <style id="cyberpunk-game-name-brackets">
 .game-name-bracket{display:flex;align-items:center;gap:9px;width:max-content;max-width:100%;margin:0 0 13px;padding:7px 13px 7px 10px;border:1px solid rgba(0,239,255,.72);border-left:3px solid #00efff;border-right:3px solid #ff35d3;border-radius:3px;background:linear-gradient(100deg,rgba(0,239,255,.12),rgba(12,14,32,.82) 55%,rgba(255,53,211,.12));color:#dffcff;font:700 10px/1.3 'DM Mono',monospace;letter-spacing:1.8px;text-transform:uppercase;text-shadow:0 0 7px rgba(0,239,255,.85),0 0 14px rgba(255,53,211,.45);box-shadow:0 0 9px rgba(0,239,255,.16),inset 0 0 12px rgba(0,239,255,.06);clip-path:polygon(0 0,calc(100% - 9px) 0,100% 9px,100% 100%,9px 100%,0 calc(100% - 9px))}
