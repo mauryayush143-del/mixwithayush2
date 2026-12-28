@@ -949,6 +949,23 @@ body.video-playing{background:#090a0b!important;background-image:none!important;
 .contact-secure-note{font:8px "DM Mono",monospace;line-height:1.8;letter-spacing:1px;color:#858e8c}
 @media(max-width:760px){.contact-intro-grid,.contact-layout-v2{grid-template-columns:1fr}.contact-intro-grid{gap:16px}.contact-intro .lead{max-width:520px}.contact-intro h2{font-size:clamp(39px,11vw,58px);letter-spacing:-2px}.contact-layout-v2{gap:14px}.contact-info-v2,.contact-form-v2{padding:23px}.contact-profile{padding:25px 0 21px}}
 @media(max-width:520px){.contact-intro{margin-bottom:28px}.contact-card-top{align-items:flex-start}.contact-live{font-size:7px}.contact-detail{grid-template-columns:34px minmax(0,1fr) 14px;gap:9px;padding:16px 0}.contact-detail-icon{width:33px;height:33px}.contact-detail strong{font-size:12px}.contact-fields{grid-template-columns:1fr}.contact-service-field{grid-column:auto}.contact-submit-row{align-items:flex-start;flex-direction:column;gap:12px}.contact-submit{width:100%}.contact-info-foot{font-size:7px}}
+
+/* RESTRAINED BACKGROUND — keep ambient visuals soft behind content */
+.ambient-field{opacity:.22!important}
+.ambient-orb{opacity:.055!important;filter:blur(100px)!important}
+.ambient-grid{opacity:.055!important}
+.ambient-spectrum{opacity:.065!important}
+#soundscape{opacity:.18!important}
+.section:nth-of-type(odd):not(.hero){background:linear-gradient(110deg,rgba(201,166,107,.008),transparent 42%,rgba(110,85,160,.01))}
+#contact{background-color:rgba(9,10,11,.18)!important}
+#contact:before,#contact:after{opacity:.12!important}
+@media(max-width:760px){
+ .ambient-field{opacity:.14!important}
+ #soundscape{opacity:.10!important}
+ .ambient-orb{opacity:.04!important;filter:blur(90px)!important}
+ .ambient-grid{opacity:.035!important}
+ .ambient-spectrum{opacity:.045!important}
+}
 </style>
 </head>
 <body>
