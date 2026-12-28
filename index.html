@@ -699,6 +699,30 @@ body>header,body>main,body>footer{position:relative;z-index:2}
 @media(max-width:760px){#portfolio .projects{gap:15px!important}#portfolio .project-caption{padding:15px!important}#portfolio .project-caption h3{font-size:16px!important}}
 @media(max-width:520px){#portfolio .project-card{border-radius:9px!important}#portfolio .project-caption{padding:15px!important}}
 
+
+/* MELODY CIPHER MUSIC PUZZLE */
+.melody-cipher{grid-column:1/-1!important;position:relative;overflow:hidden}
+.mc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 12px}
+.mc-stats>div{padding:12px 14px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);border-radius:10px}
+.mc-stats small{display:block;font:9px "DM Mono",monospace;letter-spacing:1.3px;color:#9da9b9}
+.mc-stats strong{display:block;margin-top:4px;font-size:23px;color:#fff;font-variant-numeric:tabular-nums}
+.mc-progress{height:5px;background:rgba(255,255,255,.1);border-radius:9px;overflow:hidden}
+.mc-progress i{display:block;width:0;height:100%;background:linear-gradient(90deg,#7ce8e4,#d9b98b);transition:width .3s}
+.mc-stage{min-height:125px;margin:16px 0;padding:22px;border-radius:12px;background:radial-gradient(circle at 50% 0,rgba(124,232,228,.13),transparent 65%),rgba(0,0,0,.16);border:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:7px}
+.mc-stage-label{font:9px "DM Mono",monospace;letter-spacing:2px;color:#d2b58b}
+.mc-stage strong{font:600 clamp(19px,3vw,27px) Georgia,serif;color:#fff}
+.mc-stage small{color:#aeb8b4;font-size:12px}
+.mc-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:13px 0;color:#aeb8b4;font-size:11px}
+.mc-pads{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.mc-pads button{min-height:92px;border:1px solid rgba(255,255,255,.17);border-radius:12px;background:linear-gradient(145deg,#283b36,#17231f);color:#f8f2e7;cursor:pointer;transition:transform .15s,border-color .15s,background .15s}
+.mc-pads button b{display:block;font:700 26px Georgia,serif}.mc-pads button small{display:block;margin-top:5px;font:9px "DM Mono",monospace;letter-spacing:1.4px;color:#cdbb9b}
+.mc-pads button:not(:disabled):active{transform:scale(.94);background:#9b674b;border-color:#e2c39b}
+.mc-pads button:disabled{opacity:.48;cursor:not-allowed}
+.mc-pads button.mc-hit{background:#a36c4c;border-color:#f0d0a8;box-shadow:0 0 22px rgba(211,168,118,.25)}
+.mc-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+.mc-footer>span{font:10px "DM Mono",monospace;letter-spacing:1.2px;color:#d6bd98}
+@media(max-width:520px){.melody-cipher{grid-column:1/-1}.mc-pads{gap:6px}.mc-pads button{min-height:76px;border-radius:9px}.mc-pads button b{font-size:22px}.mc-actions{align-items:flex-start;flex-direction:column}.mc-stage{min-height:112px;padding:16px}}
+
 </style>
 </head>
 <body>
@@ -842,6 +866,21 @@ body>header,body>main,body>footer{position:relative;z-index:2}
  <div class="rr-actions"><button class="arcade-action" id="rrStart" type="button">▶ START THE BATTLE</button><button class="arcade-action secondary-action" id="rrBeat" type="button">♫ BEAT: OFF</button></div>
  <div class="rr-footer"><span id="rrCombo">COMBO ×0</span><span id="rrBest">PERSONAL BEST 0000</span></div>
  <p class="piano-hint">Tip: rhyme by sound, not spelling. Works with phone keyboard too.</p>
+</article>
+
+<article class="arcade-card melody-cipher" id="melodyCipher">
+ <div class="arcade-card-head"><small>05 / SOUND PUZZLE</small><small>🎼 MELODY CIPHER</small></div>
+ <h3>CRACK THE MELODY.</h3>
+ <p class="arcade-desc">Listen to the hidden note pattern, remember the order and replay it on the note pads. Solve as many puzzles as you can before the timer hits zero.</p>
+ <div class="mc-stats"><div><small>TIME LEFT</small><strong id="mcTime">60</strong></div><div><small>SCORE</small><strong id="mcScore">0000</strong></div><div><small>PUZZLES</small><strong id="mcSolved">0 / 5</strong></div></div>
+ <div class="mc-progress"><i id="mcProgress"></i></div>
+ <div class="mc-stage"><span class="mc-stage-label">LISTEN TO THE CLUE</span><strong id="mcMessage">READY TO DECODE?</strong><small id="mcHint">Press start, listen carefully, then repeat the notes.</small></div>
+ <div class="mc-actions"><button class="arcade-action" id="mcReplay" type="button" disabled>♫ REPLAY CLUE</button><span id="mcFeedback" aria-live="polite">Five puzzles. One minute. Trust your ears.</span></div>
+ <div class="mc-pads" id="mcPads">
+  <button type="button" data-note="0" disabled><b>C</b><small>DO</small></button><button type="button" data-note="1" disabled><b>D</b><small>RE</small></button><button type="button" data-note="2" disabled><b>E</b><small>MI</small></button><button type="button" data-note="3" disabled><b>G</b><small>SOL</small></button><button type="button" data-note="4" disabled><b>A</b><small>LA</small></button>
+ </div>
+ <div class="mc-footer"><span id="mcStreak">STREAK ×0</span><button class="arcade-action" id="mcStart" type="button">▶ START PUZZLE</button></div>
+ <p class="piano-hint">Listen to the note order · Tap the matching pads · Faster solves earn bonus points.</p>
 </article>
 </div>
 </div></section>
@@ -1124,6 +1163,26 @@ window.MWA_LEADERBOARD_CONFIG={url:"https://qujzjbqgkpkquutfxehd.supabase.co",ke
  $('rrStart').addEventListener('click',()=>{if(round>=3||!active)begin()});
  $('rrBeat').addEventListener('click',()=>{beatOn=!beatOn;$('rrBeat').textContent='♫ BEAT: '+(beatOn?'ON':'OFF');if(beatOn){sound(110,'sine',.2);$('rrFeedback').textContent='Beat mode on — drop your rhymes on the rhythm!';}else $('rrFeedback').textContent='Beat mode off.';});
  $('rrSubmit').disabled=true;$('rrAnswer').disabled=true;paint();
+})();
+</script>
+<script>
+
+/* MELODY CIPHER — timed ear-training puzzle */
+(function(){
+ const root=document.getElementById('melodyCipher');if(!root)return;
+ const $=id=>document.getElementById(id),pads=[...root.querySelectorAll('[data-note]')];
+ const notes=[261.63,293.66,329.63,392.00,440.00],names=['C','D','E','G','A'];
+ let ctx=null,sequence=[],at=0,score=0,solved=0,streak=0,time=60,timer=null,active=false,clueBusy=false;
+ function audio(){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return null;ctx=ctx||new AC();if(ctx.state==='suspended')ctx.resume();return ctx;}
+ function tone(n,duration=.24){const c=audio();if(!c)return;const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=notes[n];g.gain.setValueAtTime(.0001,c.currentTime);g.gain.exponentialRampToValueAtTime(.18,c.currentTime+.018);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+duration);o.connect(g);g.connect(c.destination);o.start();o.stop(c.currentTime+duration+.02);}
+ const wait=ms=>new Promise(r=>setTimeout(r,ms));
+ function paint(){$('mcTime').textContent=String(Math.ceil(time)).padStart(2,'0');$('mcScore').textContent=String(score).padStart(4,'0');$('mcSolved').textContent=solved+' / 5';$('mcStreak').textContent='STREAK ×'+streak;$('mcProgress').style.width=(solved/5*100)+'%';}
+ async function playClue(){if(clueBusy||!active)return;clueBusy=true;pads.forEach(p=>p.disabled=true);$('mcReplay').disabled=true;$('mcMessage').textContent='LISTEN CLOSELY...';for(const n of sequence){if(!active)break;tone(n,.28);const p=pads[n];p.classList.add('mc-hit');await wait(260);p.classList.remove('mc-hit');await wait(130);}if(active){$('mcMessage').textContent='YOUR TURN — REPEAT IT';pads.forEach(p=>p.disabled=false);$('mcReplay').disabled=false;}clueBusy=false;}
+ function nextPuzzle(){sequence=Array.from({length:3+solved},()=>Math.floor(Math.random()*notes.length));at=0;$('mcHint').textContent='Pattern length: '+sequence.length+' notes · Replay if you need another listen.';playClue();}
+ function finish(message){active=false;clearInterval(timer);pads.forEach(p=>p.disabled=true);$('mcReplay').disabled=true;$('mcMessage').textContent=message;$('mcHint').textContent='Final score: '+score+' · Puzzles solved: '+solved+'/5';$('mcFeedback').textContent='SESSION COMPLETE — '+score+' POINTS';$('mcStart').disabled=false;$('mcStart').textContent='↻ PLAY AGAIN';if(score>0&&window.mwaSubmitArcadeScore)window.mwaSubmitArcadeScore('Melody Cipher',score);}
+ function start(){clearInterval(timer);audio();score=0;solved=0;streak=0;time=60;active=true;at=0;paint();$('mcFeedback').textContent='Decode all five patterns before time runs out.';$('mcStart').disabled=true;$('mcStart').textContent='PUZZLE LIVE';timer=setInterval(()=>{time=Math.max(0,time-.1);paint();if(time<=0)finish('TIME IS UP!');},100);nextPuzzle();}
+ pads.forEach(p=>p.addEventListener('click',()=>{if(!active||clueBusy)return;const n=Number(p.dataset.note);tone(n);if(n===sequence[at]){at++;$('mcFeedback').textContent='NICE NOTE! '+at+' / '+sequence.length;if(at===sequence.length){streak++;solved++;const bonus=Math.ceil(time)*3+streak*20;score+=100+bonus;paint();$('mcFeedback').textContent='PERFECT MELODY! +'+(100+bonus)+' POINTS';if(solved===5){finish('ALL FIVE SOLVED!');return;}$('mcMessage').textContent='PUZZLE '+solved+' CLEARED';pads.forEach(x=>x.disabled=true);$('mcReplay').disabled=true;setTimeout(()=>{if(active)nextPuzzle();},700);}}else{streak=0;score=Math.max(0,score-15);at=0;paint();$('mcFeedback').textContent='WRONG NOTE · -15 POINTS · TRY THE PATTERN AGAIN';$('mcMessage').textContent='RESET — LISTEN AGAIN';}}));
+ $('mcReplay').addEventListener('click',playClue);$('mcStart').addEventListener('click',start);paint();
 })();
 </script>
 </body></html>
