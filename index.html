@@ -1084,6 +1084,10 @@ body.video-playing{background:#090a0b!important;background-image:none!important;
 @keyframes mwaMusicPulse{50%{opacity:.45;transform:scale(.8)}}
 @media(max-width:520px){#mwa-music-dock{right:12px;bottom:12px;padding:9px 12px;font-size:8px}}
 @media(prefers-reduced-motion:reduce){#mwa-music-dock .mwa-music-dot{animation:none}}
+
+/* Show music control only while Play Zone is in view */
+#mwa-music-dock{opacity:0;pointer-events:none;transform:translateY(10px)}
+#mwa-music-dock.zone-active{opacity:1;pointer-events:auto;transform:translateY(0)}
 </style>
 </head>
 <body>
@@ -1631,10 +1635,14 @@ window.MWA_LEADERBOARD_CONFIG={url:"https://qujzjbqgkpkquutfxehd.supabase.co",ke
 n.innerHTML='<b aria-hidden="true"></b>';x.button.setAttribute('aria-label','Hidden artist portrait tile');}opened=[];locked=false;},850);paint();}}
  function finish(msg){active=false;clearInterval(timer);locked=true;board.querySelectorAll('button').forEach(b=>b.disabled=true);$('smStatus').textContent=msg+' FINAL SCORE: '+score+'.';$('smStart').disabled=false;$('smStart').textContent='↻ PLAY AGAIN';if(score>best){best=score;try{localStorage.setItem('mwaSoundMatchBest',String(best))}catch(e){}$('smBest').textContent='PERSONAL BEST · '+String(best).padStart(4,'0');}if(score>0&&window.mwaSubmitArcadeScore)window.mwaSubmitArcadeScore('Sound Match',score);}
  function levelClear(){if(!active)return;if(level===3){finish('ALL 3 LEVELS CLEARED! YOU HAVE PERFECT PITCH.');return;}score+=250;level++;$('smStatus').textContent='LEVEL CLEARED! +250 BONUS · LEVEL '+level+' IS READY.';setTimeout(()=>{if(active)makeBoard();},900);}
- function start(){clearInterval(timer);audio();score=0;level=1;time=90;moves=0;active=true;$('smStart').disabled=true;$('smStart').textContent='GAME LIVE';makeBoard();timer=setInterval(()=>{time=Math.max(0,time-.1);paint();if(time<=0)finish('TIME UP!');},100);}
- $('smStart').addEventListener('click',start);paint();
+ function start(){clearInterval(timer);audio();score=0;level=1;time=90;moves=0;active=true;$('smStart').disabled=true;LAY MC STAN';};
+    document.head.appendChild(tag);
+  }
+  window.setTimeout(function(){if(!playing&&!failed&&label.textContent==='STARTING MC STAN…')label.textContent='MC STAN · TAP TO PLAY';},4500);
 })();
 </script>
+
+
 <!-- MC STAN background music: official YouTube embed; browser autoplay rules may require one tap. -->
 <div id="mwa-youtube-audio" aria-hidden="true"></div>
 <button id="mwa-music-dock" type="button" aria-label="Play MC Stan background music" aria-pressed="false">
@@ -1647,6 +1655,8 @@ n.innerHTML='<b aria-hidden="true"></b>';x.button.setAttribute('aria-label','Hid
   if(!dock||!label)return;
   let player=null,ready=false,playing=false,failed=false;
   const videoId='GbXtCRCT0Ig';
+  const zone=document.getElementById("playzone");
+  let zoneActive=false;
   function setPlaying(on){
     playing=on;dock.classList.toggle('is-playing',on);
     dock.setAttribute('aria-pressed',String(on));
@@ -1671,8 +1681,28 @@ n.innerHTML='<b aria-hidden="true"></b>';x.button.setAttribute('aria-label','Hid
     if(playing)player.pauseVideo();else{player.unMute();player.playVideo();}
   });
   // Attempt on page load; browsers that block audible autoplay fall back to the visible tap control.
-  function start(){if(window.YT&&window.YT.Player)loadPlayer();}
-  if(window.YT&&window.YT.Player)start();
+  function enterZone(){
+    if(!zoneActive){zoneActive=true;dock.classList.add('zone-active');}
+    if(!ready)loadPlayer();
+    else if(player&&!playing){player.playVideo();}
+  }
+  function leaveZone(){
+    zoneActive=false;dock.classList.remove('zone-active');
+    if(player&&ready&&playing)player.pauseVideo();
+  }
+  if(zone&&'IntersectionObserver' in window){
+    const observer=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting&&entry.intersectionRatio>=0.18)enterZone();
+        else if(!entry.isIntersecting||entry.intersectionRatio<0.08)leaveZone();
+      });
+    },{threshold:[0,0.08,0.18,0.35]});
+    observer.observe(zone);
+  }else if(zone){
+    // Older-browser fallback: check visibility when scrolling.
+    const checkZone=()=>{const r=zone.getBoundingClientRect();if(r.top<window.innerHeight*.82&&r.bottom>window.innerHeight*.18)enterZone();else leaveZone();};
+    window.addEventListener('scroll',checkZone,{passive:true});checkZone();
+  }
   else{
     const tag=document.createElement('script');tag.src='https://www.youtube.com/iframe_api';tag.async=true;
     window.onYouTubeIframeAPIReady=function(){start();};
@@ -1682,6 +1712,4 @@ n.innerHTML='<b aria-hidden="true"></b>';x.button.setAttribute('aria-label','Hid
   window.setTimeout(function(){if(!playing&&!failed&&label.textContent==='STARTING MC STAN…')label.textContent='MC STAN · TAP TO PLAY';},4500);
 })();
 </script>
-
-
 </body></html>
