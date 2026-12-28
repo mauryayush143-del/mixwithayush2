@@ -815,6 +815,15 @@ body>header,body>main,body>footer{position:relative;z-index:2}
  #playzone>.container>.section-head{padding:19px 15px 17px;margin-bottom:22px}
 }
 @media(prefers-reduced-motion:reduce){#playzone:before{animation:none}}
+
+/* 3-DAY PLAY ZONE CHAMPION REWARD */
+.artist-reward-banner{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(210px,.7fr);gap:26px;align-items:center;overflow:hidden;margin:0 0 34px;padding:clamp(24px,4vw,42px);border:1px solid rgba(115,190,206,.38);border-radius:18px;background:linear-gradient(115deg,#10191e 0%,#151326 54%,#201326 100%);box-shadow:0 18px 55px rgba(0,0,0,.26)}
+.artist-reward-banner:before{content:"";position:absolute;z-index:-1;inset:-2px;border-radius:inherit;padding:1px;background:linear-gradient(110deg,#39d7d0,#817aff,#ed70bd,#39d7d0);background-size:250% 100%;animation:rewardBorderFlow 7s linear infinite;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;pointer-events:none}
+.reward-glow{position:absolute;z-index:-1;width:360px;height:260px;right:18%;top:-170px;background:radial-gradient(ellipse,rgba(108,105,255,.24),transparent 68%);filter:blur(12px);animation:rewardGlow 5s ease-in-out infinite alternate}
+.reward-copy{min-width:0}.reward-eyebrow{display:flex;align-items:center;gap:9px;color:#9fe9e4;font:10px "DM Mono",monospace;letter-spacing:2px}.reward-live-dot{width:7px;height:7px;border-radius:50%;background:#6df2d2;box-shadow:0 0 12px #6df2d2;animation:rewardDot 1.5s ease-in-out infinite}.reward-copy h3{font-size:clamp(25px,4vw,43px);line-height:1.06;letter-spacing:-1.8px;margin:15px 0 12px}.reward-copy h3 em{font-style:normal;background:linear-gradient(90deg,#61e4dc,#a39aff,#f18ac8);background-clip:text;-webkit-background-clip:text;color:transparent}.reward-copy p{max-width:660px;color:#c2c8d0;font-size:13px;line-height:1.85;margin:0}.reward-copy p strong{color:#fff}.reward-foot{display:block;margin-top:17px;color:#9aa8b5;font:9px "DM Mono",monospace;letter-spacing:1.7px}.reward-prize{justify-self:end;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:190px;min-height:155px;padding:17px;border:1px solid rgba(170,153,255,.3);border-radius:14px;background:linear-gradient(145deg,rgba(94,84,170,.17),rgba(24,29,45,.65));text-align:center;box-shadow:inset 0 0 28px rgba(121,116,255,.07),0 0 35px rgba(102,91,235,.09)}.reward-crown{font-size:25px;line-height:1;color:#f1d68e;text-shadow:0 0 18px rgba(241,214,142,.5);animation:rewardCrown 3s ease-in-out infinite}.reward-prize-label{margin-top:9px;color:#aab4c6;font:9px "DM Mono",monospace;letter-spacing:1.5px}.reward-prize strong{margin:4px 0;color:#f4e3ad;font-size:24px;letter-spacing:-.7px}.reward-prize>span:last-child{color:#c9d0dc;font:9px "DM Mono",monospace;letter-spacing:1.2px}
+@keyframes rewardBorderFlow{to{background-position:250% 0}}@keyframes rewardGlow{to{transform:translate(45px,35px) scale(1.25);opacity:.65}}@keyframes rewardDot{50%{opacity:.45;box-shadow:0 0 4px #6df2d2}}@keyframes rewardCrown{50%{transform:translateY(-4px);text-shadow:0 0 24px rgba(241,214,142,.8)}}
+@media(max-width:650px){.artist-reward-banner{grid-template-columns:1fr;gap:20px;padding:23px 19px;margin-bottom:25px}.reward-prize{justify-self:stretch;min-height:130px}.reward-copy h3{font-size:29px}.reward-copy p{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.artist-reward-banner:before,.reward-live-dot,.reward-glow,.reward-crown{animation:none}}
 </style>
 </head>
 <body>
@@ -928,6 +937,16 @@ body>header,body>main,body>footer{position:relative;z-index:2}
  <div class="leaderboard-list" id="leaderboardList"><div class="leaderboard-empty">🏆 TOP 3 WILL APPEAR HERE<br><small>Finish a scored game to enter the leaderboard.</small></div></div>
  <p class="leaderboard-note">Scores are shared across visitors once the online leaderboard is connected.</p>
 </section>
+<div class="artist-reward-banner" role="note" aria-label="Three-day number one artist reward">
+ <div class="reward-glow" aria-hidden="true"></div>
+ <div class="reward-copy">
+  <div class="reward-eyebrow"><span class="reward-live-dot"></span> THE 3-DAY CHAMPION REWARD</div>
+  <h3>OWN THE <em>#1 SPOT.</em><br>WIN YOUR NEXT RELEASE.</h3>
+  <p>Stay at No. 1 on the Play Zone leaderboard for <strong>3 consecutive days</strong> and earn a complimentary <strong>Full Artist Package</strong> — Mix &amp; Master + Beat Production.</p>
+  <span class="reward-foot">YOUR SOUND. OUR STUDIO. YOUR NEXT LEVEL.</span>
+ </div>
+ <div class="reward-prize" aria-hidden="true"><span class="reward-crown">♛</span><span class="reward-prize-label">THE WINNER GETS</span><strong>100% FREE</strong><span>MIX · MASTER · BEAT</span></div>
+</div>
 <div class="playzone-shell">
 <div class="playzone-intro"><div class="playzone-kicker">✦ THE STUDIO ARCADE / 001</div><h2>FEEL THE<br><em>RHYTHM.</em></h2><p>Studio se seedha game zone mein. Beat ko feel karo, perfect moment par tap karo aur apna high score banao. Can you stay on beat?</p><div class="playzone-pills"><span>🎧 RHYTHM CHALLENGE</span><span>⚡ 12 BEATS</span><span>🏆 PERSONAL BEST</span></div></div>
 <div class="rhythm-game beat-lab" aria-label="Beat Lab music memory game">
