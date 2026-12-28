@@ -35,7 +35,9 @@ grant usage on schema public to anon, authenticated;
 grant insert, select on public.arcade_scores to anon, authenticated;
 grant usage, select on sequence public.arcade_scores_id_seq to anon, authenticated;
 
-create or replace view public.arcade_top3
+drop view if exists public.arcade_top3;
+
+create view public.arcade_top3
 with (security_invoker = true)
 as
 select player_id, player_name, score as high_score, avatar
