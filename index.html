@@ -723,6 +723,40 @@ body>header,body>main,body>footer{position:relative;z-index:2}
 .mc-footer>span{font:10px "DM Mono",monospace;letter-spacing:1.2px;color:#d6bd98}
 @media(max-width:520px){.melody-cipher{grid-column:1/-1}.mc-pads{gap:6px}.mc-pads button{min-height:76px;border-radius:9px}.mc-pads button b{font-size:22px}.mc-actions{align-items:flex-start;flex-direction:column}.mc-stage{min-height:112px;padding:16px}}
 
+
+
+/* GAME CARDS — DISTINCT VISUAL IDENTITIES */
+#playzone .arcade-grid{gap:22px;align-items:stretch}
+#playzone .arcade-card{isolation:isolate;border-radius:22px;padding:25px 24px 23px;box-shadow:0 20px 48px rgba(0,0,0,.34),inset 0 1px rgba(255,255,255,.1);transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
+#playzone .arcade-card:hover{transform:translateY(-6px);box-shadow:0 26px 60px rgba(0,0,0,.42),0 0 28px color-mix(in srgb,var(--game-accent) 18%,transparent)}
+#playzone .arcade-card:before{z-index:-1;inset:0;background:radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--game-accent) 24%,transparent),transparent 48%),linear-gradient(145deg,rgba(255,255,255,.045),transparent 55%)}
+#playzone .arcade-card:after{content:var(--game-mark);right:20px;top:48px;width:auto;height:auto;border:0;border-radius:0;transform:none;color:color-mix(in srgb,var(--game-accent) 22%,transparent);font:900 58px Manrope,sans-serif;letter-spacing:-4px;line-height:1;pointer-events:none}
+#playzone .arcade-card-head{min-height:35px;padding-bottom:13px;border-bottom:1px solid color-mix(in srgb,var(--game-accent) 34%,transparent)}
+#playzone .arcade-card-head small:first-child{display:inline-flex;align-items:center;gap:7px;padding:6px 9px;border-radius:5px;background:color-mix(in srgb,var(--game-accent) 13%,transparent);color:var(--game-accent);font-weight:700}
+#playzone .arcade-card-head small:last-child{color:#e9e9f4}
+#playzone .arcade-card h3{position:relative;z-index:1;font-size:clamp(18px,2vw,23px);letter-spacing:.2px;margin:4px 0 8px}
+#playzone .arcade-card .arcade-desc{max-width:570px;min-height:0;margin-bottom:19px;color:#c7cce0;font-size:11px;line-height:1.8}
+#playzone .arcade-card .arcade-action{border-radius:9px;min-height:46px;background:linear-gradient(105deg,var(--game-accent),color-mix(in srgb,var(--game-accent) 55%,#fff));border:1px solid color-mix(in srgb,var(--game-accent) 70%,white);color:#101222;box-shadow:0 8px 20px color-mix(in srgb,var(--game-accent) 18%,transparent)}
+#playzone .arcade-card .secondary-action{background:rgba(255,255,255,.055);border:1px solid color-mix(in srgb,var(--game-accent) 45%,transparent);color:#f1efff;box-shadow:none}
+#playzone #beatMaker{--game-accent:#58e8ff;--game-mark:"01";background:radial-gradient(ellipse at 50% 100%,rgba(50,203,255,.17),transparent 52%),linear-gradient(145deg,#101f3c,#10152c 68%,#0b1022);border-color:rgba(88,232,255,.52)}
+#playzone #beatMaker .sequencer{border:1px solid rgba(88,232,255,.35);background:repeating-linear-gradient(90deg,rgba(88,232,255,.035) 0 1px,transparent 1px 25%),rgba(5,12,29,.75);box-shadow:inset 0 0 30px rgba(88,232,255,.07)}
+#playzone #beatMaker .seq-label{color:#77efff}
+#playzone #beatMaker .seq-step.active{background:linear-gradient(145deg,#4deaff,#8b9dff);box-shadow:0 0 13px rgba(77,234,255,.48)}
+#playzone #pianoStudio{--game-accent:#ffbd67;--game-mark:"♬";background:radial-gradient(ellipse at 100% 0,rgba(255,183,92,.2),transparent 46%),linear-gradient(145deg,#39251d,#21182a 70%,#151322);border-color:rgba(255,189,103,.5)}
+#playzone #pianoStudio .piano-keyboard{border:2px solid #ffbd67;box-shadow:0 0 26px rgba(255,189,103,.16)}
+#playzone #pianoStudio .piano-key.white{background:linear-gradient(180deg,#fffdf4,#e7d6b7);color:#34251d}
+#playzone #pianoStudio .piano-key.black{background:linear-gradient(180deg,#60433c,#171321);color:#ffe0ad}
+#playzone #pianoStudio .piano-key.white:active,#playzone #pianoStudio .piano-key.white.pressed{background:#ffc477}
+#playzone #rhymeRush{--game-accent:#ff70c8;--game-mark:"RAP";background:radial-gradient(ellipse at 12% 100%,rgba(72,218,255,.18),transparent 42%),radial-gradient(ellipse at 90% 0,rgba(255,75,180,.22),transparent 45%),linear-gradient(135deg,#28113c,#17112f 55%,#10172d);border:1px solid rgba(255,112,200,.62)}
+#playzone #rhymeRush .rr-stage{border:2px dashed rgba(255,112,200,.7);background:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 3px,transparent 3px 13px),linear-gradient(145deg,#17132f,#101b30)}
+#playzone #rhymeRush .rr-stage strong{font-weight:900;text-transform:uppercase;letter-spacing:4px}
+#playzone #melodyCipher{--game-accent:#71edbd;--game-mark:"?";background:radial-gradient(ellipse at 50% 0,rgba(113,237,189,.18),transparent 50%),linear-gradient(145deg,#102f2c,#142332 58%,#11152a);border:1px solid rgba(113,237,189,.56)}
+#playzone #melodyCipher .mc-stage{border:1px solid rgba(113,237,189,.4);background:radial-gradient(circle at 50% 0,rgba(113,237,189,.18),transparent 65%),repeating-linear-gradient(0deg,rgba(113,237,189,.035) 0 1px,transparent 1px 24px),#0c1d26}
+#playzone #melodyCipher .mc-pads button{border-radius:6px 16px 6px 16px;border:1px solid rgba(113,237,189,.5);background:linear-gradient(145deg,#1d5149,#142c3b);box-shadow:inset 0 1px rgba(255,255,255,.12),0 7px 16px rgba(0,0,0,.2)}
+#playzone #melodyCipher .mc-pads button:not(:disabled):active,#playzone #melodyCipher .mc-pads button.mc-hit{background:linear-gradient(145deg,#61e9b7,#3c9eb1);color:#071d20}
+#playzone #melodyCipher .mc-progress i{background:linear-gradient(90deg,#63e6b4,#63d9ee,#b7a0ff)}
+@media(max-width:600px){#playzone .arcade-grid{gap:16px}#playzone .arcade-card{padding:20px 17px;border-radius:18px}#playzone .arcade-card:after{font-size:42px;top:52px;right:15px}#playzone .arcade-card h3{max-width:82%;font-size:19px}#playzone .arcade-card-head{align-items:flex-start;flex-wrap:wrap}#playzone .arcade-card-head small{font-size:7px!important}}
+
 </style>
 </head>
 <body>
