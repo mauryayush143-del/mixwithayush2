@@ -1508,6 +1508,23 @@ body.video-playing{background:#090a0b!important;background-image:none!important;
 @media(max-width:760px){#process .section-head{margin-bottom:28px}#process .process-grid{gap:12px}#process .process-step{min-height:190px;padding:18px 14px 17px}#process .process-step h3{font-size:14px;margin:19px 0 8px}#process .process-step p{font-size:11px;line-height:1.65}}
 @media(max-width:390px){#process .process-grid{grid-template-columns:1fr}#process .process-step{min-height:150px}}
 
+
+/* PROCESS V2 — CONNECTED AUDIO JOURNEY */
+#process .process-grid{isolation:isolate;position:relative}
+#process .process-grid:before{content:"";position:absolute;z-index:-1;left:7%;right:7%;top:17px;height:1px;background:linear-gradient(90deg,transparent,rgba(201,166,107,.55) 12%,rgba(201,166,107,.55) 88%,transparent);opacity:.7}
+#process .process-step{padding-top:31px}
+#process .process-step span{position:relative}
+#process .process-step span:before{content:"";position:absolute;left:0;top:-23px;width:9px;height:9px;border-radius:50%;background:var(--gold2);box-shadow:0 0 0 5px rgba(201,166,107,.12),0 0 17px rgba(201,166,107,.55)}
+#process .process-step h3{position:relative}
+#process .process-step h3:after{content:"↗";display:inline-flex;align-items:center;justify-content:center;margin-left:8px;width:22px;height:22px;border:1px solid rgba(201,166,107,.32);border-radius:50%;font-size:11px;color:var(--gold2);vertical-align:2px;transition:transform .3s ease,background .3s ease}
+#process .process-step:hover h3:after{transform:translate(3px,-3px);background:rgba(201,166,107,.12)}
+#process .process-step:nth-child(even){background:linear-gradient(155deg,rgba(35,32,25,.96),rgba(12,15,16,.98))}
+#process .process-step:nth-child(odd){background:linear-gradient(155deg,rgba(27,31,30,.98),rgba(12,15,16,.98))}
+#process .process-step:hover{background:linear-gradient(145deg,rgba(48,40,27,.98),rgba(13,16,17,.98))}
+@media(max-width:760px){#process .process-grid:before{left:8%;right:8%;top:14px}#process .process-step{padding-top:27px}#process .process-step span:before{top:-20px}}
+@media(max-width:390px){#process .process-grid{gap:13px}#process .process-grid:before{display:none}#process .process-step{padding-top:22px}#process .process-step span:before{top:-15px}}
+@media(prefers-reduced-motion:reduce){#process .process-step,#process .process-step h3:after{transition:none}}
+
 </style>
 <script>
 (()=> {
