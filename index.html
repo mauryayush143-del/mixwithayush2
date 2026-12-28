@@ -1713,16 +1713,25 @@ window.MWA_LEADERBOARD_CONFIG={url:"https://qujzjbqgkpkquutfxehd.supabase.co",ke
 
 
 <script>
-/* USER-OWNED GAMING ZONE INTRO — trigger on manual scroll or navigation */
+/* GAMING ZONE INTRO — preload early, then play at the section entrance */
 (()=>{
  const zone=document.getElementById('playzone');
  const audio=document.getElementById('playZoneIntroAudio');
  const fallback=document.getElementById('playZoneIntroFallback');
  if(!zone||!audio||!fallback)return;
  audio.volume=.28;
- let started=false,attempted=false;
+ audio.preload='auto';
+ audio.load();
+ let started=false,attempted=false,userInteracted=false;
+ function markInteraction(){
+  userInteracted=true;
+  checkZone();
+  document.removeEventListener('pointerdown',markInteraction,true);
+  document.removeEventListener('touchstart',markInteraction,true);
+  document.removeEventListener('keydown',markInteraction,true);
+ }
  async function startIntro(){
-  if(started||attempted||!audio.paused)return;
+  if(started||attempted||!userInteracted||!audio.paused)return;
   attempted=true;
   try{
    await audio.play();
@@ -1735,24 +1744,22 @@ window.MWA_LEADERBOARD_CONFIG={url:"https://qujzjbqgkpkquutfxehd.supabase.co",ke
  }
  function checkZone(){
   const rect=zone.getBoundingClientRect();
-  if(rect.top<window.innerHeight*.85 && rect.bottom>0)startIntro();
+  if(rect.top<=window.innerHeight && rect.bottom>0)startIntro();
  }
+ document.addEventListener('pointerdown',markInteraction,true);
+ document.addEventListener('touchstart',markInteraction,{capture:true,passive:true});
+ document.addEventListener('keydown',markInteraction,true);
  fallback.addEventListener('click',()=>{
+  userInteracted=true;
   attempted=false;
   startIntro();
- });
- document.querySelectorAll('a[href="#playzone"]').forEach(link=>{
-  link.addEventListener('click',startIntro);
  });
  window.addEventListener('scroll',checkZone,{passive:true});
  window.addEventListener('resize',checkZone,{passive:true});
  if('IntersectionObserver' in window){
   const introObserver=new IntersectionObserver(entries=>{
-   if(entries.some(entry=>entry.isIntersecting)){
-    startIntro();
-    introObserver.disconnect();
-   }
-  },{threshold:0,rootMargin:'0px 0px 0px 0px'});
+   if(entries.some(entry=>entry.isIntersecting))startIntro();
+  },{threshold:0,rootMargin:'0px'});
   introObserver.observe(zone);
  }
  checkZone();
