@@ -1112,6 +1112,7 @@ body.video-playing{background:#090a0b!important;background-image:none!important;
  #soundMatch .sm-tile>small{height:17px!important;font-size:6px!important}
 }
 </style>
+<link rel="preload" as="audio" href="./ElevenLabs_audio_elevenlabs-v4_%5Benergetic%5D%20Gam_2026-12-28T01_57_22.mp3" type="audio/mpeg" crossorigin>
 </head>
 <body>
 <canvas id="soundscape" aria-hidden="true"></canvas>
@@ -1733,7 +1734,8 @@ window.MWA_LEADERBOARD_CONFIG={url:"https://qujzjbqgkpkquutfxehd.supabase.co",ke
   .catch(()=>{loading=false;if(inside)fallbackPlay();});
  function primeAudio(){
   userInteracted=true;
-  if(ctx.state==='suspended')ctx.resume().catch(()=>{});
+  const resumePromise=ctx.state==='suspended'?ctx.resume():Promise.resolve();
+  resumePromise.then(()=>{checkZone();if(inside)startNow();}).catch(()=>{});
   checkZone();
   document.removeEventListener('pointerdown',primeAudio,true);
   document.removeEventListener('touchstart',primeAudio,true);
