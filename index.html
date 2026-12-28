@@ -1519,13 +1519,19 @@ window.MWA_LEADERBOARD_CONFIG={url:"https://qujzjbqgkpkquutfxehd.supabase.co",ke
  function setStatus(msg){status.textContent=msg;}
  function escapeText(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
  function avatarUrl(id){const safe=/^rap0[1-8]$/.test(String(id||""))?String(id):"rap01";return "https://raw.githubusercontent.com/mauryayush143-del/mixwithayush2/main/assets/avatars/"+safe+".svg";}
+ function backendError(prefix,error){
+  const detail=String(error&&(error.message||error.details||error.hint||error.code)||"Unknown error").replace(/[<>]/g,"").slice(0,150);
+  setStatus(prefix+": "+detail);
+ }
  async function refresh(){
-  if(!client){setStatus("Backend setup pending — follow the Supabase setup file.");return;}
-  const {data,error}=await client.from("arcade_top3").select("player_id,player_name,avatar,high_score").order("high_score",{ascending:false}).limit(3);
-  if(error){setStatus("Leaderboard connection error. Check setup.");return;}
-  if(!data||!data.length){list.innerHTML='<div class="leaderboard-empty">🏆 NO SCORES YET<br><small>Be the first to enter the Hall of Fame.</small></div>';return;}
-  list.innerHTML=data.map((p,i)=>'<div class="leaderboard-row"><div class="leaderboard-rank">'+["01","02","03"][i]+'</div><div class="leaderboard-avatar"><img src="'+avatarUrl(p.avatar)+'" alt="Player avatar"></div><div><div class="leaderboard-player">'+escapeText(p.player_name)+'</div><div class="leaderboard-sub">ALL-TIME HIGH SCORE</div></div><div class="leaderboard-score">'+Number(p.high_score).toLocaleString("en-IN")+'</div></div>').join("");
-  setStatus("LIVE · UPDATED JUST NOW");
+  if(!client){setStatus("Supabase client unavailable. Check the project URL and publishable key.");return;}
+  try{
+   const {data,error}=await client.from("arcade_top3").select("player_id,player_name,avatar,high_score").order("high_score",{ascending:false}).limit(3);
+   if(error){backendError("Leaderboard error",error);return;}
+   if(!data||!data.length){list.innerHTML='<div class="leaderboard-empty">🏆 NO SCORES YET<br><small>Be the first to enter the Hall of Fame.</small></div>';setStatus("LIVE · NO SCORES YET");return;}
+   list.innerHTML=data.map((p,i)=>'<div class="leaderboard-row"><div class="leaderboard-rank">'+["01","02","03"][i]+'</div><div class="leaderboard-avatar"><img src="'+avatarUrl(p.avatar)+'" alt="Player avatar"></div><div><div class="leaderboard-player">'+escapeText(p.player_name)+'</div><div class="leaderboard-sub">ALL-TIME HIGH SCORE</div></div><div class="leaderboard-score">'+Number(p.high_score).toLocaleString("en-IN")+'</div></div>').join("");
+   setStatus("LIVE · UPDATED JUST NOW");
+  }catch(error){backendError("Leaderboard request failed",error);}
  }
  $("savePlayerName").addEventListener("click",()=>{const n=playerName();if(n.length<2){setStatus("Please enter at least 2 characters.");return;}try{localStorage.setItem("mwaArcadePlayerName",n);localStorage.setItem("mwaArcadePlayerAvatar",selectedAvatar);}catch(e){}setStatus("Name and avatar saved. Your next game score will be submitted.");});
  window.mwaSubmitArcadeScore=async function(game,score){
@@ -1533,7 +1539,7 @@ window.MWA_LEADERBOARD_CONFIG={url:"https://qujzjbqgkpkquutfxehd.supabase.co",ke
   if(!n||n.length<2){setStatus("Enter and save your player name before playing for the leaderboard.");nameInput.focus();return;}
   if(!client){setStatus("Game score earned! Connect Supabase to save it globally.");return;}
   const {error}=await client.from("arcade_scores").insert({player_id:playerId,player_name:n,avatar:selectedAvatar,game_name:String(game).slice(0,32),score:Math.max(0,Math.floor(Number(score)||0))});
-  if(error){setStatus("Score could not be saved. Please try again.");return;}
+  if(error){backendError("Score save error",error);return;}
   setStatus("Score saved — leaderboard updated!");await refresh();
  };
  refresh();
