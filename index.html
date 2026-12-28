@@ -840,6 +840,16 @@ body>header,body>main,body>footer{position:relative;z-index:2}
 @media(prefers-reduced-motion:reduce){.sm-tile{transition:none}}
 
 
+
+/* VISIBILITY FIX: keep studio spectrum above opaque page sections */
+.ambient-field{z-index:1!important;opacity:.92!important;mix-blend-mode:screen!important}
+body>main,body>footer{position:relative;z-index:0!important}
+body>header{position:sticky;z-index:30!important}
+.ambient-grid{opacity:.23!important}
+.ambient-spectrum{opacity:.34!important}
+.ambient-orb{opacity:.17!important}
+#soundscape{z-index:0!important;opacity:.9!important}
+
 /* STUDIO ATMOSPHERE — subtle instrumental-inspired page backdrop */
 body{
  background-color:#090a0b;
