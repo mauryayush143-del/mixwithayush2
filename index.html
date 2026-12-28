@@ -1126,6 +1126,12 @@ body.video-playing{background:#090a0b!important;background-image:none!important;
 }
 </style>
 <link rel="preload" as="audio" href="./ElevenLabs_audio_elevenlabs-v4_%5Benergetic%5D%20Gam_2026-12-28T01_57_22.mp3" type="audio/mpeg" crossorigin>
+<style>
+.ab-switch{position:relative;z-index:1;border:1px solid #8a744f;background:rgba(201,166,107,.08);color:var(--gold2);padding:9px 12px;font:9px "DM Mono",monospace;letter-spacing:1px;cursor:pointer;transition:background .25s,border-color .25s,transform .25s}
+.ab-switch:hover{background:rgba(201,166,107,.18);border-color:var(--gold2);transform:translateY(-1px)}
+.ab-switch:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+@media(max-width:520px){.demo-top{align-items:flex-start;gap:12px;flex-direction:column}.ab-switch{align-self:flex-start}}
+</style>
 </head>
 <body>
 <div class="newyear-lights" aria-hidden="true"><i style="--delay:0s"></i><i style="--delay:-0.31s"></i><i style="--delay:-0.62s"></i><i style="--delay:-0.9299999999999999s"></i><i style="--delay:-1.24s"></i><i style="--delay:-1.55s"></i><i style="--delay:-1.8599999999999999s"></i><i style="--delay:0s"></i><i style="--delay:-0.31s"></i><i style="--delay:-0.62s"></i><i style="--delay:-0.9299999999999999s"></i><i style="--delay:-1.24s"></i><i style="--delay:-1.55s"></i><i style="--delay:-1.8599999999999999s"></i><i style="--delay:0s"></i><i style="--delay:-0.31s"></i><i style="--delay:-0.62s"></i><i style="--delay:-0.9299999999999999s"></i><i style="--delay:-1.24s"></i><i style="--delay:-1.55s"></i><i style="--delay:-1.8599999999999999s"></i><i style="--delay:0s"></i><i style="--delay:-0.31s"></i><i style="--delay:-0.62s"></i><i style="--delay:-0.9299999999999999s"></i><i style="--delay:-1.24s"></i><i style="--delay:-1.55s"></i><i style="--delay:-1.8599999999999999s"></i><i style="--delay:0s"></i><i style="--delay:-0.31s"></i></div>
@@ -1206,7 +1212,7 @@ body.video-playing{background:#090a0b!important;background-image:none!important;
 <section class="section" id="dashboard"><div class="container">
 <div class="dashboard-grid">
 <div><div class="eyebrow">THE SOUND CHECK / DASHBOARD</div><h2>THE DIFFERENCE<br>IS IN THE <em>DETAIL.</em></h2><p class="lead">A mix should feel clear, balanced and alive. Listen to the same demo before and after processing. Tap play on either version to compare the transformation.</p><p class="lead" style="font-size:12px">For the fairest comparison, listen on the same device at a comfortable volume.</p></div>
-<div class="demo-panel"><div class="demo-top"><div><div class="eyebrow">A / B LISTENING ROOM</div><div class="demo-title">Before the polish. After the polish.</div></div><span class="live-tag">AUDIO DEMO</span></div>
+<div class="demo-panel"><div class="demo-top"><div><div class="eyebrow">A / B LISTENING ROOM</div><div class="demo-title">Before the polish. After the polish.</div></div><button class="ab-switch" id="abSwitch" type="button" aria-label="Switch between before and after mix">⇄ A/B SWITCH</button></div>
 <div class="track" id="trackBefore"><div class="track-row"><div class="track-label"><span class="track-number">01</span><span class="track-name">BEFORE MIX</span></div><span class="track-note">ORIGINAL VERSION</span></div><div class="audio-controls"><button class="play-audio" type="button" data-audio="beforeAudio" aria-label="Play before mix">▶</button><div class="wave" aria-hidden="true"></div><span class="duration" id="beforeTime">00:00</span></div><audio id="beforeAudio" preload="metadata" src="./before-mix.mp3"></audio></div>
 <div class="track" id="trackAfter"><div class="track-row"><div class="track-label"><span class="track-number">02</span><span class="track-name">AFTER MIX</span></div><span class="track-note">MIXED VERSION</span></div><div class="audio-controls"><button class="play-audio" type="button" data-audio="afterAudio" aria-label="Play after mix">▶</button><div class="wave" aria-hidden="true"></div><span class="duration" id="afterTime">00:00</span></div><audio id="afterAudio" preload="metadata" src="./after-mix.mp3"></audio></div>
 <p class="demo-foot">HEADPHONES RECOMMENDED · DEMO AUDIO PROVIDED BY MIX WITH AYUSH</p></div>
@@ -1407,6 +1413,22 @@ const audios=[document.getElementById('beforeAudio'),document.getElementById('af
 function fmt(s){if(!Number.isFinite(s))return '00:00';return String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0');}
 audios.forEach((audio,index)=>{const track=document.getElementById(index?'trackAfter':'trackBefore'),button=track.querySelector('.play-audio'),time=document.getElementById(index?'afterTime':'beforeTime');
 audio.addEventListener('loadedmetadata',()=>time.textContent=fmt(audio.duration));audio.addEventListener('timeupdate',()=>time.textContent=fmt(audio.currentTime));audio.addEventListener('play',()=>{audios.forEach(other=>{if(other!==audio)other.pause();});track.classList.add('playing');button.textContent='Ⅱ';button.setAttribute('aria-label','Pause '+(index?'after':'before')+' mix');});audio.addEventListener('pause',()=>{track.classList.remove('playing');button.textContent='▶';});audio.addEventListener('ended',()=>{track.classList.remove('playing');button.textContent='▶';});button.addEventListener('click',()=>{if(audio.paused){audio.play().catch(()=>{button.textContent='▶';});}else audio.pause();});});
+const abSwitch=document.getElementById('abSwitch');
+if(abSwitch){
+ abSwitch.addEventListener('click',()=>{
+  const current=audios.find(a=>!a.paused);
+  const next=current===audios[1]?audios[0]:audios[1];
+  const position=current?current.currentTime:0;
+  if(current)current.pause();
+  const startNext=()=>{
+   try{next.currentTime=Number.isFinite(next.duration)?Math.min(position,Math.max(0,next.duration-.05)):position;}catch(e){}
+   next.play().catch(()=>{});
+  };
+  if(next.readyState>=1)startNext();
+  else next.addEventListener('loadedmetadata',startNext,{once:true});
+  abSwitch.textContent=next===audios[1]?'⇄ NOW: AFTER':'⇄ NOW: BEFORE';
+ });
+}
 const portfolio=document.getElementById('portfolio');
 function stopInline(card){
   if(!card)return;
