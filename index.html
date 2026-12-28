@@ -1713,54 +1713,69 @@ window.MWA_LEADERBOARD_CONFIG={url:"https://qujzjbqgkpkquutfxehd.supabase.co",ke
 
 
 <script>
-/* GAMING ZONE INTRO — preload early, then play at the section entrance */
+/* GAMING ZONE INTRO — decode before entry for near-instant playback */
 (()=>{
  const zone=document.getElementById('playzone');
  const audio=document.getElementById('playZoneIntroAudio');
  const fallback=document.getElementById('playZoneIntroFallback');
  if(!zone||!audio||!fallback)return;
+ const AC=window.AudioContext||window.webkitAudioContext;
+ if(!AC)return;
  audio.volume=.28;
  audio.preload='auto';
  audio.load();
- let started=false,attempted=false,userInteracted=false;
- function markInteraction(){
+ let ctx=null,buffer=null,source=null,started=false,userInteracted=false,inside=false,loading=true;
+ try{ctx=new AC();}catch(e){return;}
+ const audioURL=audio.currentSrc||audio.src;
+ fetch(audioURL).then(r=>{if(!r.ok)throw Error('Audio fetch failed');return r.arrayBuffer();})
+  .then(data=>ctx.decodeAudioData(data))
+  .then(decoded=>{buffer=decoded;loading=false;if(inside)startNow();})
+  .catch(()=>{loading=false;if(inside)fallbackPlay();});
+ function primeAudio(){
   userInteracted=true;
+  if(ctx.state==='suspended')ctx.resume().catch(()=>{});
   checkZone();
-  document.removeEventListener('pointerdown',markInteraction,true);
-  document.removeEventListener('touchstart',markInteraction,true);
-  document.removeEventListener('keydown',markInteraction,true);
+  document.removeEventListener('pointerdown',primeAudio,true);
+  document.removeEventListener('touchstart',primeAudio,true);
+  document.removeEventListener('keydown',primeAudio,true);
  }
- async function startIntro(){
-  if(started||attempted||!userInteracted||!audio.paused)return;
-  attempted=true;
+ function startNow(){
+  if(started||!inside||!userInteracted||!buffer||ctx.state!=='running')return;
   try{
-   await audio.play();
+   source=ctx.createBufferSource();
+   const gain=ctx.createGain();
+   gain.gain.value=.28;
+   source.buffer=buffer;
+   source.connect(gain);gain.connect(ctx.destination);
+   source.start(0);
    started=true;
    fallback.hidden=true;
-  }catch(e){
-   attempted=false;
-   fallback.hidden=false;
-  }
+  }catch(e){fallbackPlay();}
+ }
+ async function fallbackPlay(){
+  if(started||!userInteracted)return;
+  try{await audio.play();started=true;fallback.hidden=true;}
+  catch(e){fallback.hidden=false;}
  }
  function checkZone(){
   const rect=zone.getBoundingClientRect();
-  if(rect.top<=window.innerHeight && rect.bottom>0)startIntro();
+  inside=rect.top<window.innerHeight*.98&&rect.bottom>0;
+  if(inside){
+   if(buffer)startNow();
+   else if(!loading)fallbackPlay();
+  }
  }
- document.addEventListener('pointerdown',markInteraction,true);
- document.addEventListener('touchstart',markInteraction,{capture:true,passive:true});
- document.addEventListener('keydown',markInteraction,true);
- fallback.addEventListener('click',()=>{
-  userInteracted=true;
-  attempted=false;
-  startIntro();
- });
+ document.addEventListener('pointerdown',primeAudio,true);
+ document.addEventListener('touchstart',primeAudio,{capture:true,passive:true});
+ document.addEventListener('keydown',primeAudio,true);
+ fallback.addEventListener('click',()=>{userInteracted=true;if(ctx.state==='suspended')ctx.resume().then(startNow);else startNow();fallbackPlay();});
  window.addEventListener('scroll',checkZone,{passive:true});
  window.addEventListener('resize',checkZone,{passive:true});
- if('IntersectionObserver' in window){
-  const introObserver=new IntersectionObserver(entries=>{
-   if(entries.some(entry=>entry.isIntersecting))startIntro();
+ if('IntersectionObserver'in window){
+  const observer=new IntersectionObserver(entries=>{
+   if(entries.some(entry=>entry.isIntersecting)){inside=true;startNow();if(!loading&&!buffer)fallbackPlay();}
   },{threshold:0,rootMargin:'0px'});
-  introObserver.observe(zone);
+  observer.observe(zone);
  }
  checkZone();
 })();
